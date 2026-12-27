@@ -1,34 +1,38 @@
 # Petal & Plate
 
-A personal, empty-start recipe garden designed for GitHub Pages.
+A free recipe collection hosted on GitHub Pages, with shared recipes stored in Google Sheets through a Google Apps Script web app.
+
+## Live site
+
+https://macyfumer855-creator.github.io/petal-and-plate/
+
+## How it works
+
+- Visitors can browse the shared recipe collection without signing in.
+- Only an administrator with a valid server-checked password can add, edit, or delete shared recipes.
+- Shared recipe records are read from and written to the connected Google Sheets database through the Apps Script deployment.
+- The administrator password and signing secret belong in Apps Script Script Properties. They must never be placed in this repository or frontend JavaScript.
+- Saved recipes, collections, meal plans, shopping lists, pantry entries, journal entries, and theme preference are stored locally in each visitor's browser. They do not automatically synchronize between visitors or devices.
+- Export a JSON backup regularly. Clearing browser data can remove locally stored personal information.
+- Recipe photos are resized and compressed in the browser before being sent to the shared database.
 
 ## Publish with GitHub Pages
-1. Open the repository Settings → Pages.
+
+1. Open repository Settings → Pages.
 2. Under Build and deployment, choose Deploy from a branch.
-3. Select branch main and folder /(root), then Save.
-4. Wait for the Pages deployment. Expected address: https://macyfumer855-creator.github.io/petal-and-plate/.
+3. Select branch `main` and folder `/(root)`, then save.
+4. Wait for GitHub Pages to publish the latest commit.
 
-## Features in this static version
-- Add, edit, delete and favourite recipes.
-- Recipe details, source/creator attribution, tags, personal ratings and image upload.
-- Collections, weekly meal planner, shopping list, pantry list and cooking journal.
-- Guided step-by-step cooking mode, print styles, dark mode and search/filtering.
-- JSON backup export and restore.
-- Basic app-shell offline caching after the first successful visit.
+## Important limitations
 
-## Data and privacy — important
-This is a static GitHub Pages site. Recipe data is stored in local storage in the browser profile on the device where you use it. It does not synchronize between devices. Clearing site/browser data can remove the collection. Export a JSON backup regularly and keep it somewhere safe. Image uploads are stored as browser data with the recipe and consume browser storage quota.
-
-There is no genuine owner authentication or server-side access control in this version. A public GitHub Pages site and its frontend cannot securely hide a private admin area or private recipe data. Do not store sensitive information here. Real private owner access and multi-device cloud sync require a backend such as Supabase or Firebase with authentication and properly configured database/storage rules; never put service-role secrets in frontend code.
-
-## Current limitations
-- Recipe import is via JSON backup restore; no social-media scraping/import integration is claimed.
-- Ingredient quantities are kept as entered. Automatic unit conversion and serving scaling are not implemented, to avoid guessing ambiguous ingredient quantities.
-- Planner is a weekly planner; a separate monthly calendar is not implemented.
-- Cooking mode has step navigation; multiple independent timers, voice controls and screen-wake controls are not implemented.
-- Pantry expiry notices are shown in-app when the pantry view is opened; no push notifications are sent.
-- Journal supports text entries and a simple cooking count; journal photo uploads and advanced summaries are not implemented.
-- Recipe version history is limited to a small in-record history when a recipe is edited; it is not a full restore interface.
+- Google Sheets and Apps Script are free Google services, but are subject to Google's quotas and service availability.
+- The Apps Script deployment must remain active and allow public access for visitors to read shared recipes.
+- Administrator access is checked by the Apps Script backend; the frontend only stores a short-lived session token. Do not treat a static website as a place to store highly sensitive information.
+- Personal tools such as Saved, Collections, Meal Planner, Shopping List, Pantry, and Journal are browser-local. They are not shared between visitors.
+- There is no automatic import from social platforms. Add the recipe details and include the original creator/source link when available.
+- Ingredient quantities remain as entered. Automatic serving scaling and unit conversion are not provided.
+- Backup restore replaces the personal data currently stored in that browser. Export first if you want to keep a copy.
 
 ## Local development
-Open index.html through a local static server for best PWA behavior. GitHub Pages also serves the required HTTPS origin. No build step or paid dependency is required.
+
+Open `index.html` through a local static server for best PWA behavior. GitHub Pages serves the site over HTTPS. No build step or paid hosting dependency is required.
