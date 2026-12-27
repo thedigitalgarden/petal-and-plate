@@ -75,7 +75,7 @@ function setAdminUI(){
 }
 async function loginAdmin(e){
  e.preventDefault();$('adminLoginError').textContent='Checking login…';
- try{const result=await apiPost({action:'login',password:$('adminPassword').value});if(!result.success)throw new Error(result.error||'Login failed.');adminToken=result.token;sessionStorage.setItem(TOKEN_KEY,adminToken);$('adminPassword').value='';$('adminLoginError').textContent='';$('adminDialog').close();setAdminUI();notify('Admin login successful.');}
+ try{const result=await apiPost({action:'login',password:$('adminPassword').value});if(!result.success)throw new Error(result.error||'Login failed.');adminToken=result.token;sessionStorage.setItem(TOKEN_KEY,adminToken);$('adminPassword').value='';$('adminLoginError').textContent='';$('adminDialog').close();setAdminUI();notify('Hi Admin! You are signed in.');}
  catch(err){$('adminLoginError').textContent=err.message||'Could not log in.';}
 }
 async function saveCloudRecipe(recipe){
