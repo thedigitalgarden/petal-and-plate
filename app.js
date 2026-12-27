@@ -29,6 +29,8 @@ function init(){
   $('adminLoginForm').addEventListener('submit',loginAdmin);
   // Install click handling before rendering anything, so a render error cannot disable controls.
   document.addEventListener('click',handleClick,true);
+  // Close dialog controls directly as a reliable fallback to delegated click handling.
+  document.querySelectorAll('dialog [data-close]').forEach(button=>button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();const dialog=button.closest('dialog');if(dialog&&dialog.open)dialog.close();}));
   $('categoryFilter').insertAdjacentHTML('beforeend',categoryOptions());
   $('recipeCategory').innerHTML=categoryOptions();
   $('categoryStrip').innerHTML='<button class="category-chip active" data-category="">All recipes</button>'+CATEGORIES.map(c=>'<button class="category-chip" data-category="'+esc(c)+'">'+esc(c)+'</button>').join('');
