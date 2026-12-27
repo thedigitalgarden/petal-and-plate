@@ -160,13 +160,18 @@
       const browse = document.getElementById('browseAsVisitor');
       const login = document.getElementById('welcomeAdminLogin');
       if (!welcome || !admin || !browse || !login) return;
-      browse.addEventListener('click', () => welcome.close());
+      browse.addEventListener('click', () => {
+        sessionStorage.setItem('petalPlate.welcomeDismissed', 'yes');
+        welcome.close();
+      });
       login.addEventListener('click', () => {
+        sessionStorage.setItem('petalPlate.welcomeDismissed', 'yes');
         welcome.close();
         admin.showModal();
         document.getElementById('adminPassword')?.focus();
       });
-      if (!sessionStorage.getItem('petalPlate.adminToken')) welcome.showModal();
+      if (!sessionStorage.getItem('petalPlate.adminToken') &&
+          !sessionStorage.getItem('petalPlate.welcomeDismissed')) welcome.showModal();
     })();
   </script>
 </body>
