@@ -57,15 +57,22 @@ function warmApi(){
  ping.src=API+'?action=ping&_='+Date.now();
 }
 function setupApiBridge(){
- const frame=$('apiFrame');
- window.addEventListener('message',e=>{if(e.source!==frame.contentWindow||!apiPending)return;const p=apiPending;apiPending=null;clearTimeout(p.timer);try{p.resolve(typeof e.data==='string'?JSON.parse(e.data):e.data);}catch{p.reject(new Error('The database returned an unreadable response.'));}});
+ window.addEventListener('message',e=>{
+  const p=apiPending;
+  if(!p||!e.data||typeof e.data!=='object'||e.data.requestId!==p.requestId)return;
+  apiPending=null;
+  clearTimeout(p.timer);
+  p.resolve(e.data);
+ });
 }
 function apiPost(values){
  return new Promise((resolve,reject)=>{
   if(apiPending){reject(new Error('Please wait for the previous database request.'));return;}
+  const requestId='pp-'+Date.now()+'-'+Math.random().toString(36).slice(2);
   const form=document.createElement('form');form.method='POST';form.action=API;form.target='apiFrame';form.style.display='none';
-  Object.entries(values).forEach(([name,value])=>{const input=document.createElement('input');input.type='hidden';input.name=name;input.value=String(value??'');form.appendChild(input);});
-  apiPending={resolve,reject,timer:setTimeout(()=>{apiPending=null;form.remove();reject(new Error('Database timed out. Please try again.'));},20000)};
+  Object.entries({...values,requestId}).forEach(([name,value])=>{const input=document.createElement('input');input.type='hidden';input.name=name;input.value=String(value??'');form.appendChild(input);});
+  const timer=setTimeout(()=>{if(apiPending&&apiPending.requestId===requestId){apiPending=null;form.remove();reject(new Error('Database timed out. Please try again.'));}},30000);
+  apiPending={resolve,reject,timer,requestId};
   document.body.appendChild(form);form.submit();form.remove();
  });
 }
