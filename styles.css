@@ -10,3 +10,7 @@
 .welcome-actions{display:grid;gap:11px;margin-top:28px}
 .welcome-actions .button{width:100%;min-height:46px}
 @media(max-width:600px){.welcome-card{padding:32px 22px}}
+
+/* Keep the administrator's recipe action visible in the header only after login. */
+[hidden]{display:none!important}
+body.admin-mode #headerAddRecipeButton{display:inline-flex!important;align-items:center;justify-content:center;white-space:nowrap}
