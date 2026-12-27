@@ -27,12 +27,13 @@ function init(){
   $('adminLoginButton').addEventListener('click',()=>$('adminDialog').showModal());
   $('adminLogoutButton').addEventListener('click',()=>{adminToken='';sessionStorage.removeItem(TOKEN_KEY);setAdminUI();notify('You are logged out.');});
   $('adminLoginForm').addEventListener('submit',loginAdmin);
+  // Install click handling before rendering anything, so a render error cannot disable controls.
+  document.addEventListener('click',handleClick,true);
   $('categoryFilter').insertAdjacentHTML('beforeend',categoryOptions());
   $('recipeCategory').innerHTML=categoryOptions();
   $('categoryStrip').innerHTML='<button class="category-chip active" data-category="">All recipes</button>'+CATEGORIES.map(c=>'<button class="category-chip" data-category="'+esc(c)+'">'+esc(c)+'</button>').join('');
-  renderAll();loadCloudRecipes();
-  document.addEventListener('click',handleClick);
   document.addEventListener('change',handleChange);
+  renderAll();loadCloudRecipes();
   $('searchInput').addEventListener('input',renderRecipes);
   ['categoryFilter','difficultyFilter','timeFilter','sortFilter'].forEach(id=>$(id).addEventListener('change',renderRecipes));
   $('clearFilters').addEventListener('click',()=>{$('searchInput').value='';$('categoryFilter').value='';$('difficultyFilter').value='';$('timeFilter').value='';$('sortFilter').value='newest';document.querySelectorAll('.category-chip').forEach(x=>x.classList.toggle('active',!x.dataset.category));renderRecipes();});
