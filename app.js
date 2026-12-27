@@ -78,9 +78,29 @@ function setAdminUI(){
  document.body.classList.toggle('admin-mode',isAdmin);
 }
 async function loginAdmin(e){
- e.preventDefault();$('adminLoginError').textContent='Checking login…';
- try{const result=await apiPost({action:'login',password:$('adminPassword').value});if(!result.success)throw new Error(result.error||'Login failed.');if(typeof result.token!=='string'||!result.token.trim())throw new Error('Login succeeded but the database did not return an administrator session. Please try again.');adminToken=result.token;sessionStorage.setItem(TOKEN_KEY,adminToken);$('adminPassword').value='';$('adminLoginError').textContent='';$('adminDialog').close();setAdminUI();notify('Hi Admin! You are signed in.');}
- catch(err){$('adminLoginError').textContent=err.message||'Could not log in.';}
+ e.preventDefault();
+ const submit=e.currentTarget.querySelector('button[type="submit"]');
+ const originalLabel=submit?submit.textContent:'Log in';
+ if(submit){submit.disabled=true;submit.textContent='Signing in…';}
+ $('adminLoginError').textContent='Connecting securely…';
+ $('adminLoginForm').setAttribute('aria-busy','true');
+ try{
+  const result=await apiPost({action:'login',password:$('adminPassword').value});
+  if(!result.success)throw new Error(result.error||'Incorrect password.');
+  if(typeof result.token!=='string'||!result.token.trim())throw new Error('The database did not return an administrator session. Please try again.');
+  adminToken=result.token;
+  sessionStorage.setItem(TOKEN_KEY,adminToken);
+  $('adminPassword').value='';
+  $('adminLoginError').textContent='';
+  $('adminDialog').close();
+  setAdminUI();
+  notify('Hi Admin! You are signed in.');
+ }catch(err){
+  $('adminLoginError').textContent=err.message||'Could not log in. Please try again.';
+ }finally{
+  if(submit){submit.disabled=false;submit.textContent=originalLabel;}
+  $('adminLoginForm').removeAttribute('aria-busy');
+ }
 }
 async function saveCloudRecipe(recipe){
  const result=await apiPost({action:'save',token:adminToken,recipe:JSON.stringify(recipe)});
