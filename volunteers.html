@@ -35,6 +35,28 @@
     <div class="header-actions"><a class="button button-outline button-small" href="index.html">Back to recipes</a></div>
   </header>
 
+  <style>
+    .portal-wrap{max-width:850px;margin:0 auto 38px}
+    .portal-box{background:var(--paper);border:1px solid var(--line);padding:26px;margin:18px 0}
+    .portal-box h2{font:400 28px var(--serif);margin:0 0 15px}
+    .portal-form{display:grid;gap:12px}
+    .portal-form input,.portal-form textarea{width:100%;border:1px solid var(--line);background:transparent;color:var(--ink);padding:12px;font:12px var(--sans)}
+    .portal-form label{display:grid;gap:6px;color:var(--muted);font-size:11px}
+    .portal-form textarea{min-height:90px;resize:vertical}
+    .portal-message{padding:13px 16px;background:var(--rose-pale);color:var(--ink);margin:16px 0;line-height:1.6}
+    .portal-message[data-state="error"]{border-left:3px solid #a33}
+    .submission-list{display:grid;gap:12px}
+    .submission-card{background:var(--paper);border:1px solid var(--line);padding:19px}
+    .submission-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .submission-head h3{font:400 21px var(--serif);margin:0}
+    .submission-status{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--rose)}
+    .submission-card p{font-size:12px;line-height:1.6;margin:9px 0;color:var(--muted);overflow-wrap:anywhere}
+    .submission-source{font-size:11px}
+    .admin-note{padding:10px;background:var(--rose-pale)}
+    .review-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    #portalMessage{max-width:850px;margin:0 auto 20px}
+    @media(max-width:600px){.portal-box{padding:19px}.submission-head{align-items:flex-start;flex-direction:column}}
+  </style>
   <main id="main" class="volunteer-page">
     <section class="volunteer-hero">
       <p class="eyebrow">Discover · Credit · Share</p>
@@ -46,6 +68,51 @@
       </div>
     </section>
 
+    <section class="portal-wrap">
+      <div id="portalMessage" class="portal-message" role="status" hidden></div>
+      <div id="volunteerAuth" class="portal-box">
+        <p class="eyebrow">Private volunteer area</p>
+        <h2>Volunteer sign in</h2>
+        <p class="muted" style="margin-bottom:18px">This area is invitation-only. Use the email address and password for your individual account.</p>
+        <form id="loginForm" class="portal-form">
+          <label>Email address<input id="loginEmail" type="email" autocomplete="username" required></label>
+          <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+          <button id="loginButton" class="button button-dark" type="submit">Sign in</button>
+        </form>
+        <button id="resetPassword" class="text-button" type="button">Forgot your password?</button>
+      </div>
+      <div id="volunteerDashboard" hidden>
+        <div class="portal-box">
+          <p class="eyebrow">Your workspace</p>
+          <div class="submission-head"><h2>Welcome</h2><button id="logoutButton" class="button button-outline button-small" type="button">Sign out</button></div>
+          <p class="muted">Signed in as <span id="signedInAs"></span></p>
+        </div>
+        <div class="portal-box">
+          <p class="eyebrow">Share a discovery</p>
+          <h2 id="submissionFormHeading">Suggest a recipe</h2>
+          <form id="submissionForm" class="portal-form">
+            <input id="submissionId" type="hidden">
+            <label>Recipe title *<input id="submissionTitle" maxlength="120" required></label>
+            <label>Short description<textarea id="submissionDescription"></textarea></label>
+            <label>Ingredients<textarea id="submissionIngredients" placeholder="List ingredients, if you have permission to share them."></textarea></label>
+            <label>Instructions<textarea id="submissionInstructions" placeholder="Add notes or a summary. Link to the original recipe rather than copying it without permission."></textarea></label>
+            <label>Original creator<input id="submissionCreator"></label>
+            <label>Original recipe link<input id="submissionUrl" type="url" placeholder="https://…"></label>
+            <button id="submissionSubmit" class="button button-dark" type="submit">Send for review</button>
+          </form>
+        </div>
+        <div class="portal-box">
+          <p class="eyebrow">Your activity</p>
+          <h2>Recipe submissions</h2>
+          <div id="submissionList" class="submission-list"></div>
+        </div>
+        <div id="adminArea" class="portal-box" hidden>
+          <p class="eyebrow">Administrator tools</p>
+          <h2>Review queue</h2>
+          <p class="muted">The submissions list above includes items available for review. Review actions are shown only to authorised administrators.</p>
+        </div>
+      </div>
+    </section>
     <section class="volunteer-panel" id="ways-to-help">
       <p class="eyebrow">A little help goes a long way</p>
       <h2>Ways to contribute</h2>
@@ -70,5 +137,5 @@
     <p>Petal & Plate · Good recipes deserve to be shared.</p>
     <a class="text-button" href="index.html">Return to the recipe collection</a>
   </footer>
-</body>
+  <script type="module" src="volunteers.js"></script>\n</body>
 </html>
