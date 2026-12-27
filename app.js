@@ -71,13 +71,15 @@ function loadCloudRecipes(){
  script.src=API+'?callback='+callback+'&_='+Date.now();document.head.appendChild(script);
 }
 function setAdminUI(){
- document.querySelectorAll('[data-admin-only]').forEach(el=>{el.hidden=!adminToken;});
- $('adminLoginButton').hidden=!!adminToken;$('adminLogoutButton').hidden=!adminToken;
- document.body.classList.toggle('admin-mode',!!adminToken);
+ const isAdmin=typeof adminToken==='string'&&adminToken.trim().length>0;
+ document.querySelectorAll('[data-admin-only]').forEach(el=>{el.hidden=!isAdmin;el.setAttribute('aria-hidden',String(!isAdmin));});
+ $('adminLoginButton').hidden=isAdmin;$('adminLogoutButton').hidden=!isAdmin;
+ const addButton=$('headerAddRecipeButton');if(addButton){addButton.hidden=!isAdmin;addButton.disabled=!isAdmin;}
+ document.body.classList.toggle('admin-mode',isAdmin);
 }
 async function loginAdmin(e){
  e.preventDefault();$('adminLoginError').textContent='Checking login…';
- try{const result=await apiPost({action:'login',password:$('adminPassword').value});if(!result.success)throw new Error(result.error||'Login failed.');adminToken=result.token;sessionStorage.setItem(TOKEN_KEY,adminToken);$('adminPassword').value='';$('adminLoginError').textContent='';$('adminDialog').close();setAdminUI();notify('Hi Admin! You are signed in.');}
+ try{const result=await apiPost({action:'login',password:$('adminPassword').value});if(!result.success)throw new Error(result.error||'Login failed.');if(typeof result.token!=='string'||!result.token.trim())throw new Error('Login succeeded but the database did not return an administrator session. Please try again.');adminToken=result.token;sessionStorage.setItem(TOKEN_KEY,adminToken);$('adminPassword').value='';$('adminLoginError').textContent='';$('adminDialog').close();setAdminUI();notify('Hi Admin! You are signed in.');}
  catch(err){$('adminLoginError').textContent=err.message||'Could not log in.';}
 }
 async function saveCloudRecipe(recipe){
