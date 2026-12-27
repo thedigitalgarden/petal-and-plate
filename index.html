@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script src="app.js?v=3" defer></script>
+  <script src="app.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -135,6 +135,17 @@
     <div class="dialog-actions"><button type="button" class="button button-outline" data-close>Cancel</button><button type="submit" class="button button-dark">Save recipe</button></div>
   </form></dialog>
 
+  <dialog id="welcomeDialog" class="dialog welcome-dialog">
+    <div class="dialog-card welcome-card">
+      <p class="eyebrow">Welcome to Petal & Plate</p>
+      <h2>Come on in.</h2>
+      <p class="muted">Browse the recipe collection as a visitor, or sign in as the administrator to manage recipes.</p>
+      <div class="welcome-actions">
+        <button type="button" class="button button-dark" id="browseAsVisitor">Browse as a visitor</button>
+        <button type="button" class="button button-outline" id="welcomeAdminLogin">Administrator login</button>
+      </div>
+    </div>
+  </dialog>
   <dialog id="adminDialog" class="dialog"><form id="adminLoginForm" class="dialog-card"><div class="dialog-head"><div><p class="eyebrow">Petal & Plate</p><h2>Administrator login</h2></div><button type="button" class="close-button" data-close aria-label="Close">×</button></div><p class="muted" style="margin-bottom:16px">Sign in to manage the shared recipe collection.</p><label class="field-wrap">Admin password<input id="adminPassword" type="password" autocomplete="current-password" required></label><p id="adminLoginError" class="muted" role="status"></p><div class="dialog-actions"><button type="button" class="button button-outline" data-close>Cancel</button><button type="submit" class="button button-dark">Log in</button></div></form></dialog>
   <iframe id="apiFrame" name="apiFrame" title="Database connection" hidden></iframe>
   <dialog id="detailDialog" class="dialog"><div class="dialog-card detail-card"><button type="button" class="close-button detail-close" data-close aria-label="Close">×</button><div id="detailContent"></div></div></dialog>
@@ -142,5 +153,21 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <input id="backupFile" type="file" accept="application/json,.json" hidden>
   <input id="collectionCoverFile" type="file" accept="image/*" hidden>
+  <script>
+    (() => {
+      const welcome = document.getElementById('welcomeDialog');
+      const admin = document.getElementById('adminDialog');
+      const browse = document.getElementById('browseAsVisitor');
+      const login = document.getElementById('welcomeAdminLogin');
+      if (!welcome || !admin || !browse || !login) return;
+      browse.addEventListener('click', () => welcome.close());
+      login.addEventListener('click', () => {
+        welcome.close();
+        admin.showModal();
+        document.getElementById('adminPassword')?.focus();
+      });
+      if (!sessionStorage.getItem('petalPlate.adminToken')) welcome.showModal();
+    })();
+  </script>
 </body>
 </html>
