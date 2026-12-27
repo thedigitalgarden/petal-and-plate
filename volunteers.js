@@ -11,7 +11,9 @@ const authPanel = $("volunteerAuth");
 const dashboard = $("volunteerDashboard");
 const message = $("portalMessage");
 let currentUser = null;
-let isAdmin = false;\nconst inviteSetup = $("inviteSetup");\nconst inviteFlow = new URLSearchParams(location.hash.replace(/^#/, "")).get("type") === "invite" || new URLSearchParams(location.hash.replace(/^#/, "")).get("type") === "recovery";
+let isAdmin = false;
+const inviteSetup = $("inviteSetup");
+const inviteFlow = new URLSearchParams(location.hash.replace(/^#/, "")).get("type") === "invite" || new URLSearchParams(location.hash.replace(/^#/, "")).get("type") === "recovery";
 
 function showMessage(text, isError = false) {
   message.textContent = text;
@@ -41,9 +43,11 @@ function dateLabel(value) {
 async function refreshSession() {
   const { data: { session } } = await supabase.auth.getSession();
   currentUser = session?.user || null;
+  const settingPassword = inviteFlow && !!currentUser;
+  inviteSetup.hidden = !settingPassword;
   authPanel.hidden = !!currentUser;
-  dashboard.hidden = !currentUser;
-  if (!currentUser) return;
+  dashboard.hidden = !currentUser || settingPassword;
+  if (!currentUser || settingPassword) return;
   const { data, error } = await supabase.rpc("is_admin");
   isAdmin = !error && data === true;
   $("signedInAs").textContent = currentUser.email || "Signed in";
