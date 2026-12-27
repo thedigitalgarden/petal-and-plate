@@ -29,7 +29,9 @@
     </nav>
     <div class="header-actions">
       <button class="icon-button" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
-      <button class="button button-dark button-small" data-action="new-recipe">＋ Add recipe</button>
+      <button class="button button-outline button-small" id="adminLoginButton" type="button">Admin login</button>
+      <button class="button button-dark button-small" data-admin-only data-action="new-recipe" hidden>＋ Add recipe</button>
+      <button class="button button-outline button-small" id="adminLogoutButton" type="button" data-admin-only hidden>Log out</button>
     </div>
   </header>
 
@@ -40,7 +42,7 @@
         <h1>Make room for<br><em>something lovely.</em></h1>
         <p class="hero-intro">A personal collection of recipes worth keeping. Discover something delicious, save your favourites, and bring inspiration from your favourite creators into one beautiful place.</p>
         <div class="hero-actions">
-          <button class="button button-dark" data-action="new-recipe">Add your first recipe <span>↗</span></button>
+          <button class="button button-dark" data-admin-only data-action="new-recipe" hidden>Add your first recipe <span>↗</span></button>
           <button class="text-button" data-view="discover">Explore your collection <span>→</span></button>
         </div>
         <p class="hero-note"><span class="tiny-flower">✳</span> YOUR KITCHEN, YOUR LITTLE CORNER OF THE WORLD.</p>
@@ -133,6 +135,8 @@
     <div class="dialog-actions"><button type="button" class="button button-outline" data-close>Cancel</button><button type="submit" class="button button-dark">Save recipe</button></div>
   </form></dialog>
 
+  <dialog id="adminDialog" class="dialog"><form id="adminLoginForm" class="dialog-card"><div class="dialog-head"><div><p class="eyebrow">Petal & Plate</p><h2>Administrator login</h2></div><button type="button" class="close-button" data-close aria-label="Close">×</button></div><p class="muted" style="margin-bottom:16px">Sign in to manage the shared recipe collection.</p><label class="field-wrap">Admin password<input id="adminPassword" type="password" autocomplete="current-password" required></label><p id="adminLoginError" class="muted" role="status"></p><div class="dialog-actions"><button type="button" class="button button-outline" data-close>Cancel</button><button type="submit" class="button button-dark">Log in</button></div></form></dialog>
+  <iframe id="apiFrame" name="apiFrame" title="Database connection" hidden></iframe>
   <dialog id="detailDialog" class="dialog"><div class="dialog-card detail-card"><button type="button" class="close-button detail-close" data-close aria-label="Close">×</button><div id="detailContent"></div></div></dialog>
   <dialog id="genericDialog" class="dialog"><div class="dialog-card"><div class="dialog-head"><div><p class="eyebrow" id="genericEyebrow">A little something</p><h2 id="genericTitle"></h2></div><button type="button" class="close-button" data-close aria-label="Close">×</button></div><div id="genericContent"></div></div></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
