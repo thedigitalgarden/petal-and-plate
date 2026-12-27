@@ -11,7 +11,7 @@ const authPanel = $("volunteerAuth");
 const dashboard = $("volunteerDashboard");
 const message = $("portalMessage");
 let currentUser = null;
-let isAdmin = false;
+let isAdmin = false;\nconst inviteSetup = $("inviteSetup");\nconst inviteFlow = new URLSearchParams(location.hash.replace(/^#/, "")).get("type") === "invite" || new URLSearchParams(location.hash.replace(/^#/, "")).get("type") === "recovery";
 
 function showMessage(text, isError = false) {
   message.textContent = text;
@@ -56,7 +56,7 @@ async function loadSubmissions() {
   list.replaceChildren(element("p", "muted", "Loading submissions…"));
   const { data, error } = await supabase
     .from("recipe_submissions")
-    .select("id,title,description,source_name,source_url,status,admin_notes,created_at,updated_at,ingredients,instructions")
+    .select("id,volunteer_id,title,description,source_name,source_url,status,admin_notes,created_at,updated_at,ingredients,instructions")
     .order("created_at", { ascending: false });
   if (error) {
     list.replaceChildren(element("p", "muted", "Could not load submissions: " + error.message));
@@ -81,7 +81,7 @@ async function loadSubmissions() {
       card.append(source);
     }
     if (item.admin_notes) card.append(element("p", "admin-note", "Review note: " + item.admin_notes));
-    if (item.status === "pending" || item.status === "changes_requested") {
+    if (item.volunteer_id === currentUser.id && (item.status === "pending" || item.status === "changes_requested")) {
       const edit = element("button", "button button-outline button-small", "Edit submission");
       edit.type = "button";
       edit.addEventListener("click", () => openEdit(item));
@@ -113,6 +113,23 @@ function openEdit(item) {
   $("submissionSubmit").textContent = "Save changes";
   $("submissionForm").scrollIntoView({ behavior:"smooth", block:"start" });
 }
+
+$("inviteSetupForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const password = $("invitePassword").value;
+  if (password !== $("invitePasswordConfirm").value) {
+    return showMessage("The passwords do not match.", true);
+  }
+  const button = $("inviteSetupButton");
+  setBusy(button, true, "Saving password…");
+  const { error } = await supabase.auth.updateUser({ password });
+  setBusy(button, false);
+  if (error) return showMessage(error.message, true);
+  $("inviteSetupForm").reset();
+  history.replaceState(null, "", location.pathname + location.search);
+  showMessage("Your password is set. Your volunteer workspace is ready.");
+  await refreshSession();
+});
 
 $("loginForm").addEventListener("submit", async (event) => {
   event.preventDefault();
