@@ -24,7 +24,8 @@ function minutes(r){return (Number(r.prep)||0)+(Number(r.cook)||0);}
 function categoryOptions(){return CATEGORIES.map(c=>'<option>'+esc(c)+'</option>').join('');}
 function init(){
   setupApiBridge();setAdminUI();
-  $('adminLoginButton').addEventListener('click',()=>$('adminDialog').showModal());
+  $('adminLoginButton').addEventListener('click',()=>{warmApi();$('adminDialog').showModal();});
+  $('welcomeAdminLogin').addEventListener('click',warmApi);
   $('adminLogoutButton').addEventListener('click',()=>{adminToken='';sessionStorage.removeItem(TOKEN_KEY);setAdminUI();notify('You are logged out.');});
   $('adminLoginForm').addEventListener('submit',loginAdmin);
   // Install click handling before rendering anything, so a render error cannot disable controls.
@@ -49,6 +50,11 @@ function init(){
   if(localStorage.getItem('petalTheme')==='dark')document.body.classList.add('dark-mode');
   document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)){e.preventDefault();$('searchInput').focus();}if(e.key==='Escape')document.querySelectorAll('dialog[open]').forEach(d=>d.close());});
   if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('service-worker.js').catch(()=>{});
+}
+function warmApi(){
+ // Wake the Apps Script web app while the administrator is opening the login dialog.
+ const ping=new Image();
+ ping.src=API+'?action=ping&_='+Date.now();
 }
 function setupApiBridge(){
  const frame=$('apiFrame');
