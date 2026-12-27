@@ -70,10 +70,20 @@
 
     <section class="portal-wrap">
       <div id="portalMessage" class="portal-message" role="status" hidden></div>
+      <div id="inviteSetup" class="portal-box" hidden>
+        <p class="eyebrow">Complete your invitation</p>
+        <h2>Set your volunteer password</h2>
+        <p class="muted" style="margin-bottom:18px">Choose a password for your individual Petal & Plate account.</p>
+        <form id="inviteSetupForm" class="portal-form">
+          <label>New password<input id="invitePassword" type="password" autocomplete="new-password" minlength="8" required></label>
+          <label>Confirm password<input id="invitePasswordConfirm" type="password" autocomplete="new-password" minlength="8" required></label>
+          <button id="inviteSetupButton" class="button button-dark" type="submit">Set password</button>
+        </form>
+      </div>
       <div id="volunteerAuth" class="portal-box">
         <p class="eyebrow">Private volunteer area</p>
         <h2>Volunteer sign in</h2>
-        <p class="muted" style="margin-bottom:18px">This area is invitation-only. Use the email address and password for your individual account.</p>
+        <p class="muted" style="margin-bottom:18px">This area is invitation-only. If you have received an invitation, open its link to set your password before signing in.</p>
         <form id="loginForm" class="portal-form">
           <label>Email address<input id="loginEmail" type="email" autocomplete="username" required></label>
           <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required></label>
@@ -128,8 +138,8 @@
     <section class="volunteer-panel">
       <p class="eyebrow">How participation will work</p>
       <h2>Thoughtful, credited and reviewed</h2>
-      <p>Contributors will have individual accounts once the private volunteer portal is ready. Recipe suggestions will be reviewed before anything is added to the public collection. We will link to original recipes and only reuse creators' photos or full content when we have permission.</p>
-      <div class="portal-note"><strong>Volunteer portal is being prepared.</strong><br>Applications and account registration are not open yet. Please do not send passwords, private documents, home addresses or other sensitive information. Official participation details will be shared here when the volunteer portal is ready.</div>
+      <p>Contributors use individual accounts created by invitation. Recipe suggestions will be reviewed before anything is added to the public collection. We will link to original recipes and only reuse creators' photos or full content when we have permission.</p>
+      <div class="portal-note"><strong>Private volunteer access.</strong><br>Accounts are created by invitation only. New volunteers should use the invitation email to set a password. Never share passwords, private documents or home addresses.</div>
     </section>
   </main>
 
