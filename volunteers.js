@@ -13,7 +13,7 @@ const message = $("portalMessage");
 let currentUser = null;
 let isAdmin = false;
 const inviteSetup = $("inviteSetup");
-const inviteFlow = new URLSearchParams(location.hash.replace(/^#/, "")).get("type") === "invite" || new URLSearchParams(location.hash.replace(/^#/, "")).get("type") === "recovery";
+let inviteFlow = new URLSearchParams(location.hash.replace(/^#/, "")).get("type") === "invite" || new URLSearchParams(location.hash.replace(/^#/, "")).get("type") === "recovery";
 
 function showMessage(text, isError = false) {
   message.textContent = text;
@@ -131,6 +131,7 @@ $("inviteSetupForm").addEventListener("submit", async (event) => {
   if (error) return showMessage(error.message, true);
   $("inviteSetupForm").reset();
   history.replaceState(null, "", location.pathname + location.search);
+  inviteFlow = false;
   showMessage("Your password is set. Your volunteer workspace is ready.");
   await refreshSession();
 });
