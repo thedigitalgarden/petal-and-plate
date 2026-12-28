@@ -32,7 +32,7 @@
 <body>
   <header class="site-header">
     <a class="wordmark" href="index.html" aria-label="Petal and Plate home">Petal <span>&</span> Plate<small>A CONSIDERED COLLECTION</small></a>
-    <div class="header-actions"><a class="text-button" href="about.html">Our story</a><a class="text-button" href="community.html">Community</a><a class="button button-outline button-small" href="index.html">Back to recipes</a></div>
+    <div class="header-actions"><a class="text-button" href="about.html">Our story</a><a class="text-button" href="community.html">Community</a><a class="text-button" href="support.html">Help &amp; Support</a><a class="button button-outline button-small" href="index.html">Back to recipes</a></div>
   </header>
 
   <style>
@@ -118,6 +118,7 @@
         </form>
         <button id="resetPassword" class="text-button" type="button">Forgot your password?</button>
       </div>
+      <div id="volunteerAccessDenied" class="portal-box" hidden><p class="eyebrow">Volunteer access</p><h2>This is a member account, not a volunteer account.</h2><p class="muted" style="margin-bottom:16px">Volunteer workspaces are available only to approved contributors. If you have applied, wait for your approval invitation. You can sign out below.</p><button id="deniedSignOut" class="button button-outline" type="button">Sign out</button></div>
       <div id="volunteerAccessDenied" class="portal-box" hidden><p class="eyebrow">Volunteer access</p><h2>This is a member account, not a volunteer account.</h2><p class="muted" style="margin-bottom:16px">Volunteer workspaces are available only to approved contributors. If you have applied, wait for your approval invitation. You can sign out below.</p><button id="deniedSignOut" class="button button-outline" type="button">Sign out</button></div>
       <div id="volunteerDashboard" hidden>
         <div class="portal-box">
@@ -259,6 +260,6 @@
   </footer>
   <script src="volunteer-signup.js" defer></script>
   <script type="module" src="volunteers.js"></script>
-  <script>document.getElementById("deniedSignOut")?.addEventListener("click", async()=>{const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");const s=createClient("https://vullziifxwzesobbgxzj.supabase.co","sb_publishable_Zaw_XhuOqQ8LRCwH7b-E-w_e7yqn-IK");await s.auth.signOut();location.reload();});</script>
+  
 </body>
 </html>
