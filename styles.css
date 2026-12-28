@@ -14,3 +14,17 @@
 /* Keep the administrator's recipe action visible in the header only after login. */
 [hidden]{display:none!important}
 body.admin-mode #headerAddRecipeButton{display:inline-flex!important;align-items:center;justify-content:center;white-space:nowrap}
+
+
+/* Volunteer application */
+.volunteer-signup{max-width:1120px;margin:12px auto 58px;padding:38px;display:grid;grid-template-columns:.85fr 1.15fr;gap:42px;background:var(--paper);border:1px solid var(--line);scroll-margin-top:125px}
+.volunteer-signup-intro h2{font:400 clamp(32px,4vw,45px)/1.12 var(--serif);letter-spacing:-1px;margin:0 0 16px}
+.volunteer-signup-intro>p:not(.eyebrow){color:var(--muted);line-height:1.85;font-size:13px}
+.volunteer-signup-note{margin-top:24px;padding:15px 17px;background:var(--rose-pale);color:var(--ink)!important;font-size:12px!important}
+.volunteer-application-form{display:grid;gap:14px;align-content:start}
+.volunteer-application-form .field-wrap input,.volunteer-application-form .field-wrap select,.volunteer-application-form .field-wrap textarea{background:var(--paper)}
+.volunteer-privacy-note{font-size:10px;line-height:1.7;color:var(--muted);margin:0}
+.volunteer-application-message{padding:13px 15px;background:var(--rose-pale);color:var(--ink);font-size:12px;line-height:1.6;margin:0}
+.volunteer-application-message[data-state="error"]{border-left:3px solid #a33}
+.volunteer-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+@media(max-width:760px){.volunteer-signup{margin:0 18px 45px;padding:24px;grid-template-columns:1fr;gap:20px}}
