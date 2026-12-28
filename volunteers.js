@@ -240,7 +240,7 @@ $("loginForm").addEventListener("submit", async (event) => {
   if (error) return showMessage(error.message, true);
   $("loginPassword").value = "";
   await refreshSession();
-  showMessage("You are signed in.");
+  if ($("volunteerAccessDenied").hidden) showMessage("You are signed in.");
 });
 
 $("resetPassword").addEventListener("click", async () => {
