@@ -24,8 +24,8 @@ function minutes(r){return (Number(r.prep)||0)+(Number(r.cook)||0);}
 function categoryOptions(){return CATEGORIES.map(c=>'<option>'+esc(c)+'</option>').join('');}
 function init(){
   setupApiBridge();setAdminUI();
-  $('adminLoginButton').addEventListener('click',()=>{warmApi();$('adminDialog').showModal();});
-  $('welcomeAdminLogin').addEventListener('click',warmApi);
+  $('adminLoginButton').addEventListener('click',()=>showView('admin'));
+  $('welcomeAdminLogin').addEventListener('click',()=>showView('admin'));
   $('adminLogoutButton').addEventListener('click',()=>{adminToken='';sessionStorage.removeItem(TOKEN_KEY);setAdminUI();notify('You are logged out.');});
   $('adminLoginForm').addEventListener('submit',loginAdmin);
   // Install click handling before rendering anything, so a render error cannot disable controls.
