@@ -88,5 +88,5 @@ $("publishedCancel").addEventListener("click",clearPublishedForm);
 $("refreshPublishedRecipes").addEventListener("click",loadPublishedRecipes);
 
 $("applicationSearch").addEventListener("input",renderApplications);$("applicationStatusFilter").addEventListener("change",renderApplications);$("refreshApplications").addEventListener("click",loadApplications);$("refreshSubmissions").addEventListener("click",loadSubmissions);$("refreshSupportTickets").addEventListener("click",loadSupportTickets);
-supabase.auth.onAuthStateChange(()=>queueMicrotask(()=>checkSession()));
+supabase.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT")location.replace("admin-login.html");});
 checkSession().catch(e=>message(e.message,true));
