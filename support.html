@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7f4ed">
+<meta name="description" content="Get help with your Petal & Plate account, recipes, volunteer access or website experience.">
+<title>Help & Support | Petal & Plate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.support-page{max-width:980px;margin:0 auto;padding:64px 24px 80px}.support-hero{text-align:center;max-width:700px;margin:0 auto 38px}.support-hero h1{font:400 clamp(38px,6vw,60px)/1.1 var(--serif);margin:10px 0}.support-hero h1 em{color:var(--rose)}.support-hero p:not(.eyebrow){color:var(--muted);line-height:1.8}.support-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:20px;align-items:start}.support-card{background:var(--paper);border:1px solid var(--line);padding:25px}.support-card h2{font:400 26px var(--serif);margin:0 0 14px}.support-faq{border-top:1px solid var(--line);padding:14px 0}.support-faq h3{font-size:13px;margin:0 0 6px}.support-faq p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}.support-form{display:grid;gap:13px}.support-form label{display:grid;gap:6px;font-size:11px;color:var(--muted)}.support-form input,.support-form select,.support-form textarea{width:100%;padding:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:13px var(--sans)}.support-form textarea{min-height:140px;resize:vertical}.support-note{font-size:11px;color:var(--muted);line-height:1.7}.support-status{font-size:12px;line-height:1.6;min-height:18px}.support-status[data-state=success]{color:#52704d}.support-status[data-state=error]{color:#a33}.support-honeypot{position:absolute;left:-10000px}@media(max-width:700px){.support-page{padding:44px 17px}.support-layout{grid-template-columns:1fr}.support-card{padding:19px}}
+</style>
+</head>
+<body>
+<header class="site-header"><a class="wordmark" href="index.html">Petal <span>&</span> Plate<small>A CONSIDERED COLLECTION</small></a><div class="header-actions"><a class="text-button" href="community.html">Community</a><a class="text-button" href="volunteers.html">Volunteer portal</a><a class="button button-outline button-small" href="index.html">Back to recipes</a></div></header>
+<main class="support-page">
+<section class="support-hero"><p class="eyebrow">WE'RE HERE TO HELP</p><h1>A little help, <em>when you need it.</em></h1><p>Having trouble with your account, a recipe, or the website? Send us a note and the Petal & Plate team can review it.</p></section>
+<div class="support-layout">
+<section class="support-card"><p class="eyebrow">QUICK ANSWERS</p><h2>Before you write</h2>
+<div class="support-faq"><h3>Account or sign-in trouble</h3><p>Check that you confirmed your email address. If you already have an account, use “Forgot password?” on My Profile.</p></div>
+<div class="support-faq"><h3>Volunteer access</h3><p>Volunteer workspaces are for approved contributors. Submitting an application does not automatically create a volunteer account; approved volunteers receive an invitation.</p></div>
+<div class="support-faq"><h3>Recipe corrections or creator credit</h3><p>Choose the recipe or creator correction topic and include the original recipe link if you have it.</p></div>
+<div class="support-faq"><h3>Privacy</h3><p>Do not include passwords, one-time codes, home addresses or other private information in your message.</p></div>
+</section>
+<section class="support-card"><p class="eyebrow">CONTACT THE TEAM</p><h2>How can we help?</h2>
+<form id="supportForm" class="support-form">
+<label>Your name<input id="supportName" maxlength="80" autocomplete="name" required></label>
+<label>Email address<input id="supportEmail" type="email" maxlength="254" autocomplete="email" required></label>
+<label>What do you need help with?<select id="supportTopic" required><option value="account_help">Account or sign-in help</option><option value="website_bug">Website problem or bug</option><option value="volunteer_support">Volunteer application or access</option><option value="recipe_correction">Recipe correction</option><option value="creator_correction">Creator credit or photo concern</option><option value="permission">Permission or removal request</option><option value="general">General question</option><option value="other">Something else</option></select></label>
+<label>Subject<input id="supportSubject" maxlength="140" required></label>
+<label>Message<textarea id="supportMessage" maxlength="3000" required placeholder="Tell us what happened and what you need help with."></textarea></label>
+<label>Related page or recipe link (optional)<input id="supportUrl" type="url" placeholder="https://"></label>
+<label class="support-honeypot" aria-hidden="true">Leave this field empty<input id="supportWebsite" tabindex="-1" autocomplete="off"></label>
+<p class="support-note">Your message is sent to the private Petal & Plate support inbox. We will use your email only to respond to your request.</p>
+<button class="button button-dark" type="submit">Send support request ↗</button>
+<p id="supportStatus" class="support-status" role="status" aria-live="polite"></p>
+</form></section></div></main>
+<footer class="site-footer"><div class="footer-brand">Petal <span>&</span> Plate</div><p>A considered collection of good things.</p><div class="footer-bottom"><span>MADE FOR YOUR KITCHEN, WITH CARE.</span><div><a class="text-button" href="index.html">Recipes</a><a class="text-button" href="community.html">Community</a><a class="text-button" href="volunteers.html">Volunteer portal</a></div></div></footer>
+<script type="module" src="support.js"></script>
+</body></html>
