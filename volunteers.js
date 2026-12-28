@@ -212,7 +212,7 @@ $("inviteSetupForm").addEventListener("submit", async (event) => {
   setBusy(button, true, "Saving password…");
   const { error } = await supabase.auth.updateUser({ password });
   setBusy(button, false);
-  if (error) { if (uploadedPhotoPath) await supabase.storage.from("recipe-photos").remove([uploadedPhotoPath]); return showMessage(error.message, true); }
+  if (error) return showMessage(error.message, true);
   $("inviteSetupForm").reset();
   history.replaceState(null, "", location.pathname + location.search);
   inviteFlow = false;
@@ -295,7 +295,7 @@ $("submissionForm").addEventListener("submit", async (event) => {
   };
   const { error } = await supabase.rpc("save_own_submission", values);
   setBusy(button, false);
-  if (error) return showMessage(error.message, true);
+  if (error) { if (uploadedPhotoPath) await supabase.storage.from("recipe-photos").remove([uploadedPhotoPath]); return showMessage(error.message, true); }
   $("submissionForm").reset();
   $("submissionId").value = "";
   $("submissionPhotoUrl").value = "";
