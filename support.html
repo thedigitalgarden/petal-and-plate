@@ -34,11 +34,11 @@
 </section>
 <section class="support-card"><p class="eyebrow">CONTACT THE TEAM</p><h2>How can we help?</h2>
 <form id="supportForm" class="support-form">
-<label>Your name<input id="supportName" maxlength="80" autocomplete="name" required></label>
+<label>Your name<input id="supportName" minlength="2" maxlength="80" autocomplete="name" required></label>
 <label>Email address<input id="supportEmail" type="email" maxlength="254" autocomplete="email" required></label>
 <label>What do you need help with?<select id="supportTopic" required><option value="account_help">Account or sign-in help</option><option value="website_bug">Website problem or bug</option><option value="volunteer_support">Volunteer application or access</option><option value="recipe_correction">Recipe correction</option><option value="creator_correction">Creator credit or photo concern</option><option value="permission">Permission or removal request</option><option value="general">General question</option><option value="other">Something else</option></select></label>
-<label>Subject<input id="supportSubject" maxlength="140" required></label>
-<label>Message<textarea id="supportMessage" maxlength="3000" required placeholder="Tell us what happened and what you need help with."></textarea></label>
+<label>Subject<input id="supportSubject" minlength="3" maxlength="140" required></label>
+<label>Message<textarea id="supportMessage" minlength="10" maxlength="3000" required placeholder="Tell us what happened and what you need help with."></textarea></label>
 <label>Related page or recipe link (optional)<input id="supportUrl" type="url" placeholder="https://"></label>
 <label class="support-honeypot" aria-hidden="true">Leave this field empty<input id="supportWebsite" tabindex="-1" autocomplete="off"></label>
 <p class="support-note">Your message is sent to the private Petal & Plate support inbox. We will use your email only to respond to your request.</p>
