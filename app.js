@@ -14,7 +14,7 @@ let plannerOffset = 0;
 let currentDetail = null;
 let toastTimer;
 function load(){try{const raw=localStorage.getItem(STORE);if(!raw)return empty();const d=JSON.parse(raw);return {...empty(),...d};}catch(e){console.warn('Petal & Plate data could not be read',e);return empty();}}
-function save(){try{localStorage.setItem(STORE,JSON.stringify(data));return true;}catch(e){notify('Could not save. Your browser storage may be full; export a backup.');return false;}}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(data));window.dispatchEvent(new CustomEvent('petal:data-changed'));return true;}catch(e){notify('Could not save. Your browser storage may be full; export a backup.');return false;}}
 function uid(){return 'pp-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function safeUrl(s){try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)?u.href:'';}catch{return '';}}
