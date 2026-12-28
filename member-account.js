@@ -20,6 +20,7 @@ function personalData(source) {
   PERSONAL_KEYS.forEach((key) => { result[key] = source[key] ?? (key === 'plans' ? {} : []); });
   return result;
 }
+function notifyAccount(message) { const node = $('profileSyncStatus'); if (node) node.textContent = message; }
 function setMessage(message, state) {
   const node = $('accountMessage');
   if (!node) return;
