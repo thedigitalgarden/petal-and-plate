@@ -158,7 +158,7 @@ async function loadSubmissions() {
     if (item.admin_notes) card.append(element("p", "admin-note", "Review note: " + item.admin_notes));
     if (item.category || item.cuisine || item.prep_minutes || item.cook_minutes || item.servings) card.append(element("p", "submission-meta", [item.category,item.cuisine,item.prep_minutes != null ? "Prep " + item.prep_minutes + "m" : "",item.cook_minutes != null ? "Cook " + item.cook_minutes + "m" : "",item.servings ? item.servings + " servings" : ""].filter(Boolean).join(" · ")));
     if (item.tags?.length) card.append(element("p", "submission-meta", "Tags: " + item.tags.join(", ")));
-    if (item.photo_url) { const photo = element("a", "submission-source", "View credited photo link"); photo.href = item.photo_url; photo.target = "_blank"; photo.rel = "noopener noreferrer"; card.append(photo); }
+    if (item.photo_url) { const link = element("a", "submission-source", "Open uploaded photo"); link.href = item.photo_url; link.target = "_blank"; link.rel = "noopener noreferrer"; const image = element("img", ""); image.src = item.photo_url; image.alt = "Contributor-submitted recipe photo"; image.loading = "lazy"; image.style.cssText = "display:block;width:100%;max-width:320px;max-height:220px;object-fit:cover;margin-top:10px"; card.append(link,image); }
     if (item.volunteer_id === currentUser.id && ["draft","pending","changes_requested"].includes(item.status)) {
       const edit = element("button", "button button-outline button-small", "Edit submission");
       edit.type = "button";
@@ -268,6 +268,7 @@ $("submissionForm").addEventListener("submit", async (event) => {
   const photoFile = $("submissionPhotoFile").files?.[0];
   let uploadedPhotoPath = null;
   if (photoFile) {
+    if (!$("submissionAttribution").checked) { setBusy(button, false); return showMessage("Please confirm you have permission to publish this photo before uploading it.", true); }
     if (!["image/jpeg","image/png","image/webp"].includes(photoFile.type) || photoFile.size > 5 * 1024 * 1024) { setBusy(button, false); return showMessage("Choose a JPG, PNG or WebP image under 5 MB.", true); }
     uploadedPhotoPath = currentUser.id + "/" + crypto.randomUUID() + "-" + photoFile.name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(-90);
     const { error: uploadError } = await supabase.storage.from("recipe-photos").upload(uploadedPhotoPath, photoFile, { contentType: photoFile.type, upsert: false });
