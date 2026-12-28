@@ -212,7 +212,6 @@ $('accountSigninForm').addEventListener('submit', async (event) => {
   button.disabled = true;
   setMessage('Signing in…');
   try {
-    if (button.disabled) return;
     const { data, error } = await supabase.auth.signInWithPassword({
       email: $('accountSigninEmail').value.trim(),
       password: $('accountSigninPassword').value
