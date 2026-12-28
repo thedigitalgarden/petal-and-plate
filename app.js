@@ -121,7 +121,7 @@ async function saveCloudRecipe(recipe){
  if(!result.success){if((result.error||'').toLowerCase().includes('session')){adminToken='';sessionStorage.removeItem(TOKEN_KEY);setAdminUI();}throw new Error(result.error||'Recipe could not be saved.');}
 }
 function handleClick(e){
- const nav=e.target.closest('[data-view]');if(nav){showView(nav.dataset.view);return;}
+ const nav=e.target.closest('[data-view]');if(nav){if(nav.dataset.view==='admin'){location.href='admin.html';return;}showView(nav.dataset.view);return;}
  const action=e.target.closest('[data-action]');if(action){runAction(action.dataset.action,action);return;}
  const cat=e.target.closest('[data-category]');if(cat){$('categoryFilter').value=cat.dataset.category;document.querySelectorAll('.category-chip').forEach(x=>x.classList.toggle('active',x===cat));renderRecipes();return;}
  const close=e.target.closest('[data-close]');if(close){close.closest('dialog').close();return;}
