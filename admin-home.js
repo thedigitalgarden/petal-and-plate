@@ -109,7 +109,7 @@ $("volunteerInviteForm").addEventListener("submit",async e=>{
 $("exportNewsletter").addEventListener("click",()=>{
  const rows=[["Email","Status","Consent date"],...newsletterRows.map(x=>[x.email,x.status,x.consent_at])];
  const csv=rows.map(row=>row.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(",")).join("\\n");
- const url=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));const a=node("a","");a.href=url;a.download="petal-and-plate-newsletter-subscribers.csv";a.click();URL.revokeObjectURL(url);
+ const url=window.URL.createObjectURL(new Blob([csv],{type:"text/csv"}));const a=node("a","");a.href=url;a.download="petal-and-plate-newsletter-subscribers.csv";a.click();window.URL.revokeObjectURL(url);
 });
 $("refreshCommunity").addEventListener("click",loadCommunity);
 \n$("applicationSearch").addEventListener("input",renderApplications);$("applicationStatusFilter").addEventListener("change",renderApplications);$("refreshApplications").addEventListener("click",loadApplications);$("refreshSubmissions").addEventListener("click",loadSubmissions);$("refreshTasks").addEventListener("click",loadTasks);
