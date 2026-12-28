@@ -42,7 +42,42 @@ async function loadSupportTickets(){
 async function loadApplications(){const list=$("applicationList");list.replaceChildren(node("p","muted","Loading applications…"));const {data,error}=await supabase.from("volunteer_applications").select("id,full_name,email,interests,message,status,created_at").order("created_at",{ascending:false});if(error){list.replaceChildren(node("p","","Could not load applications: "+error.message));return;}applications=data||[];renderApplications();}
 function renderApplications(){const stats=$("applicationStats"),list=$("applicationList");stats.replaceChildren();for(const [label,count] of [["Total",applications.length],["Pending",applications.filter(x=>x.status==="pending").length],["Reviewed",applications.filter(x=>x.status==="reviewed").length],["Accepted",applications.filter(x=>x.status==="accepted").length]]){const card=node("div","admin-stat");card.append(node("strong","",String(count)),node("span","",label));stats.append(card);}const q=$("applicationSearch").value.trim().toLowerCase(),status=$("applicationStatusFilter").value;const rows=applications.filter(x=>(status==="all"||x.status===status)&&(!q||[x.full_name,x.email,x.interests,x.message].filter(Boolean).join(" ").toLowerCase().includes(q)));list.replaceChildren();if(!rows.length){list.append(node("p","muted",applications.length?"No applications match your filters.":"No applications have been received yet."));return;}for(const x of rows){const card=node("article","admin-card");const head=node("div","admin-card-head");head.append(node("h3","",x.full_name),node("span","admin-status",x.status));card.append(head);const mail=node("a","admin-mail",x.email);mail.href="mailto:"+encodeURIComponent(x.email)+"?subject="+encodeURIComponent("Petal & Plate volunteer application");card.append(mail,node("p","","Interested in: "+x.interests));if(x.message)card.append(node("p","",x.message));card.append(node("p","admin-note","Received "+(x.created_at?new Date(x.created_at).toLocaleString():"date unavailable")));const actions=node("div","admin-actions");for(const [label,next] of [["Mark reviewed","reviewed"],["Accept","accepted"],["Decline","declined"]]){const b=node("button","button button-outline button-small",label);b.type="button";b.disabled=x.status===next;b.addEventListener("click",()=>updateStatus(x.id,next));actions.append(b);}card.append(actions);list.append(card);}}
 async function updateStatus(id,status){const {error}=await supabase.from("volunteer_applications").update({status}).eq("id",id);if(error){message("Could not update application: "+error.message,true);return;}message("Application marked "+status+".");await loadApplications();}
-async function loadSubmissions(){const list=$("submissionList");list.replaceChildren(node("p","muted","Loading recipe submissions…"));const {data,error}=await supabase.from("recipe_submissions").select("id,volunteer_id,title,description,source_name,source_url,status,admin_notes,created_at,ingredients,instructions").order("created_at",{ascending:false});if(error){list.replaceChildren(node("p","","Could not load submissions: "+error.message));return;}list.replaceChildren();if(!data?.length){list.append(node("p","muted","No recipe suggestions yet."));return;}for(const x of data){const card=node("article","admin-card"),head=node("div","admin-card-head");head.append(node("h3","",x.title),node("span","admin-status",x.status));card.append(head);card.append(node("p","admin-note","Submitted "+(x.created_at?new Date(x.created_at).toLocaleString():"")));if(x.description)card.append(node("p","",x.description));if(x.source_name||x.source_url){const src=node("p","", [x.source_name,x.source_url].filter(Boolean).join(" · "));card.append(src);}if(x.ingredients)card.append(node("p","","Ingredients/notes: "+x.ingredients));if(x.instructions)card.append(node("p","","Instructions/summary: "+x.instructions));if(x.admin_notes)card.append(node("p","","Previous review note: "+x.admin_notes));const actions=node("div","admin-actions");for(const [label,next] of [["Approve","approved"],["Request changes","changes_requested"],["Reject","rejected"]]){const b=node("button","button button-outline button-small",label);b.type="button";b.addEventListener("click",async()=>{const note=window.prompt("Add an optional note for the volunteer:");if(note===null)return;const {error}=await supabase.rpc("review_submission",{p_submission_id:x.id,p_status:next,p_admin_notes:note.trim()||null});if(error){message("Could not save review: "+error.message,true);return;}message("Recipe review updated. Approval does not automatically publish the recipe.");await loadSubmissions();});actions.append(b);}card.append(actions);list.append(card);}}
+async function loadSubmissions(){
+ const list=$("submissionList");
+ list.replaceChildren(node("p","muted","Loading recipe submissions…"));
+ const {data,error}=await supabase.from("recipe_submissions").select("id,volunteer_id,submitter_name,submitter_email,title,description,source_name,source_url,status,admin_notes,created_at,ingredients,instructions,category,cuisine,difficulty,prep_minutes,cook_minutes,servings,tags,attribution_confirmed").order("created_at",{ascending:false});
+ if(error){list.replaceChildren(node("p","","Could not load submissions: "+error.message));return;}
+ list.replaceChildren();
+ if(!data?.length){list.append(node("p","muted","No recipe suggestions yet. Visitor and volunteer submissions will appear here."));return;}
+ for(const x of data){
+  const card=node("article","admin-card"),head=node("div","admin-card-head");
+  head.append(node("h3","",x.title),node("span","admin-status",x.status));
+  card.append(head);
+  const who=x.submitter_name|| (x.volunteer_id?"Volunteer contributor":"Website visitor");
+  card.append(node("p","admin-note",who+" · "+(x.created_at?new Date(x.created_at).toLocaleString():"date unavailable")));
+  if(x.submitter_email){const mail=node("a","admin-mail",x.submitter_email);mail.href="mailto:"+encodeURIComponent(x.submitter_email)+"?subject="+encodeURIComponent("Your Petal & Plate recipe submission");card.append(mail);}
+  if(x.description)card.append(node("p","",x.description));
+  const meta=[x.category,x.cuisine,x.difficulty,x.prep_minutes!=null?"Prep "+x.prep_minutes+" min":null,x.cook_minutes!=null?"Cook "+x.cook_minutes+" min":null,x.servings?"Serves "+x.servings:null].filter(Boolean).join(" · ");
+  if(meta)card.append(node("p","admin-note",meta));
+  if(x.source_name||x.source_url){const src=node("p","", [x.source_name,x.source_url].filter(Boolean).join(" · "));card.append(src);}
+  if(x.source_url){const sourceLink=node("a","admin-mail","Open original recipe");sourceLink.href=x.source_url;sourceLink.target="_blank";sourceLink.rel="noopener noreferrer";card.append(sourceLink);}
+  if(x.ingredients)card.append(node("p","","Ingredients / outline: "+x.ingredients));
+  if(x.instructions)card.append(node("p","","Preparation notes: "+x.instructions));
+  if(x.tags?.length)card.append(node("p","admin-note","Tags: "+x.tags.join(", ")));
+  card.append(node("p","admin-note",x.attribution_confirmed?"Submitter confirmed source and sharing permissions.":"Attribution confirmation not recorded."));
+  if(x.admin_notes)card.append(node("p","","Previous review note: "+x.admin_notes));
+  const actions=node("div","admin-actions");
+  for(const [label,next] of [["Approve","approved"],["Request changes","changes_requested"],["Reject","rejected"]]){
+   const b=node("button","button button-outline button-small",label);b.type="button";b.addEventListener("click",async()=>{
+    const note=window.prompt("Add an optional review note:");if(note===null)return;
+    const {error:reviewError}=await supabase.rpc("review_submission",{p_submission_id:x.id,p_status:next,p_admin_notes:note.trim()||null});
+    if(reviewError){message("Could not save review: "+reviewError.message,true);return;}
+    message("Submission marked "+next.replaceAll("_"," ")+". You can add an approved recipe to the collection from Manage recipes.");await loadSubmissions();
+   });actions.append(b);
+  }
+  card.append(actions);list.append(card);
+ }
+}
 
 function splitLines(value){return value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);}
 function clearPublishedForm(){editingPublishedId=null;$("publishedRecipeForm").reset();$("publishedSave").textContent="Publish recipe";$("publishedCancel").hidden=true;}
