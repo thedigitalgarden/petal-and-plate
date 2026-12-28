@@ -308,8 +308,7 @@
       login.addEventListener('click', () => {
         sessionStorage.setItem('petalPlate.welcomeDismissed', 'yes');
         welcome.close();
-        admin.showModal();
-        document.getElementById('adminPassword')?.focus();
+        document.querySelector('[data-view="admin"]')?.click();
       });
       if (!sessionStorage.getItem('petalPlate.adminToken') &&
           !sessionStorage.getItem('petalPlate.welcomeDismissed')) welcome.showModal();
