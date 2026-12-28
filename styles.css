@@ -79,3 +79,5 @@ body.admin-mode #headerAddRecipeButton{display:inline-flex!important;align-items
 .account-message{font-size:12px;line-height:1.6;color:var(--rose);min-height:18px;margin:0}
 .account-message[data-state=success]{color:#52704d}
 @media(max-width:600px){.profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-actions{flex-direction:column}.profile-actions button{width:100%}}
+
+.member-role-badge{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:7px 11px;border:1px solid #c8a66a;background:#f8f0df;color:#72521d;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}.member-role-badge[hidden]{display:none}
