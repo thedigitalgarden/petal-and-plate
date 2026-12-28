@@ -18,8 +18,8 @@ $("adminLoginForm").addEventListener("submit",async event=>{
  event.preventDefault();button.disabled=true;button.textContent="Checking access…";say("");
  const {error}=await supabase.auth.signInWithPassword({email:$("adminEmail").value.trim(),password:$("adminPassword").value});
  if(error){say(error.message);button.disabled=false;button.textContent="Sign in securely ↗";return;}
- const {data,isError}=await supabase.rpc("is_admin");
- if(isError||data!==true){await supabase.auth.signOut();say("This account is not authorised for administrator access.");button.disabled=false;button.textContent="Sign in securely ↗";return;}
+ const {data,error}=await supabase.rpc("is_admin");
+ if(error||data!==true){await supabase.auth.signOut();say("This account is not authorised for administrator access.");button.disabled=false;button.textContent="Sign in securely ↗";return;}
  $("adminPassword").value="";
  location.replace("admin.html");
 });
