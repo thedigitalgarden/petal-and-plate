@@ -30,7 +30,7 @@
       <button data-view="shopping" class="nav-link">Shopping list</button>
       <button data-view="pantry" class="nav-link">Pantry</button>
       <button data-view="journal" class="nav-link">Journal</button>
-      <a class="nav-link" href="about.html">Our story</a><a class="nav-link" href="volunteers.html">Volunteer portal</a><a class="nav-link" href="#volunteer-signup">Apply to help</a><button class="nav-link" type="button" data-view="admin">Admin sign in</button>
+      <a class="nav-link" href="about.html">Our story</a><a class="nav-link" href="community.html">Community</a><a class="nav-link" href="volunteers.html">Volunteer portal</a><a class="nav-link" href="#volunteer-signup">Apply to help</a><button class="nav-link" type="button" data-view="admin">Admin sign in</button>
     </nav>
     <div class="header-actions">
       <button class="icon-button" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
@@ -117,7 +117,7 @@
         <section id="adminDashboard" hidden>
           <div class="admin-top"><div><p class="eyebrow">Petal & Plate · Private workspace</p><h1>Admin dashboard</h1><p class="muted">Signed in as <span id="adminSignedInAs"></span></p></div><button id="adminLogout" class="button button-outline">Sign out</button></div>
           <p id="adminMessage" role="status" hidden></p>
-          <div class="admin-tabs"><button class="button button-outline" data-admin-tab="applications" aria-pressed="true">Volunteer applications</button><button class="button button-outline" data-admin-tab="submissions" aria-pressed="false">Recipe submissions</button><button class="button button-outline" data-admin-tab="tasks" aria-pressed="false">Volunteer tasks</button></div>
+          <div class="admin-tabs"><button class="button button-outline" data-admin-tab="applications" aria-pressed="true">Volunteer applications</button><button class="button button-outline" data-admin-tab="submissions" aria-pressed="false">Recipe submissions</button><button class="button button-outline" data-admin-tab="tasks" aria-pressed="false">Volunteer tasks</button><button class="button button-outline" data-admin-tab="community" aria-pressed="false">Community & invitations</button></div>
           <section id="adminApplications" class="admin-panel"><div class="admin-top"><div><p class="eyebrow">Inbox</p><h2>Volunteer applications</h2><p class="muted">Review requests, update their status and reply by email.</p></div><button id="refreshApplications" class="button button-outline button-small">Refresh</button></div>
           <div id="applicationStats" class="admin-stats"></div><div class="admin-controls"><label>Search<input id="applicationSearch" type="search" placeholder="Name, email or interests"></label><label>Filter by status<select id="applicationStatusFilter"><option value="all">All applications</option><option value="pending">Pending</option><option value="reviewed">Reviewed</option><option value="accepted">Accepted</option><option value="declined">Declined</option></select></label></div><div id="applicationList"></div></section>
           <section id="adminSubmissions" class="admin-panel" hidden><div class="admin-top"><div><p class="eyebrow">Volunteer contributions</p><h2>Recipe submissions</h2><p class="muted">Review recipe suggestions before anything is added to the public collection.</p></div><button id="refreshSubmissions" class="button button-outline button-small">Refresh</button></div><div id="submissionList"></div></section>
