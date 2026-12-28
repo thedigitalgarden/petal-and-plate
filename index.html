@@ -117,10 +117,21 @@
         <section id="adminDashboard" hidden>
           <div class="admin-top"><div><p class="eyebrow">Petal & Plate · Private workspace</p><h1>Admin dashboard</h1><p class="muted">Signed in as <span id="adminSignedInAs"></span></p></div><button id="adminLogout" class="button button-outline">Sign out</button></div>
           <p id="adminMessage" role="status" hidden></p>
-          <div class="admin-tabs"><button class="button button-outline" data-admin-tab="applications" aria-pressed="true">Volunteer applications</button><button class="button button-outline" data-admin-tab="submissions" aria-pressed="false">Recipe submissions</button></div>
+          <div class="admin-tabs"><button class="button button-outline" data-admin-tab="applications" aria-pressed="true">Volunteer applications</button><button class="button button-outline" data-admin-tab="submissions" aria-pressed="false">Recipe submissions</button><button class="button button-outline" data-admin-tab="tasks" aria-pressed="false">Volunteer tasks</button></div>
           <section id="adminApplications" class="admin-panel"><div class="admin-top"><div><p class="eyebrow">Inbox</p><h2>Volunteer applications</h2><p class="muted">Review requests, update their status and reply by email.</p></div><button id="refreshApplications" class="button button-outline button-small">Refresh</button></div>
           <div id="applicationStats" class="admin-stats"></div><div class="admin-controls"><label>Search<input id="applicationSearch" type="search" placeholder="Name, email or interests"></label><label>Filter by status<select id="applicationStatusFilter"><option value="all">All applications</option><option value="pending">Pending</option><option value="reviewed">Reviewed</option><option value="accepted">Accepted</option><option value="declined">Declined</option></select></label></div><div id="applicationList"></div></section>
           <section id="adminSubmissions" class="admin-panel" hidden><div class="admin-top"><div><p class="eyebrow">Volunteer contributions</p><h2>Recipe submissions</h2><p class="muted">Review recipe suggestions before anything is added to the public collection.</p></div><button id="refreshSubmissions" class="button button-outline button-small">Refresh</button></div><div id="submissionList"></div></section>
+          <section id="adminTasks" class="admin-panel" hidden>
+            <div class="admin-top"><div><p class="eyebrow">Community coordination</p><h2>Volunteer task board</h2><p class="muted">Create manageable tasks volunteers can claim and complete.</p></div><button id="refreshTasks" class="button button-outline button-small">Refresh</button></div>
+            <form id="adminTaskForm" class="admin-controls" style="grid-template-columns:1fr 1fr">
+              <label>Task title<input id="adminTaskTitle" maxlength="120" required placeholder="e.g. Research five Caribbean recipe creators"></label>
+              <label>Category<select id="adminTaskCategory"><option>Recipe research</option><option>Creator credits</option><option>Collection curation</option><option>Writing and proofreading</option><option>Community</option><option>Website support</option><option>General</option></select></label>
+              <label style="grid-column:1/-1">Description<textarea id="adminTaskDescription" maxlength="1000" rows="3" style="padding:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit" placeholder="Explain the task and what a completed result should include."></textarea></label>
+              <label>Optional due date<input id="adminTaskDue" type="date"></label>
+              <div style="display:flex;align-items:end"><button class="button button-dark" type="submit">Create task</button></div>
+            </form>
+            <div id="adminTaskList"></div>
+          </section>
         </section>
       </div>
     </section>
