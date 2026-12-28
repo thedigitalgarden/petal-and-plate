@@ -1,9 +1,7 @@
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 const URL="https://vullziifxwzesobbgxzj.supabase.co";
 const KEY="sb_publishable_Zaw_XhuOqQ8LRCwH7b-E-w_e7yqn-IK";
 const endpoint=URL+"/functions/v1/community-forms";
 const $=id=>document.getElementById(id);
-const supabase=createClient(URL,KEY);
 function status(message,state){const n=$("supportStatus");n.textContent=message;n.dataset.state=state||"";}
 $("supportForm").addEventListener("submit",async e=>{
  e.preventDefault();const form=e.currentTarget;const button=form.querySelector('button[type="submit"]');if(button.disabled)return;
