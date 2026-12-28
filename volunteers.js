@@ -52,7 +52,9 @@ async function refreshSession() {
   isAdmin = !error && data === true;
   $("signedInAs").textContent = currentUser.email || "Signed in";
   $("adminArea").hidden = !isAdmin;
+  $("applicationsArea").hidden = !isAdmin;
   await loadSubmissions();
+  if (isAdmin) await loadApplications();
 }
 
 async function loadSubmissions() {
@@ -103,6 +105,57 @@ async function loadSubmissions() {
     }
     list.append(card);
   }
+}
+
+async function loadApplications() {
+  const list = $("applicationList");
+  if (!list) return;
+  list.replaceChildren(element("p", "muted", "Loading applications…"));
+  const { data, error } = await supabase
+    .from("volunteer_applications")
+    .select("id,full_name,email,interests,message,status,created_at")
+    .order("created_at", { ascending: false });
+  if (error) {
+    list.replaceChildren(element("p", "muted", "Could not load applications: " + error.message));
+    return;
+  }
+  list.replaceChildren();
+  if (!data.length) {
+    list.append(element("p", "muted", "No volunteer applications yet."));
+    return;
+  }
+  for (const item of data) {
+    const card = element("article", "submission-card");
+    const head = element("div", "submission-head");
+    head.append(element("h3", "", item.full_name));
+    head.append(element("span", "submission-status", item.status.replaceAll("_", " ")));
+    card.append(head);
+    const email = element("a", "submission-source", item.email);
+    email.href = "mailto:" + item.email;
+    card.append(email);
+    card.append(element("p", "", "Interested in: " + item.interests));
+    if (item.message) card.append(element("p", "", item.message));
+    card.append(element("p", "muted", "Received " + dateLabel(item.created_at)));
+    const actions = element("div", "review-actions");
+    for (const [label, status] of [["Mark reviewed", "reviewed"], ["Accept", "accepted"], ["Decline", "declined"]]) {
+      const button = element("button", "button button-outline button-small", label);
+      button.type = "button";
+      button.addEventListener("click", () => updateApplicationStatus(item.id, status));
+      actions.append(button);
+    }
+    card.append(actions);
+    list.append(card);
+  }
+}
+
+async function updateApplicationStatus(id, status) {
+  const { error } = await supabase
+    .from("volunteer_applications")
+    .update({ status })
+    .eq("id", id);
+  if (error) return showMessage("Could not update application: " + error.message, true);
+  showMessage("Application marked " + status + ".");
+  await loadApplications();
 }
 
 function openEdit(item) {
