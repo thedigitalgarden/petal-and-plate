@@ -78,7 +78,7 @@ function apiPost(values){
 }
 function loadCloudRecipes(){
  const callback='ppCallback'+Date.now()+Math.floor(Math.random()*10000),script=document.createElement('script');
- const timer=setTimeout(()=>{delete window[callback];script.remove();notify('Shared recipes could not load. Refresh and try again.');},15000);
+ const timer=setTimeout(()=>{delete window[callback];script.remove();notify('Shared recipes could not load. Refresh and try again.');loadPublishedRecipes();},15000);
  window[callback]=result=>{clearTimeout(timer);delete window[callback];script.remove();if(result&&result.success&&Array.isArray(result.recipes)){data.recipes=result.recipes;renderAll();loadPublishedRecipes();}else{notify('The recipe database returned an error.');loadPublishedRecipes();}};
  script.onerror=()=>{clearTimeout(timer);delete window[callback];script.remove();notify('Could not connect to the shared recipe database.');};
  script.src=API+'?callback='+callback+'&_='+Date.now();document.head.appendChild(script);
