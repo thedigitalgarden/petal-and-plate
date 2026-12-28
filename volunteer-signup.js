@@ -1,5 +1,3 @@
-import emailjs from "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/+esm";
-
 const form = document.getElementById("volunteerApplicationForm");
 const message = document.getElementById("volunteerApplicationMessage");
 const submitButton = document.getElementById("volunteerApplicationSubmit");
@@ -50,6 +48,8 @@ form?.addEventListener("submit", async (event) => {
     // The application is safely stored before attempting email delivery.
     let notificationSent = false;
     try {
+      const emailjsModule = await import("https://cdn.jsdelivr.net/npm/@emailjs/browser@4/+esm");
+      const emailjs = emailjsModule.default || emailjsModule;
       await emailjs.send(
         emailJsServiceId,
         emailJsTemplateId,
