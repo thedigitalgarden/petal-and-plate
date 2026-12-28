@@ -98,9 +98,9 @@
         </form>
       </div>
       <div id="volunteerAuth" class="portal-box">
-        <p class="eyebrow">Petal & Plate · Volunteer & Admin Portal</p>
-        <h2>Sign in to your workspace</h2>
-        <p class="muted" style="margin-bottom:18px">Volunteers and the Petal & Plate administrator sign in here. To manage applications, use the administrator account assigned to this project. This is separate from the main website password.</p>
+        <p class="eyebrow">Petal & Plate · Volunteer Portal</p>
+        <h2>Volunteer sign in</h2>
+        <p class="muted" style="margin-bottom:18px">This private area is for approved volunteers. If you would like to help, send an application first and we will contact you by email.</p>
         <form id="loginForm" class="portal-form">
           <label>Email address<input id="loginEmail" type="email" autocomplete="username" required></label>
           <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required></label>
@@ -133,23 +133,10 @@
           <h2>Recipe submissions</h2>
           <div id="submissionList" class="submission-list"></div>
         </div>
-        <div id="adminArea" class="portal-box" hidden>
-          <p class="eyebrow">Administrator workspace</p>
-          <h2>Review and manage</h2>
-          <p class="muted">Review volunteer applications below, check recipe suggestions in the review queue, and contact applicants directly. Only authorised administrators can see these tools.</p>
-          <div class="admin-shortcuts"><a class="button button-outline button-small" href="#admin-applications">View applications</a><a class="button button-outline button-small" href="#recipe-review-queue">Review recipe suggestions</a></div>
-        </div>
-        <div id="applicationsArea" class="portal-box" hidden>
-          <p class="eyebrow">Administrator · Applications</p>
-          <div class="admin-applications-heading"><div><h2 id="admin-applications">Volunteer applications</h2><p class="muted">Review each request, update its status, and contact applicants by email.</p></div><button id="refreshApplications" class="button button-outline button-small" type="button">↻ Refresh</button></div>
-          <div id="applicationStats" class="application-stats" aria-live="polite"></div>
-          <div class="application-toolbar"><label>Search applications<input id="applicationSearch" type="search" placeholder="Name, email or interest…"></label><label>Status<select id="applicationStatusFilter"><option value="all">All applications</option><option value="pending">Pending</option><option value="reviewed">Reviewed</option><option value="accepted">Accepted</option><option value="declined">Declined</option></select></label></div>
-          <div id="applicationList" class="submission-list" aria-live="polite"></div>
-          <p class="application-footnote">Applicant information is private. Use it only to review volunteer requests and communicate about Petal & Plate.</p>
-        </div>
-      </div>
+  </div>
     </section>
     <section class="volunteer-panel" id="ways-to-help">
+      <a class="button button-dark" href="index.html#volunteer-signup">Apply to volunteer ↗</a>
       <p class="eyebrow">A little help goes a long way</p>
       <h2>Ways to contribute</h2>
       <p>Volunteers can help with small, clearly defined tasks that suit their interests and availability.</p>
@@ -171,7 +158,7 @@
 
   <footer class="volunteer-footer">
     <p>Petal & Plate · Good recipes deserve to be shared.</p>
-    <a class="text-button" href="index.html">Return to the recipe collection</a>
+    <a class="text-button" href="index.html">Return to the recipe collection</a> · <a class="text-button" href="index.html#volunteer-signup">Apply to volunteer</a>
   </footer>
   <script type="module" src="volunteers.js"></script>
 </body>
