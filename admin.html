@@ -15,12 +15,33 @@
 <section id="adminDashboard" hidden>
 <div class="admin-top"><div><p class="eyebrow">Petal & Plate · Private workspace</p><h1>Admin dashboard</h1><p class="muted">Signed in as <span id="adminSignedInAs"></span></p></div><button id="adminLogout" class="button button-outline">Sign out</button></div>
 <p id="adminMessage" role="status" hidden></p>
-<div class="admin-tabs"><button class="button button-outline" data-admin-tab="support" aria-pressed="true">Support tickets</button><button class="button button-outline" data-admin-tab="applications" aria-pressed="false">Volunteer applications</button><button class="button button-outline" data-admin-tab="submissions" aria-pressed="false">Recipe submissions</button></div>
+<div class="admin-tabs"><button class="button button-outline" data-admin-tab="support" aria-pressed="true">Support tickets</button><button class="button button-outline" data-admin-tab="applications" aria-pressed="false">Volunteer applications</button><button class="button button-outline" data-admin-tab="submissions" aria-pressed="false">Recipe submissions</button><button class="button button-outline" data-admin-tab="recipes" aria-pressed="false">Manage recipes</button></div>
 <section id="adminSupportTickets" class="admin-panel"><div class="admin-top"><div><p class="eyebrow">Private inbox</p><h2>Support tickets</h2><p class="muted">Read requests, reply directly to the sender by email, and track each ticket.</p></div><button id="refreshSupportTickets" class="button button-outline button-small" type="button">Refresh tickets</button></div><div id="supportTicketList"></div></section>
 <section id="adminApplications" class="admin-panel"><div class="admin-top"><div><p class="eyebrow">Inbox</p><h2>Volunteer applications</h2><p class="muted">Review requests, update their status and reply by email.</p></div><button id="refreshApplications" class="button button-outline button-small">Refresh</button></div>
 <div id="applicationStats" class="admin-stats"></div><div class="admin-controls"><label>Search<input id="applicationSearch" type="search" placeholder="Name, email or interests"></label><label>Filter by status<select id="applicationStatusFilter"><option value="all">All applications</option><option value="pending">Pending</option><option value="reviewed">Reviewed</option><option value="accepted">Accepted</option><option value="declined">Declined</option></select></label></div><div id="applicationList"></div>
 </section>
 <section id="adminSubmissions" class="admin-panel" hidden><div class="admin-top"><div><p class="eyebrow">Volunteer contributions</p><h2>Recipe submissions</h2><p class="muted">Review recipe suggestions before anything is added to the public collection.</p></div><button id="refreshSubmissions" class="button button-outline button-small">Refresh</button></div><div id="submissionList"></div></section>
+<section id="adminRecipes" class="admin-panel" hidden>
+<div class="admin-top"><div><p class="eyebrow">Public recipe collection</p><h2>Manage recipes</h2><p class="muted">Add, edit or remove recipes shown in the public collection. Only authorised administrators can make changes.</p></div><button id="refreshPublishedRecipes" class="button button-outline button-small" type="button">Refresh recipes</button></div>
+<form id="publishedRecipeForm" class="admin-controls" style="grid-template-columns:1fr 1fr">
+<label>Recipe title<input id="publishedTitle" maxlength="160" required></label>
+<label>Category<select id="publishedCategory"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Desserts</option><option>Snacks</option><option>Drinks</option><option>Baking</option><option>Appetizers</option><option>Sides</option><option>Sauces and Condiments</option><option>Other</option></select></label>
+<label>Description<input id="publishedDescription" maxlength="500"></label>
+<label>Cuisine<input id="publishedCuisine" maxlength="80"></label>
+<label>Difficulty<select id="publishedDifficulty"><option value="">Not set</option><option>Easy</option><option>Medium</option><option>Advanced</option></select></label>
+<label>Prep time (minutes)<input id="publishedPrep" type="number" min="0" max="1440"></label>
+<label>Cook time (minutes)<input id="publishedCook" type="number" min="0" max="1440"></label>
+<label>Servings<input id="publishedServings" type="number" min="1" max="100"></label>
+<label>Creator / credit<input id="publishedCreator" maxlength="120"></label>
+<label>Original recipe link<input id="publishedSource" type="url" placeholder="https://…" required></label>
+<label>Photo URL<input id="publishedPhoto" type="url" placeholder="https://…"></label>
+<label>Tags (separate with commas)<input id="publishedTags" maxlength="300"></label>
+<label style="grid-column:1/-1">Ingredients (one per line)<textarea id="publishedIngredients" rows="5" required></textarea></label>
+<label style="grid-column:1/-1">Instructions (one step per line)<textarea id="publishedSteps" rows="6" required></textarea></label>
+<div class="admin-actions" style="grid-column:1/-1"><button id="publishedSave" class="button button-dark" type="submit">Publish recipe</button><button id="publishedCancel" class="button button-outline" type="button" hidden>Cancel edit</button></div>
+</form>
+<div id="publishedRecipeList"></div>
+</section>
 </section>
 </main>
 <script type="module" src="admin.js"></script>
