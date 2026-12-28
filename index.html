@@ -26,7 +26,7 @@
       <button data-view="shopping" class="nav-link">Shopping list</button>
       <button data-view="pantry" class="nav-link">Pantry</button>
       <button data-view="journal" class="nav-link">Journal</button>
-      <a class="nav-link" href="volunteers.html">Volunteer</a>
+      <a class="nav-link" href="volunteers.html">Volunteer portal</a><a class="nav-link" href="#volunteer-signup">Apply to help</a>
     </nav>
     <div class="header-actions">
       <button class="icon-button" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
@@ -108,7 +108,44 @@
     </section>
   </main>
 
-  <footer class="site-footer"><div class="footer-brand">Petal <span>&</span> Plate</div><p>A considered collection of good things.</p><div class="footer-bottom"><span>MADE FOR YOUR KITCHEN, WITH CARE.</span><div><button class="text-button" data-action="export">Export data</button><button class="text-button" data-action="import">Restore backup</button><button class="text-button" data-action="about-storage">About your data</button><a class="text-button" href="volunteers.html">Volunteer with us</a></div></div></footer>
+
+    <section class="volunteer-signup" id="volunteer-signup" aria-labelledby="volunteer-signup-title">
+      <div class="volunteer-signup-intro">
+        <p class="eyebrow">Discover · Credit · Share</p>
+        <h2 id="volunteer-signup-title">Help the recipe garden grow.</h2>
+        <p>Would you like to help Petal & Plate discover good recipes and give their creators the credit they deserve? Tell us a little about the kind of help you would enjoy.</p>
+        <p class="volunteer-signup-note">Every application is reviewed. If there is a suitable volunteer role, we will contact you with next steps. Submitting this form does not create an account.</p>
+      </div>
+      <form id="volunteerApplicationForm" class="volunteer-application-form">
+        <label class="field-wrap">Your name
+          <input id="volunteerApplicantName" name="fullName" maxlength="80" autocomplete="name" required>
+        </label>
+        <label class="field-wrap">Email address
+          <input id="volunteerApplicantEmail" name="email" type="email" maxlength="254" autocomplete="email" required>
+        </label>
+        <label class="field-wrap">How would you like to help?
+          <select id="volunteerApplicantInterests" name="interests" required>
+            <option value="">Choose an area</option>
+            <option>Research recipes and original sources</option>
+            <option>Check creator names and recipe credits</option>
+            <option>Organise recipes into collections</option>
+            <option>Help with social media ideas</option>
+            <option>A little bit of everything</option>
+          </select>
+        </label>
+        <label class="field-wrap">A short message (optional)
+          <textarea id="volunteerApplicantMessage" name="message" maxlength="1000" rows="4" placeholder="Tell us what interests you or what you would like to contribute."></textarea>
+        </label>
+        <label class="volunteer-honeypot" aria-hidden="true">Leave this field empty
+          <input id="volunteerWebsite" name="website" tabindex="-1" autocomplete="off">
+        </label>
+        <p class="volunteer-privacy-note">Please do not include your home address, phone number, passwords or other private details. Your name and email will only be used to review this application and contact you about volunteering.</p>
+        <button id="volunteerApplicationSubmit" class="button button-dark" type="submit">Send volunteer application ↗</button>
+        <p id="volunteerApplicationMessage" class="volunteer-application-message" role="status" aria-live="polite" hidden></p>
+      </form>
+    </section>
+
+  <footer class="site-footer"><div class="footer-brand">Petal <span>&</span> Plate</div><p>A considered collection of good things.</p><div class="footer-bottom"><span>MADE FOR YOUR KITCHEN, WITH CARE.</span><div><button class="text-button" data-action="export">Export data</button><button class="text-button" data-action="import">Restore backup</button><button class="text-button" data-action="about-storage">About your data</button><a class="text-button" href="#volunteer-signup">Apply to volunteer</a><a class="text-button" href="volunteers.html">Volunteer portal</a></div></div></footer>
 
   <dialog id="recipeDialog" class="dialog"><form id="recipeForm" method="dialog" class="dialog-card"><div class="dialog-head"><div><p class="eyebrow">A new page in your collection</p><h2 id="recipeDialogTitle">Add a recipe</h2></div><button type="button" class="close-button" data-close aria-label="Close">×</button></div>
     <input type="hidden" id="recipeId">
