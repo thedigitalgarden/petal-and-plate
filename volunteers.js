@@ -12,6 +12,7 @@ const dashboard = $("volunteerDashboard");
 const message = $("portalMessage");
 let currentUser = null;
 let isAdmin = false;
+let applications = [];
 const inviteSetup = $("inviteSetup");
 let inviteFlow = new URLSearchParams(location.hash.replace(/^#/, "")).get("type") === "invite" || new URLSearchParams(location.hash.replace(/^#/, "")).get("type") === "recovery";
 
@@ -116,37 +117,78 @@ async function loadApplications() {
     .select("id,full_name,email,interests,message,status,created_at")
     .order("created_at", { ascending: false });
   if (error) {
+    applications = [];
+    $("applicationStats").replaceChildren(element("p", "muted", "Application totals are unavailable."));
     list.replaceChildren(element("p", "muted", "Could not load applications: " + error.message));
     return;
   }
+  applications = data || [];
+  renderApplications();
+}
+
+function renderApplications() {
+  const list = $("applicationList");
+  const stats = $("applicationStats");
+  if (!list || !stats) return;
+  const counts = {
+    all: applications.length,
+    pending: applications.filter(item => item.status === "pending").length,
+    accepted: applications.filter(item => item.status === "accepted").length,
+    declined: applications.filter(item => item.status === "declined").length
+  };
+  stats.replaceChildren();
+  for (const [label, count] of [["Total", counts.all], ["Pending", counts.pending], ["Accepted", counts.accepted], ["Declined", counts.declined]]) {
+    const card = element("div", "application-stat");
+    card.append(element("strong", "", String(count)), element("span", "", label));
+    stats.append(card);
+  }
+  const query = ($("applicationSearch")?.value || "").trim().toLowerCase();
+  const statusFilter = $("applicationStatusFilter")?.value || "all";
+  const filtered = applications.filter(item => {
+    const matchesStatus = statusFilter === "all" || item.status === statusFilter;
+    const searchable = [item.full_name, item.email, item.interests, item.message].filter(Boolean).join(" ").toLowerCase();
+    return matchesStatus && (!query || searchable.includes(query));
+  });
   list.replaceChildren();
-  if (!data.length) {
-    list.append(element("p", "muted", "No volunteer applications yet."));
+  if (!filtered.length) {
+    list.append(element("p", "muted", applications.length ? "No applications match these filters." : "No volunteer applications have been received yet."));
     return;
   }
-  for (const item of data) {
-    const card = element("article", "submission-card");
+  for (const item of filtered) {
+    const card = element("article", "submission-card application-card");
     const head = element("div", "submission-head");
     head.append(element("h3", "", item.full_name));
-    head.append(element("span", "submission-status", item.status.replaceAll("_", " ")));
+    head.append(element("span", "application-status", item.status.replaceAll("_", " ")));
     card.append(head);
-    const email = element("a", "submission-source", item.email);
-    email.href = "mailto:" + item.email;
+    const email = element("a", "application-contact", item.email);
+    email.href = "mailto:" + encodeURIComponent(item.email) + "?subject=" + encodeURIComponent("Petal & Plate volunteer application");
     card.append(email);
     card.append(element("p", "", "Interested in: " + item.interests));
     if (item.message) card.append(element("p", "", item.message));
-    card.append(element("p", "muted", "Received " + dateLabel(item.created_at)));
-    const actions = element("div", "review-actions");
-    for (const [label, status] of [["Mark reviewed", "reviewed"], ["Accept", "accepted"], ["Decline", "declined"]]) {
+    const received = item.created_at ? new Date(item.created_at).toLocaleString(undefined, { dateStyle:"medium", timeStyle:"short" }) : "Date unavailable";
+    card.append(element("p", "muted", "Received " + received));
+    const actions = element("div", "review-actions application-actions");
+    for (const [label, nextStatus] of [["Mark reviewed", "reviewed"], ["Accept", "accepted"], ["Decline", "declined"]]) {
       const button = element("button", "button button-outline button-small", label);
       button.type = "button";
-      button.addEventListener("click", () => updateApplicationStatus(item.id, status));
+      button.disabled = item.status === nextStatus;
+      button.addEventListener("click", () => updateApplicationStatus(item.id, nextStatus));
       actions.append(button);
     }
     card.append(actions);
     list.append(card);
   }
 }
+
+$("applicationSearch").addEventListener("input", renderApplications);
+$("applicationStatusFilter").addEventListener("change", renderApplications);
+$("refreshApplications").addEventListener("click", async () => {
+  const button = $("refreshApplications");
+  setBusy(button, true, "Refreshing…");
+  await loadApplications();
+  setBusy(button, false);
+  showMessage("Applications refreshed.");
+});
 
 async function updateApplicationStatus(id, status) {
   const { error } = await supabase
