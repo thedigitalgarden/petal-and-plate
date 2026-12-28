@@ -2,7 +2,7 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 const URL="https://vullziifxwzesobbgxzj.supabase.co";
 const KEY="sb_publishable_Zaw_XhuOqQ8LRCwH7b-E-w_e7yqn-IK";
 const supabase=createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-const DECISION_EMAIL_TEMPLATE_ID = "ADD_YOUR_NEW_EMAILJS_TEMPLATE_ID"; // Replace with the dedicated decision-notification template ID.
+const DECISION_EMAIL_TEMPLATE_ID = "template_ouyfpdr"; // Replace with the dedicated decision-notification template ID.
 const EMAILJS_SERVICE_ID = "service_9k33enn";
 const EMAILJS_PUBLIC_KEY = "tIRZa8VNe9qPRmdrk";
 const $=id=>document.getElementById(id);
