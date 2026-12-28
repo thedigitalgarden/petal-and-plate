@@ -54,7 +54,7 @@ async function refreshSession() {
 }
 
 async function ensureVolunteerProfile() {
-  const { data, error } = await supabase.from("volunteer_profiles").select("id,display_name,role,bio,interests,availability").eq("id", currentUser.id).maybeSingle();
+  const { data, error } = await supabase.from("volunteer_profiles").select("id,display_name,role,bio,interests,availability,public_profile").eq("id", currentUser.id).maybeSingle();
   if (error) { showMessage("Could not load your profile: " + error.message, true); return; }
   if (!data) {
     const { error: insertError } = await supabase.from("volunteer_profiles").insert({ id: currentUser.id, display_name: (currentUser.email || "Volunteer").split("@")[0] });
@@ -66,6 +66,7 @@ async function ensureVolunteerProfile() {
   $("profileBio").value = profile.bio || "";
   $("profileInterests").value = (profile.interests || []).join(", ");
   $("profileAvailability").value = profile.availability || "";
+  $("profilePublic").checked = !!profile.public_profile;
 }
 
 $("volunteerProfileForm").addEventListener("submit", async (event) => {
@@ -79,6 +80,7 @@ $("volunteerProfileForm").addEventListener("submit", async (event) => {
     interests,
     availability: $("profileAvailability").value || null,
     bio: $("profileBio").value.trim() || null,
+    public_profile: $("profilePublic").checked,
     updated_at: new Date().toISOString()
   }, { onConflict: "id" });
   setBusy(button, false);
@@ -193,6 +195,7 @@ function openEdit(item) {
   $("submissionServings").value = item.servings ?? "";
   $("submissionTags").value = (item.tags || []).join(", ");
   $("submissionPhotoUrl").value = item.photo_url || "";
+  $("submissionPhotoFile").value = "";
   $("submissionAttribution").checked = !!item.attribution_confirmed;
   $("submissionFormHeading").textContent = "Update your submission";
   $("submissionSubmit").textContent = "Save changes";
@@ -209,7 +212,7 @@ $("inviteSetupForm").addEventListener("submit", async (event) => {
   setBusy(button, true, "Saving password…");
   const { error } = await supabase.auth.updateUser({ password });
   setBusy(button, false);
-  if (error) return showMessage(error.message, true);
+  if (error) { if (uploadedPhotoPath) await supabase.storage.from("recipe-photos").remove([uploadedPhotoPath]); return showMessage(error.message, true); }
   $("inviteSetupForm").reset();
   history.replaceState(null, "", location.pathname + location.search);
   inviteFlow = false;
@@ -261,6 +264,16 @@ $("submissionForm").addEventListener("submit", async (event) => {
   setBusy(button, true, intent === "draft" ? "Saving draft…" : "Sending…");
   const id = $("submissionId").value || null;
   const asInt = value => value === "" ? null : Number(value);
+  let uploadedPhotoUrl = $("submissionPhotoUrl").value.trim() || null;
+  const photoFile = $("submissionPhotoFile").files?.[0];
+  let uploadedPhotoPath = null;
+  if (photoFile) {
+    if (!["image/jpeg","image/png","image/webp"].includes(photoFile.type) || photoFile.size > 5 * 1024 * 1024) { setBusy(button, false); return showMessage("Choose a JPG, PNG or WebP image under 5 MB.", true); }
+    uploadedPhotoPath = currentUser.id + "/" + crypto.randomUUID() + "-" + photoFile.name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(-90);
+    const { error: uploadError } = await supabase.storage.from("recipe-photos").upload(uploadedPhotoPath, photoFile, { contentType: photoFile.type, upsert: false });
+    if (uploadError) { setBusy(button, false); return showMessage("Photo upload failed: " + uploadError.message, true); }
+    uploadedPhotoUrl = supabase.storage.from("recipe-photos").getPublicUrl(uploadedPhotoPath).data.publicUrl;
+  }
   const values = {
     p_submission_id: id,
     p_title: $("submissionTitle").value.trim(),
@@ -276,7 +289,7 @@ $("submissionForm").addEventListener("submit", async (event) => {
     p_cook_minutes: asInt($("submissionCook").value),
     p_servings: asInt($("submissionServings").value),
     p_tags: $("submissionTags").value.split(",").map(x => x.trim()).filter(Boolean).slice(0, 20),
-    p_photo_url: $("submissionPhotoUrl").value.trim() || null,
+    p_photo_url: uploadedPhotoUrl,
     p_attribution_confirmed: $("submissionAttribution").checked,
     p_status: intent
   };
@@ -285,6 +298,7 @@ $("submissionForm").addEventListener("submit", async (event) => {
   if (error) return showMessage(error.message, true);
   $("submissionForm").reset();
   $("submissionId").value = "";
+  $("submissionPhotoUrl").value = "";
   $("submissionFormHeading").textContent = "Suggest a recipe";
   $("submissionSubmit").textContent = "Send for review";
   showMessage(intent === "draft" ? "Your draft has been saved privately." : "Your recipe has been sent for review.");
