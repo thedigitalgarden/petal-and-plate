@@ -47,26 +47,33 @@ async function refreshSession() {
   inviteSetup.hidden = !settingPassword;
   authPanel.hidden = !!currentUser;
   dashboard.hidden = !currentUser || settingPassword;
+  $("volunteerAccessDenied").hidden = true;
   if (!currentUser || settingPassword) return;
   isAdmin = false;
   $("signedInAs").textContent = currentUser.email || "Signed in";
-  await Promise.all([ensureVolunteerProfile(), loadVolunteerTasks(), loadSubmissions()]);
+  const approved = await ensureVolunteerProfile();
+  if (!approved) {
+    dashboard.hidden = true;
+    $("volunteerAccessDenied").hidden = false;
+    showMessage("This account does not have volunteer access yet. Volunteer workspaces are opened by invitation after an application is approved.", true);
+    return;
+  }
+  await Promise.all([loadVolunteerTasks(), loadSubmissions()]);
 }
 
 async function ensureVolunteerProfile() {
-  const { data, error } = await supabase.from("volunteer_profiles").select("id,display_name,role,bio,interests,availability,public_profile").eq("id", currentUser.id).maybeSingle();
-  if (error) { showMessage("Could not load your profile: " + error.message, true); return; }
-  if (!data) {
-    const { error: insertError } = await supabase.from("volunteer_profiles").insert({ id: currentUser.id, display_name: (currentUser.email || "Volunteer").split("@")[0] });
-    if (insertError && insertError.code !== "23505") { showMessage("Could not create your profile: " + insertError.message, true); return; }
-  }
-  const profile = data || { display_name: (currentUser.email || "Volunteer").split("@")[0] };
-  $("profileDisplayName").value = profile.display_name || "";
-  $("profileRole").value = profile.role || "Recipe researcher";
-  $("profileBio").value = profile.bio || "";
-  $("profileInterests").value = (profile.interests || []).join(", ");
-  $("profileAvailability").value = profile.availability || "";
-  $("profilePublic").checked = !!profile.public_profile;
+  const { data, error } = await supabase.from("volunteer_profiles")
+    .select("id,display_name,role,bio,interests,availability,public_profile")
+    .eq("id", currentUser.id).maybeSingle();
+  if (error) { showMessage("Could not verify volunteer access: " + error.message, true); return false; }
+  if (!data) return false;
+  $("profileDisplayName").value = data.display_name || "";
+  $("profileRole").value = data.role || "Recipe researcher";
+  $("profileBio").value = data.bio || "";
+  $("profileInterests").value = (data.interests || []).join(", ");
+  $("profileAvailability").value = data.availability || "";
+  $("profilePublic").checked = !!data.public_profile;
+  return true;
 }
 
 $("volunteerProfileForm").addEventListener("submit", async (event) => {
@@ -245,14 +252,17 @@ $("resetPassword").addEventListener("click", async () => {
   showMessage(error ? error.message : "If password reset is available for that account, an email will be sent.");
 });
 
-$("logoutButton").addEventListener("click", async () => {
+async function volunteerSignOut() {
   await supabase.auth.signOut();
   currentUser = null;
   isAdmin = false;
   dashboard.hidden = true;
   authPanel.hidden = false;
+  $("volunteerAccessDenied").hidden = true;
   showMessage("You have signed out.");
-});
+}
+$("logoutButton").addEventListener("click", volunteerSignOut);
+$("deniedSignOut").addEventListener("click", volunteerSignOut);
 
 $("submissionForm").addEventListener("submit", async (event) => {
   event.preventDefault();
