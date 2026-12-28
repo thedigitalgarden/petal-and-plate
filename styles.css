@@ -40,7 +40,7 @@ body.admin-mode #headerAddRecipeButton{display:inline-flex!important;align-items
 .volunteer-fields{display:grid;grid-template-columns:1fr 1fr;gap:17px 14px}
 .volunteer-field-wide{grid-column:1/-1}
 .volunteer-application-form .field-wrap{display:grid;gap:8px;font-size:10px;letter-spacing:.45px;color:#55564d}
-.volunteer-application-form .field-wrap input,.volunteer-application-form .field-wrap select,.volunteer-application-form .field-wrap textarea{box-sizing:border-box;width:100%;min-width:0;background:#fffdfa;border:1px solid #e5e1d9;border-radius:2px;padding:13px 14px;color:#303128;font:12px/1.5 inherit;letter-spacing:0;transition:border-color .2s,box-shadow .2s}
+.volunteer-application-form .field-wrap input,.volunteer-application-form .field-wrap select,.volunteer-application-form .field-wrap textarea{box-sizing:border-box;width:100%;min-width:0;background:#fffdfa;border:1px solid #e5e1d9;border-radius:2px;padding:13px 14px;color:#303128;font-family:inherit;font-size:12px;line-height:1.5;letter-spacing:0;transition:border-color .2s,box-shadow .2s}
 .volunteer-application-form .field-wrap input:focus,.volunteer-application-form .field-wrap select:focus,.volunteer-application-form .field-wrap textarea:focus{outline:none;border-color:#899276;box-shadow:0 0 0 3px rgba(137,146,118,.12)}
 .volunteer-application-form .field-wrap input::placeholder,.volunteer-application-form .field-wrap textarea::placeholder{color:#aaa79e}
 .volunteer-application-form .field-wrap textarea{resize:vertical;min-height:105px}
