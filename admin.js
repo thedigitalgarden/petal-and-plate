@@ -24,6 +24,8 @@ $("adminLogout").addEventListener("click",async()=>{
 });
 document.querySelectorAll("[data-admin-tab]").forEach(btn=>btn.addEventListener("click",()=>{const tab=btn.dataset.adminTab;$("adminSupportTickets").hidden=tab!=="support";$("adminApplications").hidden=tab!=="applications";$("adminSubmissions").hidden=tab!=="submissions";$("adminRecipes").hidden=tab!=="recipes";document.querySelectorAll("[data-admin-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));if(tab==="support")loadSupportTickets();if(tab==="applications")loadApplications();if(tab==="submissions")loadSubmissions();if(tab==="recipes")loadPublishedRecipes();}));
 
+$("adminAddRecipe").addEventListener("click",()=>{$("[data-admin-tab=recipes]")?.click();$("publishedRecipeForm").scrollIntoView({behavior:"smooth",block:"start"});$("publishedTitle").focus({preventScroll:true});});
+document.querySelectorAll("[data-copy-target]").forEach(button=>button.addEventListener("click",async()=>{const field=$(button.dataset.copyTarget);if(!field)return;if(!field.value){message("There is nothing to copy yet.",true);return;}try{await navigator.clipboard.writeText(field.value);message((button.dataset.copyTarget==="publishedIngredients"?"Ingredients":"Instructions")+" copied.");}catch(error){field.focus();field.select();message("Text selected. Press Ctrl+C to copy it.");}}));
 async function loadSupportTickets(){
  const list=$("supportTicketList");
  list.replaceChildren(node("p","muted","Loading support tickets…"));
