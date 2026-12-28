@@ -85,9 +85,9 @@ async function loadCommunity(){
  else if(!m.data?.length)messages.append(node("p","muted","No community messages yet."));
  else for(const item of m.data){
   const card=node("article","admin-card"),head=node("div","admin-card-head");
-  head.append(node("h3","",item.subject),node("span","admin-status",item.status));card.append(head);
-  card.append(node("p","admin-note",item.topic.replaceAll("_"," ")+" · "+new Date(item.created_at).toLocaleString()));
-  const mail=node("a","admin-mail",item.name+" · "+item.email);mail.href="mailto:"+encodeURIComponent(item.email)+"?subject="+encodeURIComponent("Re: "+item.subject);card.append(mail,node("p","",item.message));
+  head.append(node("h3","",item.subject||"Support request"),node("span","admin-status",item.status||"new"));card.append(head);
+  card.append(node("p","admin-note",(item.topic||"general").replaceAll("_"," ")+" · "+new Date(item.created_at).toLocaleString()));
+  const mail=node("a","admin-mail",(item.name||"Visitor")+" · "+(item.email||"No email provided"));mail.href="mailto:"+encodeURIComponent(item.email||"")+"?subject="+encodeURIComponent("Re: "+item.subject);card.append(mail,node("p","",item.message));
   if(item.related_url){const link=node("a","admin-mail","Open related link");link.href=item.related_url;link.target="_blank";link.rel="noopener noreferrer";card.append(link);}
   const select=node("select","");for(const [v,l] of [["new","New"],["in_progress","In progress"],["resolved","Resolved"],["closed","Closed"]]){const o=node("option","",l);o.value=v;o.selected=item.status===v;select.append(o);}
   select.addEventListener("change",async()=>{const {error}=await supabase.from("community_messages").update({status:select.value}).eq("id",item.id);if(error){message("Could not update message: "+error.message,true);select.value=item.status;}else message("Message status updated.");});
