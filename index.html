@@ -132,6 +132,12 @@
             </form>
             <div id="adminTaskList"></div>
           </section>
+          <section id="adminCommunity" class="admin-panel" hidden>
+            <div class="admin-top"><div><p class="eyebrow">Community operations</p><h2>Contact, newsletter & volunteers</h2><p class="muted">Manage private messages, newsletter consent records and volunteer invitations.</p></div><button id="refreshCommunity" class="button button-outline button-small">Refresh</button></div>
+            <div class="admin-card"><h3>Invite an approved volunteer</h3><p class="admin-note">This sends an account invitation. The recipient sets their own password through the secure invitation email.</p><form id="volunteerInviteForm" class="admin-controls" style="grid-template-columns:1fr 1fr"><label>Volunteer email<input id="inviteVolunteerEmail" type="email" maxlength="254" required></label><label>Display name<input id="inviteVolunteerName" maxlength="80" placeholder="Optional"></label><div><button class="button button-dark" type="submit">Send invitation</button></div></form></div>
+            <div class="admin-card"><h3>Contact & correction inbox</h3><p class="admin-note">Messages are private and visible only to administrators.</p><div id="communityMessageList"></div></div>
+            <div class="admin-card"><div class="admin-top"><div><h3>Newsletter subscribers</h3><p class="admin-note">Only people who opted in are listed. Keep addresses private.</p></div><button id="exportNewsletter" class="button button-outline button-small" type="button">Export CSV</button></div><div id="newsletterAdminList"></div></div>
+          </section>
         </section>
       </div>
     </section>
