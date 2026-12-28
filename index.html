@@ -110,39 +110,56 @@
 
 
     <section class="volunteer-signup" id="volunteer-signup" aria-labelledby="volunteer-signup-title">
-      <div class="volunteer-signup-intro">
-        <p class="eyebrow">Discover · Credit · Share</p>
-        <h2 id="volunteer-signup-title">Help the recipe garden grow.</h2>
-        <p>Would you like to help Petal & Plate discover good recipes and give their creators the credit they deserve? Tell us a little about the kind of help you would enjoy.</p>
-        <p class="volunteer-signup-note">Every application is reviewed. If there is a suitable volunteer role, we will contact you with next steps. Submitting this form does not create an account.</p>
+      <div class="volunteer-signup-inner">
+        <div class="volunteer-signup-intro">
+          <p class="eyebrow">A little help goes a long way</p>
+          <p class="volunteer-kicker">PETAL &amp; PLATE · COMMUNITY</p>
+          <h2 id="volunteer-signup-title">Good recipes grow <em>when we share.</em></h2>
+          <p class="volunteer-lede">Help us bring thoughtful food inspiration together, make it easier to discover wonderful recipes, and make sure the people who created them get the credit.</p>
+          <div class="volunteer-points" aria-label="Ways to contribute">
+            <span><i>01</i> Find and research recipes</span>
+            <span><i>02</i> Check sources and credits</span>
+            <span><i>03</i> Shape collections and social ideas</span>
+          </div>
+          <p class="volunteer-signup-note"><strong>What happens next?</strong> We’ll review your application and contact you by email if there’s a suitable way to get involved. This form is an application, not an automatic account registration.</p>
+        </div>
+        <div class="volunteer-form-card">
+          <div class="volunteer-form-heading">
+            <div><p class="eyebrow">GET INVOLVED</p><h3>Apply to volunteer</h3></div>
+            <span class="volunteer-time"><span aria-hidden="true">✳</span> About 2 minutes</span>
+          </div>
+          <form id="volunteerApplicationForm" class="volunteer-application-form">
+            <div class="volunteer-fields">
+              <label class="field-wrap">Your name
+                <input id="volunteerApplicantName" name="fullName" maxlength="80" autocomplete="name" placeholder="How should we address you?" required>
+              </label>
+              <label class="field-wrap">Email address
+                <input id="volunteerApplicantEmail" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required>
+              </label>
+              <label class="field-wrap volunteer-field-wide">How would you like to help?
+                <select id="volunteerApplicantInterests" name="interests" required>
+                  <option value="">Choose an area you’re interested in</option>
+                  <option>Research recipes and original sources</option>
+                  <option>Check creator names and recipe credits</option>
+                  <option>Organise recipes into collections</option>
+                  <option>Help with social media ideas</option>
+                  <option>A little bit of everything</option>
+                </select>
+              </label>
+              <label class="field-wrap volunteer-field-wide">A short message <span class="volunteer-optional">(optional)</span>
+                <textarea id="volunteerApplicantMessage" name="message" maxlength="1000" rows="4" placeholder="Tell us what interests you or what you’d enjoy contributing…"></textarea>
+              </label>
+            </div>
+            <label class="volunteer-honeypot" aria-hidden="true">Leave this field empty
+              <input id="volunteerWebsite" name="website" tabindex="-1" autocomplete="off">
+            </label>
+            <p class="volunteer-privacy-note"><span aria-hidden="true">⌑</span> Your details are only used to review your application and contact you about volunteering. Please leave out private details such as your home address or passwords.</p>
+            <button id="volunteerApplicationSubmit" class="button button-dark volunteer-submit" type="submit"><span>Send my application</span><span aria-hidden="true">↗</span></button>
+            <p id="volunteerApplicationMessage" class="volunteer-application-message" role="status" aria-live="polite" hidden></p>
+          </form>
+          <p class="volunteer-form-footnote">Discover · Credit · Share</p>
+        </div>
       </div>
-      <form id="volunteerApplicationForm" class="volunteer-application-form">
-        <label class="field-wrap">Your name
-          <input id="volunteerApplicantName" name="fullName" maxlength="80" autocomplete="name" required>
-        </label>
-        <label class="field-wrap">Email address
-          <input id="volunteerApplicantEmail" name="email" type="email" maxlength="254" autocomplete="email" required>
-        </label>
-        <label class="field-wrap">How would you like to help?
-          <select id="volunteerApplicantInterests" name="interests" required>
-            <option value="">Choose an area</option>
-            <option>Research recipes and original sources</option>
-            <option>Check creator names and recipe credits</option>
-            <option>Organise recipes into collections</option>
-            <option>Help with social media ideas</option>
-            <option>A little bit of everything</option>
-          </select>
-        </label>
-        <label class="field-wrap">A short message (optional)
-          <textarea id="volunteerApplicantMessage" name="message" maxlength="1000" rows="4" placeholder="Tell us what interests you or what you would like to contribute."></textarea>
-        </label>
-        <label class="volunteer-honeypot" aria-hidden="true">Leave this field empty
-          <input id="volunteerWebsite" name="website" tabindex="-1" autocomplete="off">
-        </label>
-        <p class="volunteer-privacy-note">Please do not include your home address, phone number, passwords or other private details. Your name and email will only be used to review this application and contact you about volunteering.</p>
-        <button id="volunteerApplicationSubmit" class="button button-dark" type="submit">Send volunteer application ↗</button>
-        <p id="volunteerApplicationMessage" class="volunteer-application-message" role="status" aria-live="polite" hidden></p>
-      </form>
     </section>
 
   <footer class="site-footer"><div class="footer-brand">Petal <span>&</span> Plate</div><p>A considered collection of good things.</p><div class="footer-bottom"><span>MADE FOR YOUR KITCHEN, WITH CARE.</span><div><button class="text-button" data-action="export">Export data</button><button class="text-button" data-action="import">Restore backup</button><button class="text-button" data-action="about-storage">About your data</button><a class="text-button" href="#volunteer-signup">Apply to volunteer</a><a class="text-button" href="volunteers.html">Volunteer portal</a></div></div></footer>
