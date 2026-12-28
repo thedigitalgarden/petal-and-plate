@@ -31,7 +31,7 @@
       <button data-view="pantry" class="nav-link">Pantry</button>
       <button data-view="journal" class="nav-link">Journal</button>
       <button data-view="profile" class="nav-link">My Profile</button>
-      <a class="nav-link" href="about.html">Our story</a><a class="nav-link" href="community.html">Community</a><a class="nav-link" href="volunteers.html">Volunteer portal</a><a class="nav-link" href="#volunteer-signup">Apply to help</a><button class="nav-link" type="button" data-view="admin">Admin sign in</button>
+      <a class="nav-link" href="about.html">Our story</a><a class="nav-link" href="community.html">Community</a><a class="nav-link" href="support.html">Help &amp; Support</a><a class="nav-link" href="volunteers.html">Volunteer portal</a><a class="nav-link" href="#volunteer-signup">Apply to help</a><button class="nav-link" type="button" data-view="admin">Admin sign in</button>
     </nav>
     <div class="header-actions">
       <button class="icon-button" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
@@ -124,7 +124,7 @@
           <p class="profile-footnote">You can still browse the public recipe collection without an account.</p>
         </section>
         <section id="profileSignedIn" class="profile-card" hidden>
-          <div class="profile-account-head"><div><p class="eyebrow">Your member space</p><h3>Welcome back.</h3><p class="muted" id="profileEmail"></p></div><span class="profile-flower">✳</span></div>
+          <div class="profile-account-head"><div><p class="eyebrow">Your member space</p><h3>Welcome back.</h3><p class="muted" id="profileEmail"></p><span id="profileRoleBadge" class="member-role-badge" hidden>✳ Approved Volunteer</span></div><span class="profile-flower">✳</span></div>
           <div class="profile-stats" id="profileStats"></div>
           <p class="profile-sync-note" id="profileSyncStatus">Your personal kitchen is synced to your account.</p>
           <div class="profile-actions"><button class="button button-outline" id="profileSyncNow" type="button">Save my latest changes</button><button class="button button-outline" id="profileSignOut" type="button">Sign out</button></div>
@@ -219,7 +219,7 @@
       </div>
     </section>
 
-  <footer class="site-footer"><div class="footer-brand">Petal <span>&</span> Plate</div><p>A considered collection of good things.</p><div class="footer-bottom"><span>MADE FOR YOUR KITCHEN, WITH CARE.</span><div><button class="text-button" data-action="export">Export data</button><button class="text-button" data-action="import">Restore backup</button><button class="text-button" data-action="about-storage">About your data</button><a class="text-button" href="#volunteer-signup">Apply to volunteer</a><a class="text-button" href="volunteers.html">Volunteer portal</a><a class="text-button" href="about.html">Our story</a></div></div></footer>
+  <footer class="site-footer"><div class="footer-brand">Petal <span>&</span> Plate</div><p>A considered collection of good things.</p><div class="footer-bottom"><span>MADE FOR YOUR KITCHEN, WITH CARE.</span><div><button class="text-button" data-action="export">Export data</button><button class="text-button" data-action="import">Restore backup</button><button class="text-button" data-action="about-storage">About your data</button><a class="text-button" href="#volunteer-signup">Apply to volunteer</a><a class="text-button" href="volunteers.html">Volunteer portal</a><a class="text-button" href="support.html">Help &amp; Support</a><a class="text-button" href="about.html">Our story</a></div></div></footer>
 
   <dialog id="recipeDialog" class="dialog"><form id="recipeForm" method="dialog" class="dialog-card"><div class="dialog-head"><div><p class="eyebrow">A new page in your collection</p><h2 id="recipeDialogTitle">Add a recipe</h2></div><button type="button" class="close-button" data-close aria-label="Close">×</button></div>
     <input type="hidden" id="recipeId">
