@@ -12,8 +12,8 @@ function busy(button,on,label){button.disabled=on;if(on){button.dataset.old=butt
 async function checkSession(){
  const {data:{session}}=await supabase.auth.getSession();
  if(!session){location.replace("admin-login.html");return;}
- const {data,isError}=await supabase.rpc("is_admin");
- if(isError||data!==true){await supabase.auth.signOut();location.replace("admin-login.html?unauthorized=1");return;}
+ const {data,error}=await supabase.rpc("is_admin");
+ if(error||data!==true){await supabase.auth.signOut();location.replace("admin-login.html?unauthorized=1");return;}
  $("adminDashboard").hidden=false;
  $("adminSignedInAs").textContent=session.user.email||"Administrator";
  await Promise.all([loadSupportTickets(),loadApplications(),loadSubmissions(),loadPublishedRecipes()]);
