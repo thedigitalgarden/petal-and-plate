@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f4ed">
+<meta name="description" content="Private administrator sign in for Petal & Plate.">
+<title>Admin Login | Petal & Plate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.admin-auth-page{max-width:520px;margin:0 auto;padding:75px 20px 100px}.admin-auth-card{background:var(--paper);border:1px solid var(--line);padding:clamp(22px,5vw,38px)}.admin-auth-card h1{font:400 clamp(36px,6vw,50px)/1.1 var(--serif);margin:8px 0 12px}.admin-auth-card>p:not(.eyebrow){font-size:13px;line-height:1.8;color:var(--muted)}.admin-auth-form{display:grid;gap:14px;margin-top:25px}.admin-auth-form label{display:grid;gap:7px;font-size:12px}.admin-auth-form input{padding:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}.admin-auth-links{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:18px}.admin-auth-message{font-size:12px;line-height:1.6;min-height:18px;color:var(--rose)}.admin-auth-message[data-state=success]{color:#52704d}
+</style>
+</head>
+<body>
+<header class="site-header"><a class="wordmark" href="index.html">Petal <span>&</span> Plate<small>A CONSIDERED COLLECTION</small></a><nav class="main-nav"><a class="nav-link" href="index.html">Recipe collection</a><a class="nav-link" href="admin.html">Admin dashboard</a></nav></header>
+<main class="admin-auth-page">
+<section class="admin-auth-card">
+<p class="eyebrow">Private · Administrator access</p>
+<h1>Admin sign in</h1>
+<p>Sign in with your authorised Petal & Plate administrator account. Once verified, you'll have access to recipe management and the private admin dashboard.</p>
+<form id="adminLoginForm" class="admin-auth-form">
+<label>Email address<input id="adminEmail" type="email" autocomplete="username" required></label>
+<label>Password<input id="adminPassword" type="password" autocomplete="current-password" required></label>
+<button id="adminLoginButton" class="button button-dark" type="submit">Sign in securely ↗</button>
+</form>
+<p id="adminLoginMessage" class="admin-auth-message" role="status" aria-live="polite"></p>
+<div class="admin-auth-links"><button id="adminReset" class="text-button" type="button">Forgot password?</button><a class="text-button" href="index.html">Back to Petal & Plate</a></div>
+</section>
+</main>
+<script type="module" src="admin-login.js"></script>
+</body></html>
