@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f4ed">
+<meta name="description" content="Share a recipe with Petal & Plate for consideration.">
+<title>Submit a Recipe | Petal & Plate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.submit-page{max-width:850px;margin:0 auto;padding:64px 22px 90px}
+.submit-intro{text-align:center;max-width:690px;margin:0 auto 34px}
+.submit-intro h1{font:400 clamp(38px,6vw,60px)/1.1 var(--serif);margin:8px 0 14px}
+.submit-intro h1 em{color:var(--rose)}
+.submit-intro p:not(.eyebrow){color:var(--muted);font-size:14px;line-height:1.8}
+.submit-panel{background:var(--paper);border:1px solid var(--line);padding:clamp(18px,4vw,32px)}
+.submit-form{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.submit-form label{display:grid;gap:7px;font-size:12px;color:var(--ink)}
+.submit-form input,.submit-form select,.submit-form textarea{width:100%;padding:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;border-radius:2px}
+.submit-form textarea{min-height:100px;resize:vertical}
+.submit-form .wide{grid-column:1/-1}
+.submit-help{font-size:11px;line-height:1.6;color:var(--muted)}
+.submit-check{display:flex!important;grid-template-columns:18px 1fr;align-items:start;gap:10px!important;line-height:1.6}
+.submit-check input{width:16px;margin-top:3px}
+.submit-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#submitMessage{padding:13px;line-height:1.6;margin:0 0 16px}
+#submitMessage[data-state=success]{background:#e9f2e7;color:#315b32}
+#submitMessage[data-state=error]{background:#fbe8e6;color:#8a2822}
+@media(max-width:620px){.submit-page{padding:44px 16px 65px}.submit-form{grid-template-columns:1fr}.submit-form .wide{grid-column:auto}}
+</style>
+</head>
+<body>
+<header class="site-header">
+<a class="wordmark" href="index.html">Petal <span>&</span> Plate<small>A CONSIDERED COLLECTION</small></a>
+<div class="header-actions"><a class="text-button" href="index.html">Recipe collection</a><a class="text-button" href="community.html">Community</a><a class="button button-outline button-small" href="admin.html">Admin sign in</a></div>
+</header>
+<main class="submit-page">
+<div class="submit-intro">
+<p class="eyebrow">A little something to share</p>
+<h1>Have a recipe for <em>our garden?</em></h1>
+<p>Send it to Petal & Plate for consideration. You don't need an account. Every suggestion is checked by the site administrator before anything is added to the public collection.</p>
+</div>
+<section class="submit-panel">
+<p id="submitMessage" role="status" aria-live="polite" hidden></p>
+<form id="publicRecipeForm" class="submit-form">
+<label>Recipe title *<input id="publicTitle" maxlength="120" required placeholder="What is this recipe called?"></label>
+<label>Category<select id="publicCategory" required><option value="">Choose a category</option><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Desserts</option><option>Snacks</option><option>Drinks</option><option>Baking</option><option>Appetizers</option><option>Sides</option><option>Sauces and Condiments</option><option>Other</option></select></label>
+<label>Your name *<input id="publicName" maxlength="100" required autocomplete="name"></label>
+<label>Your email *<input id="publicEmail" type="email" maxlength="254" required autocomplete="email"></label>
+<label>Cuisine<input id="publicCuisine" maxlength="60" placeholder="e.g. Caribbean"></label>
+<label>Difficulty<select id="publicDifficulty"><option value="">Not specified</option><option>Easy</option><option>Moderate</option><option>Advanced</option></select></label>
+<label>Prep time (minutes)<input id="publicPrep" type="number" min="0" max="1440"></label>
+<label>Cook time (minutes)<input id="publicCook" type="number" min="0" max="1440"></label>
+<label>Servings<input id="publicServings" type="number" min="1" max="100"></label>
+<label>Tags<input id="publicTags" maxlength="250" placeholder="Separate with commas"></label>
+<label class="wide">Short description<textarea id="publicDescription" maxlength="600" rows="3" placeholder="A short note about the dish"></textarea></label>
+<label class="wide">Ingredients or ingredient outline<textarea id="publicIngredients" maxlength="5000" rows="5" placeholder="A brief outline is fine. Only include full ingredient text if you have permission."></textarea></label>
+<label class="wide">Preparation notes<textarea id="publicInstructions" maxlength="5000" rows="5" placeholder="Summarise the method in your own words, or add notes. Link to the original recipe rather than copying protected text."></textarea></label>
+<label>Original creator / publication<input id="publicCreator" maxlength="120" placeholder="Name or publication"></label>
+<label>Original recipe link *<input id="publicSource" type="url" maxlength="1000" required placeholder="https://…"></label>
+<label class="submit-check wide"><input id="publicAttribution" type="checkbox" required><span>I have identified the original source and have permission to share any text or images I submit. I understand that credit alone does not grant permission to copy protected content.</span></label>
+<p class="submit-help wide">Please don't upload someone else's photo. If your suggestion is approved, we may contact you at the email above if we need clarification. Your contact details are only for reviewing this submission.</p>
+<div class="submit-actions wide"><button id="publicSubmitButton" class="button button-dark" type="submit">Send recipe for review ↗</button><a class="text-button" href="index.html">Cancel</a></div>
+</form>
+</section>
+</main>
+<footer class="site-footer"><p>Petal & Plate · Good recipes deserve to be shared.</p><a href="index.html">Return to the recipe collection</a></footer>
+<script type="module" src="public-recipe-submit.js"></script>
+</body>
+</html>
