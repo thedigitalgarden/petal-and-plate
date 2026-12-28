@@ -133,6 +133,7 @@
             <label>Interests<input id="profileInterests" maxlength="300" placeholder="e.g. Caribbean food, baking, recipe research"></label>
             <label>Availability<select id="profileAvailability"><option value="">Choose availability</option><option>Occasionally</option><option>1–2 hours per week</option><option>3–5 hours per week</option><option>Flexible / varies</option></select></label>
             <label>Short introduction<textarea id="profileBio" maxlength="500" placeholder="What would you enjoy contributing?"></textarea></label>
+            <label class="checkline"><input id="profilePublic" type="checkbox"> <span>Show my display name, role, interests and introduction in the public contributor directory. My email and private account details will never be shown.</span></label>
             <button id="profileSave" class="button button-outline" type="submit">Save profile</button>
           </form>
         </div>
@@ -162,7 +163,7 @@
             <label>Tags<input id="submissionTags" maxlength="250" placeholder="e.g. quick, family, vegetarian (comma separated)"></label>
             <label>Original creator<input id="submissionCreator" maxlength="120" placeholder="Creator or publication name"></label>
             <label>Original recipe link *<input id="submissionUrl" type="url" placeholder="https://…" required></label>
-            <label>Photo link (optional)<input id="submissionPhotoUrl" type="url" placeholder="Link to a photo you own or have permission to share"></label>
+            <label>Upload a recipe photo (optional)<input id="submissionPhotoFile" type="file" accept="image/jpeg,image/png,image/webp"><span class="submission-meta">JPG, PNG or WebP · maximum 5 MB. Upload only photos you created or have permission to share.</span></label><input id="submissionPhotoUrl" type="hidden">
             <label class="checkline"><input id="submissionAttribution" type="checkbox"> <span>I have identified the original source and have permission to share any text or images I submit. I understand that giving credit alone does not grant permission to copy protected content.</span></label>
             <div class="task-actions">
               <button id="submissionDraft" class="button button-outline" type="submit" name="submissionIntent" value="draft">Save draft</button>
