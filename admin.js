@@ -9,10 +9,19 @@ let editingPublishedId=null;
 function node(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;}
 function message(txt,error=false){$("adminMessage").textContent=txt;$("adminMessage").dataset.state=error?"error":"success";$("adminMessage").hidden=!txt;}
 function busy(button,on,label){button.disabled=on;if(on){button.dataset.old=button.textContent;button.textContent=label||"Please wait…";}else if(button.dataset.old){button.textContent=button.dataset.old;delete button.dataset.old;}}
-async function checkSession(){const {data:{session}}=await supabase.auth.getSession();if(!session){$("adminLogin").hidden=false;$("adminDashboard").hidden=true;return;}const {data,isError}=await supabase.rpc("is_admin");if(isError||data!==true){await supabase.auth.signOut();$("adminLoginMessage").textContent="This account is not authorised for administrator access.";return;}$("adminLogin").hidden=true;$("adminDashboard").hidden=false;$("adminSignedInAs").textContent=session.user.email||"Administrator";await Promise.all([loadSupportTickets(),loadApplications(),loadSubmissions(),loadPublishedRecipes()]);}
-$("adminLoginForm").addEventListener("submit",async e=>{e.preventDefault();const b=$("adminLoginButton");busy(b,true,"Signing in…");$("adminLoginMessage").textContent="";const {error}=await supabase.auth.signInWithPassword({email:$("adminEmail").value.trim(),password:$("adminPassword").value});busy(b,false);if(error){$("adminLoginMessage").textContent=error.message;return;} $("adminPassword").value="";await checkSession();});
-$("adminReset").addEventListener("click",async()=>{const email=$("adminEmail").value.trim();if(!email){$("adminLoginMessage").textContent="Enter your administrator email first.";return;}const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});$("adminLoginMessage").textContent=error?error.message:"If password reset is enabled for this account, an email will be sent.";});
-$("adminLogout").addEventListener("click",async()=>{await supabase.auth.signOut();applications=[];await checkSession();});
+async function checkSession(){
+ const {data:{session}}=await supabase.auth.getSession();
+ if(!session){location.replace("admin-login.html");return;}
+ const {data,isError}=await supabase.rpc("is_admin");
+ if(isError||data!==true){await supabase.auth.signOut();location.replace("admin-login.html?unauthorized=1");return;}
+ $("adminDashboard").hidden=false;
+ $("adminSignedInAs").textContent=session.user.email||"Administrator";
+ await Promise.all([loadSupportTickets(),loadApplications(),loadSubmissions(),loadPublishedRecipes()]);
+}
+$("adminLogout").addEventListener("click",async()=>{
+ await supabase.auth.signOut();
+ location.replace("admin-login.html?loggedout=1");
+});
 document.querySelectorAll("[data-admin-tab]").forEach(btn=>btn.addEventListener("click",()=>{const tab=btn.dataset.adminTab;$("adminSupportTickets").hidden=tab!=="support";$("adminApplications").hidden=tab!=="applications";$("adminSubmissions").hidden=tab!=="submissions";$("adminRecipes").hidden=tab!=="recipes";document.querySelectorAll("[data-admin-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));if(tab==="support")loadSupportTickets();if(tab==="applications")loadApplications();if(tab==="submissions")loadSubmissions();if(tab==="recipes")loadPublishedRecipes();}));
 
 async function loadSupportTickets(){
