@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script src="app.js?v=11" defer></script>
+  <script src="app.js?v=12" defer></script>
   <style>
   .admin-page{max-width:1100px;margin:0 auto;padding:42px 22px 70px}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.admin-top h1{font:400 clamp(32px,5vw,52px) var(--serif);margin:5px 0}.admin-panel{background:var(--surface,var(--paper));border:1px solid var(--line);padding:24px;margin:20px 0}.admin-login{max-width:480px;margin:30px auto}.admin-login form,.admin-controls{display:grid;gap:12px}.admin-login label,.admin-controls label{display:grid;gap:7px;font-size:12px}.admin-login input,.admin-controls input,.admin-controls select{padding:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit}.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.admin-stat{border:1px solid var(--line);padding:15px;background:var(--bg)}.admin-stat strong{font:400 30px var(--serif);display:block}.admin-stat span{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}.admin-controls{grid-template-columns:1fr 200px;margin:18px 0}.admin-card{border:1px solid var(--line);padding:18px;margin:12px 0}.admin-card h3{font:400 21px var(--serif);margin:0 0 8px}.admin-card p{font-size:13px;line-height:1.6;overflow-wrap:anywhere}.admin-card-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.admin-status{font-size:10px;text-transform:uppercase;letter-spacing:1px;background:var(--rose-pale);padding:6px 9px;color:var(--rose)}.admin-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.admin-mail{color:var(--rose);overflow-wrap:anywhere}.admin-note{color:var(--muted);font-size:11px}.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.admin-tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper)}#adminMessage{padding:12px;margin:12px 0}#adminMessage[data-state=error]{background:#fbe8e6;color:#8a2822}#adminMessage[data-state=success]{background:#e9f2e7;color:#315b32}@media(max-width:650px){.admin-stats{grid-template-columns:repeat(2,1fr)}.admin-controls{grid-template-columns:1fr}.admin-panel{padding:17px}.admin-top{align-items:flex-start;flex-direction:column}}
   </style>
@@ -31,12 +31,12 @@
       <button data-view="pantry" class="nav-link">Pantry</button>
       <button data-view="journal" class="nav-link">Journal</button>
       <button data-view="profile" class="nav-link">My Profile</button>
-      <a class="nav-link" href="about.html">Our story</a><a class="nav-link" href="community.html">Community</a><a class="nav-link" href="support.html">Help &amp; Support</a><a class="nav-link" href="volunteers.html">Volunteer portal</a><a class="nav-link" href="#volunteer-signup">Apply to help</a><button class="nav-link" type="button" data-view="admin">Admin sign in</button>
+      <a class="nav-link" href="about.html">Our story</a><a class="nav-link" href="community.html">Community</a><a class="nav-link" href="support.html">Help &amp; Support</a><a class="nav-link" href="volunteers.html">Volunteer portal</a><a class="nav-link" href="submit-recipe.html">Submit a recipe</a><a class="nav-link" href="#volunteer-signup">Apply to help</a><button class="nav-link" type="button" data-view="admin">Admin sign in</button>
     </nav>
     <div class="header-actions">
       <button class="icon-button" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
       <button class="button button-outline button-small" id="myProfileButton" type="button" data-view="profile">My Profile</button>
-      <button class="button button-outline button-small" id="adminLoginButton" type="button">Admin login</button>
+      <button class="button button-outline button-small" id="adminLoginButton" type="button">Admin sign in</button>
       <button id="headerAddRecipeButton" class="button button-dark button-small" data-admin-only data-action="new-recipe" hidden aria-label="Add a shared recipe">＋ Add recipe</button>
       <button class="button button-outline button-small" id="adminLogoutButton" type="button" data-admin-only hidden>Log out</button>
     </div>
@@ -50,7 +50,7 @@
         <p class="hero-intro">A personal collection of recipes worth keeping. Discover something delicious, save your favourites, and bring inspiration from your favourite creators into one beautiful place.</p>
         <div class="hero-actions">
           <button class="button button-dark" data-admin-only data-action="new-recipe" hidden>Add your first recipe <span>↗</span></button>
-          <button class="text-button" data-view="discover">Explore your collection <span>→</span></button>
+          <a class="button button-outline" href="submit-recipe.html">Share a recipe for review ↗</a><button class="text-button" data-view="discover">Explore your collection <span>→</span></button>
         </div>
         <p class="hero-note"><span class="tiny-flower">✳</span> YOUR KITCHEN, YOUR LITTLE CORNER OF THE WORLD.</p>
       </div>
