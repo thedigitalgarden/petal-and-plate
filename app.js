@@ -24,8 +24,8 @@ function minutes(r){return (Number(r.prep)||0)+(Number(r.cook)||0);}
 function categoryOptions(){return CATEGORIES.map(c=>'<option>'+esc(c)+'</option>').join('');}
 function init(){
   setupApiBridge();setAdminUI();
-  $('adminLoginButton').addEventListener('click',()=>{location.href='admin.html';});
-  $('welcomeAdminLogin').addEventListener('click',()=>{location.href='admin.html';});
+  $('adminLoginButton').addEventListener('click',()=>{location.href='admin-login.html';});
+  $('welcomeAdminLogin').addEventListener('click',()=>{location.href='admin-login.html';});
   $('adminLogoutButton').addEventListener('click',()=>{adminToken='';sessionStorage.removeItem(TOKEN_KEY);setAdminUI();notify('You are logged out.');});
   $('adminLoginForm').addEventListener('submit',loginAdmin);
   // Install click handling before rendering anything, so a render error cannot disable controls.
@@ -121,7 +121,7 @@ async function saveCloudRecipe(recipe){
  if(!result.success){if((result.error||'').toLowerCase().includes('session')){adminToken='';sessionStorage.removeItem(TOKEN_KEY);setAdminUI();}throw new Error(result.error||'Recipe could not be saved.');}
 }
 function handleClick(e){
- const nav=e.target.closest('[data-view]');if(nav){if(nav.dataset.view==='admin'){location.href='admin.html';return;}showView(nav.dataset.view);return;}
+ const nav=e.target.closest('[data-view]');if(nav){if(nav.dataset.view==='admin'){location.href='admin-login.html';return;}showView(nav.dataset.view);return;}
  const action=e.target.closest('[data-action]');if(action){runAction(action.dataset.action,action);return;}
  const cat=e.target.closest('[data-category]');if(cat){$('categoryFilter').value=cat.dataset.category;document.querySelectorAll('.category-chip').forEach(x=>x.classList.toggle('active',x===cat));renderRecipes();return;}
  const close=e.target.closest('[data-close]');if(close){close.closest('dialog').close();return;}
