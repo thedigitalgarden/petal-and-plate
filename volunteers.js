@@ -50,7 +50,78 @@ async function refreshSession() {
   if (!currentUser || settingPassword) return;
   isAdmin = false;
   $("signedInAs").textContent = currentUser.email || "Signed in";
-  await loadSubmissions();
+  await Promise.all([ensureVolunteerProfile(), loadVolunteerTasks(), loadSubmissions()]);
+}
+
+async function ensureVolunteerProfile() {
+  const { data, error } = await supabase.from("volunteer_profiles").select("id,display_name,role,bio,interests,availability").eq("id", currentUser.id).maybeSingle();
+  if (error) { showMessage("Could not load your profile: " + error.message, true); return; }
+  if (!data) {
+    const { error: insertError } = await supabase.from("volunteer_profiles").insert({ id: currentUser.id, display_name: (currentUser.email || "Volunteer").split("@")[0] });
+    if (insertError && insertError.code !== "23505") { showMessage("Could not create your profile: " + insertError.message, true); return; }
+  }
+  const profile = data || { display_name: (currentUser.email || "Volunteer").split("@")[0] };
+  $("profileDisplayName").value = profile.display_name || "";
+  $("profileRole").value = profile.role || "Recipe researcher";
+  $("profileBio").value = profile.bio || "";
+  $("profileInterests").value = (profile.interests || []).join(", ");
+  $("profileAvailability").value = profile.availability || "";
+}
+
+$("volunteerProfileForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const button = $("profileSave"); setBusy(button, true, "Saving…");
+  const interests = $("profileInterests").value.split(",").map(x => x.trim()).filter(Boolean).slice(0, 12);
+  const { error } = await supabase.from("volunteer_profiles").upsert({
+    id: currentUser.id,
+    display_name: $("profileDisplayName").value.trim() || "Volunteer",
+    role: $("profileRole").value,
+    interests,
+    availability: $("profileAvailability").value || null,
+    bio: $("profileBio").value.trim() || null,
+    updated_at: new Date().toISOString()
+  }, { onConflict: "id" });
+  setBusy(button, false);
+  showMessage(error ? "Could not save profile: " + error.message : "Your contributor profile has been saved.", !!error);
+});
+
+async function loadVolunteerTasks() {
+  const list = $("volunteerTaskList");
+  list.replaceChildren(element("p", "muted", "Loading tasks…"));
+  const { data, error } = await supabase.from("volunteer_tasks")
+    .select("id,title,description,category,status,assigned_to,due_date")
+    .order("due_date", { ascending: true, nullsFirst: false });
+  if (error) { list.replaceChildren(element("p", "muted", "Could not load tasks: " + error.message)); return; }
+  list.replaceChildren();
+  if (!data?.length) { list.append(element("p", "muted", "There are no open or assigned tasks right now. Check back soon.")); return; }
+  for (const task of data) {
+    const card = element("article", "task-card");
+    card.append(element("h3", "", task.title));
+    card.append(element("p", "task-meta", [task.category, task.due_date ? "Due " + dateLabel(task.due_date) : "Flexible timing", task.status.replaceAll("_", " ")].join(" · ")));
+    if (task.description) card.append(element("p", "", task.description));
+    const actions = element("div", "task-actions");
+    if (task.status === "open") {
+      const claim = element("button", "button button-dark button-small", "Take this task");
+      claim.type = "button"; claim.addEventListener("click", async () => {
+        claim.disabled = true;
+        const { error: claimError } = await supabase.rpc("claim_volunteer_task", { p_task_id: task.id });
+        showMessage(claimError ? claimError.message : "Task added to your workspace.", !!claimError);
+        await loadVolunteerTasks();
+      });
+      actions.append(claim);
+    } else if (task.assigned_to === currentUser.id) {
+      if (task.status === "claimed") {
+        const start = element("button", "button button-outline button-small", "Start task");
+        start.type = "button"; start.addEventListener("click", async () => { const { error: e } = await supabase.rpc("update_own_volunteer_task", { p_task_id: task.id, p_status: "in_progress" }); showMessage(e ? e.message : "Task marked in progress.", !!e); await loadVolunteerTasks(); }); actions.append(start);
+      }
+      if (task.status === "claimed" || task.status === "in_progress") {
+        const done = element("button", "button button-dark button-small", "Mark complete");
+        done.type = "button"; done.addEventListener("click", async () => { const { error: e } = await supabase.rpc("update_own_volunteer_task", { p_task_id: task.id, p_status: "completed" }); showMessage(e ? e.message : "Thank you — task marked complete.", !!e); await loadVolunteerTasks(); }); actions.append(done);
+      }
+    }
+    if (actions.childElementCount) card.append(actions);
+    list.append(card);
+  }
 }
 
 async function loadSubmissions() {
@@ -58,7 +129,7 @@ async function loadSubmissions() {
   list.replaceChildren(element("p", "muted", "Loading submissions…"));
   const { data, error } = await supabase
     .from("recipe_submissions")
-    .select("id,volunteer_id,title,description,source_name,source_url,status,admin_notes,created_at,updated_at,ingredients,instructions")
+    .select("id,volunteer_id,title,description,source_name,source_url,status,admin_notes,created_at,updated_at,ingredients,instructions,category,cuisine,difficulty,prep_minutes,cook_minutes,servings,tags,photo_url,attribution_confirmed")
     .order("created_at", { ascending: false });
   if (error) {
     list.replaceChildren(element("p", "muted", "Could not load submissions: " + error.message));
@@ -83,7 +154,10 @@ async function loadSubmissions() {
       card.append(source);
     }
     if (item.admin_notes) card.append(element("p", "admin-note", "Review note: " + item.admin_notes));
-    if (item.volunteer_id === currentUser.id && (item.status === "pending" || item.status === "changes_requested")) {
+    if (item.category || item.cuisine || item.prep_minutes || item.cook_minutes || item.servings) card.append(element("p", "submission-meta", [item.category,item.cuisine,item.prep_minutes != null ? "Prep " + item.prep_minutes + "m" : "",item.cook_minutes != null ? "Cook " + item.cook_minutes + "m" : "",item.servings ? item.servings + " servings" : ""].filter(Boolean).join(" · ")));
+    if (item.tags?.length) card.append(element("p", "submission-meta", "Tags: " + item.tags.join(", ")));
+    if (item.photo_url) { const photo = element("a", "submission-source", "View credited photo link"); photo.href = item.photo_url; photo.target = "_blank"; photo.rel = "noopener noreferrer"; card.append(photo); }
+    if (item.volunteer_id === currentUser.id && ["draft","pending","changes_requested"].includes(item.status)) {
       const edit = element("button", "button button-outline button-small", "Edit submission");
       edit.type = "button";
       edit.addEventListener("click", () => openEdit(item));
@@ -111,6 +185,15 @@ function openEdit(item) {
   $("submissionInstructions").value = item.instructions || "";
   $("submissionCreator").value = item.source_name || "";
   $("submissionUrl").value = item.source_url || "";
+  $("submissionCategory").value = item.category || "";
+  $("submissionCuisine").value = item.cuisine || "";
+  $("submissionDifficulty").value = item.difficulty || "";
+  $("submissionPrep").value = item.prep_minutes ?? "";
+  $("submissionCook").value = item.cook_minutes ?? "";
+  $("submissionServings").value = item.servings ?? "";
+  $("submissionTags").value = (item.tags || []).join(", ");
+  $("submissionPhotoUrl").value = item.photo_url || "";
+  $("submissionAttribution").checked = !!item.attribution_confirmed;
   $("submissionFormHeading").textContent = "Update your submission";
   $("submissionSubmit").textContent = "Save changes";
   $("submissionForm").scrollIntoView({ behavior:"smooth", block:"start" });
@@ -171,40 +254,40 @@ $("logoutButton").addEventListener("click", async () => {
 $("submissionForm").addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!currentUser) return showMessage("Please sign in again.", true);
-  const button = $("submissionSubmit");
-  setBusy(button, true, "Saving…");
-  const id = $("submissionId").value;
+  const intent = event.submitter?.value === "draft" ? "draft" : "pending";
+  if (intent === "pending" && !$("submissionAttribution").checked) return showMessage("Please confirm the source and sharing permissions before sending this for review.", true);
+  if (intent === "pending" && !$("submissionUrl").value.trim()) return showMessage("Please add the original recipe link before submitting for review.", true);
+  const button = event.submitter || $("submissionSubmit");
+  setBusy(button, true, intent === "draft" ? "Saving draft…" : "Sending…");
+  const id = $("submissionId").value || null;
+  const asInt = value => value === "" ? null : Number(value);
   const values = {
+    p_submission_id: id,
     p_title: $("submissionTitle").value.trim(),
     p_description: $("submissionDescription").value.trim() || null,
     p_ingredients: $("submissionIngredients").value.trim() || null,
     p_instructions: $("submissionInstructions").value.trim() || null,
     p_source_name: $("submissionCreator").value.trim() || null,
-    p_source_url: $("submissionUrl").value.trim() || null
+    p_source_url: $("submissionUrl").value.trim() || null,
+    p_category: $("submissionCategory").value || null,
+    p_cuisine: $("submissionCuisine").value.trim() || null,
+    p_difficulty: $("submissionDifficulty").value || null,
+    p_prep_minutes: asInt($("submissionPrep").value),
+    p_cook_minutes: asInt($("submissionCook").value),
+    p_servings: asInt($("submissionServings").value),
+    p_tags: $("submissionTags").value.split(",").map(x => x.trim()).filter(Boolean).slice(0, 20),
+    p_photo_url: $("submissionPhotoUrl").value.trim() || null,
+    p_attribution_confirmed: $("submissionAttribution").checked,
+    p_status: intent
   };
-  let error;
-  if (id) {
-    ({ error } = await supabase.rpc("edit_own_submission", {
-      p_submission_id: id, ...values
-    }));
-  } else {
-    ({ error } = await supabase.from("recipe_submissions").insert({
-      volunteer_id: currentUser.id,
-      title: values.p_title,
-      description: values.p_description,
-      ingredients: values.p_ingredients,
-      instructions: values.p_instructions,
-      source_name: values.p_source_name,
-      source_url: values.p_source_url
-    }));
-  }
+  const { error } = await supabase.rpc("save_own_submission", values);
   setBusy(button, false);
   if (error) return showMessage(error.message, true);
   $("submissionForm").reset();
   $("submissionId").value = "";
   $("submissionFormHeading").textContent = "Suggest a recipe";
   $("submissionSubmit").textContent = "Send for review";
-  showMessage("Your submission has been saved.");
+  showMessage(intent === "draft" ? "Your draft has been saved privately." : "Your recipe has been sent for review.");
   await loadSubmissions();
 });
 
