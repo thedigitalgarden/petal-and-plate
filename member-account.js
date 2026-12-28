@@ -30,13 +30,17 @@ function setMessage(message, state) {
 }
 function setMode(mode) {
   const signup = mode === 'signup';
+  const recovery = mode === 'recovery';
   $('accountSignupForm').hidden = !signup;
-  $('accountSigninForm').hidden = signup;
-  $('accountDialogTitle').textContent = signup ? 'Create your account' : 'Welcome back';
+  $('accountSigninForm').hidden = signup || recovery;
+  $('accountRecoveryForm').hidden = !recovery;
+  $('accountDialogTitle').textContent = signup ? 'Create your account' : (recovery ? 'Choose a new password' : 'Welcome back');
+  $('accountModeSignup').hidden = recovery;
+  $('accountModeSignin').hidden = recovery;
   $('accountModeSignup').className = 'button ' + (signup ? 'button-dark' : 'button-outline');
-  $('accountModeSignin').className = 'button ' + (!signup ? 'button-dark' : 'button-outline');
+  $('accountModeSignin').className = 'button ' + (!signup && !recovery ? 'button-dark' : 'button-outline');
   $('accountModeSignup').setAttribute('aria-pressed', String(signup));
-  $('accountModeSignin').setAttribute('aria-pressed', String(!signup));
+  $('accountModeSignin').setAttribute('aria-pressed', String(!signup && !recovery));
   setMessage('');
 }
 function openAccount(mode = 'signup') {
@@ -160,7 +164,7 @@ $('accountSignupForm').addEventListener('submit', async (event) => {
   button.disabled = true;
   setMessage('Creating your account…');
   try {
-    const { data, error } = await supabase.auth.signUp({ email, password });
+    const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: 'https://thedigitalgarden.github.io/petal-and-plate/' } });
     if (error) throw error;
     if (data.session && data.user) {
       await hydrate(data.user);
@@ -204,12 +208,38 @@ $('accountForgotPassword').addEventListener('click', async () => {
   const email = $('accountSigninEmail').value.trim();
   if (!email) { setMessage('Enter your email address first, then choose Forgot password.'); return; }
   setMessage('Sending password reset email…');
-  const { error } = await supabase.auth.resetPasswordForEmail(email);
+  const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: 'https://thedigitalgarden.github.io/petal-and-plate/' });
   setMessage(error ? error.message : 'If an account exists for that address, a password reset email will arrive shortly.', error ? undefined : 'success');
 });
+$('accountRecoveryForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const password = $('accountRecoveryPassword').value;
+  if (password !== $('accountRecoveryConfirm').value) { setMessage('Those passwords do not match.'); return; }
+  const button = event.currentTarget.querySelector('button[type="submit"]');
+  button.disabled = true;
+  setMessage('Updating your password…');
+  try {
+    const { error } = await supabase.auth.updateUser({ password });
+    if (error) throw error;
+    $('accountDialog').close();
+    setMessage('');
+    notifyAccount('Your password has been updated.');
+    setMode('signin');
+  } catch (error) {
+    setMessage(error.message || 'Could not update your password.');
+  } finally {
+    button.disabled = false;
+  }
+});
 window.addEventListener('petal:data-changed', queueSync);
-supabase.auth.onAuthStateChange((_event, session) => {
-  setTimeout(() => hydrate(session?.user || null), 0);
+supabase.auth.onAuthStateChange((event, session) => {
+  setTimeout(() => {
+    if (event === 'PASSWORD_RECOVERY') {
+      setMode('recovery');
+      if (!$('accountDialog').open) $('accountDialog').showModal();
+    }
+    hydrate(session?.user || null);
+  }, 0);
 });
 const { data: sessionData } = await supabase.auth.getSession();
 if (sessionData.session?.user) await hydrate(sessionData.session.user);
