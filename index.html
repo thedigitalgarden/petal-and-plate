@@ -271,6 +271,12 @@
         <label class="field-wrap">Confirm password<input id="accountSignupConfirm" type="password" autocomplete="new-password" minlength="8" required></label>
         <button class="button button-dark" type="submit">Create my account</button>
       </form>
+      <form id="accountRecoveryForm" class="generic-form" hidden>
+        <p class="muted">Choose a new password for your account.</p>
+        <label class="field-wrap">New password<input id="accountRecoveryPassword" type="password" autocomplete="new-password" minlength="8" required></label>
+        <label class="field-wrap">Confirm new password<input id="accountRecoveryConfirm" type="password" autocomplete="new-password" minlength="8" required></label>
+        <button class="button button-dark" type="submit">Save new password</button>
+      </form>
       <form id="accountSigninForm" class="generic-form" hidden>
         <label class="field-wrap">Email address<input id="accountSigninEmail" type="email" autocomplete="email" maxlength="254" required></label>
         <label class="field-wrap">Password<input id="accountSigninPassword" type="password" autocomplete="current-password" required></label>
@@ -309,7 +315,7 @@
           !sessionStorage.getItem('petalPlate.welcomeDismissed')) welcome.showModal();
     })();
   </script>
-  <script type="module" src="member-account.js?v=1"></script>
+  <script type="module" src="member-account.js"></script>
   <script type="module" src="volunteer-signup.js"></script>
   <script type="module" src="admin-home.js"></script>
 </body>
