@@ -55,6 +55,23 @@
     .admin-note{padding:10px;background:var(--rose-pale)}
     .review-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
     #portalMessage{max-width:850px;margin:0 auto 20px}
+    .admin-shortcuts{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+    .admin-applications-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+    .admin-applications-heading h2{margin-bottom:7px}
+    .application-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0}
+    .application-stat{background:var(--bg);border:1px solid var(--line);padding:15px}
+    .application-stat strong{display:block;font:400 28px var(--serif);margin-bottom:4px}
+    .application-stat span{font-size:9px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+    .application-toolbar{display:grid;grid-template-columns:1fr 190px;gap:12px;margin:18px 0}
+    .application-toolbar label{display:grid;gap:7px;color:var(--muted);font-size:10px}
+    .application-toolbar input,.application-toolbar select{width:100%;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:12px;font:12px var(--sans)}
+    .application-footnote{font-size:10px;color:var(--muted);line-height:1.7;margin-top:18px}
+    .application-status{font-size:9px;text-transform:uppercase;letter-spacing:1px;padding:6px 9px;background:var(--rose-pale);color:var(--rose)}
+    .application-contact{font-size:11px;color:var(--rose);overflow-wrap:anywhere}
+    .application-card .submission-head{align-items:flex-start}
+    .application-card .submission-head h3{overflow-wrap:anywhere}
+    .application-actions button[disabled]{opacity:.45;cursor:default}
+    @media(max-width:620px){.application-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.application-toolbar{grid-template-columns:1fr}.admin-applications-heading{align-items:flex-start;flex-direction:column}}
     @media(max-width:600px){.portal-box{padding:19px}.submission-head{align-items:flex-start;flex-direction:column}}
   </style>
   <main id="main" class="volunteer-page">
@@ -81,9 +98,9 @@
         </form>
       </div>
       <div id="volunteerAuth" class="portal-box">
-        <p class="eyebrow">Private volunteer area</p>
-        <h2>Volunteer sign in</h2>
-        <p class="muted" style="margin-bottom:18px">This area is invitation-only. If you have received an invitation, open its link to set your password before signing in.</p>
+        <p class="eyebrow">Private volunteer and administrator area</p>
+        <h2>Sign in to your workspace</h2>
+        <p class="muted" style="margin-bottom:18px">Volunteers and the Petal & Plate administrator sign in here. To manage applications, use the administrator account assigned to this project. This is separate from the main website password.</p>
         <form id="loginForm" class="portal-form">
           <label>Email address<input id="loginEmail" type="email" autocomplete="username" required></label>
           <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required></label>
@@ -111,21 +128,24 @@
             <button id="submissionSubmit" class="button button-dark" type="submit">Send for review</button>
           </form>
         </div>
-        <div class="portal-box">
+        <div class="portal-box" id="recipe-review-queue">
           <p class="eyebrow">Your activity</p>
           <h2>Recipe submissions</h2>
           <div id="submissionList" class="submission-list"></div>
         </div>
         <div id="adminArea" class="portal-box" hidden>
-          <p class="eyebrow">Administrator tools</p>
-          <h2>Review queue</h2>
-          <p class="muted">The submissions list above includes recipe suggestions available for review. Review actions are shown only to authorised administrators.</p>
+          <p class="eyebrow">Administrator workspace</p>
+          <h2>Review and manage</h2>
+          <p class="muted">Review volunteer applications below, check recipe suggestions in the review queue, and contact applicants directly. Only authorised administrators can see these tools.</p>
+          <div class="admin-shortcuts"><a class="button button-outline button-small" href="#admin-applications">View applications</a><a class="button button-outline button-small" href="#recipe-review-queue">Review recipe suggestions</a></div>
         </div>
         <div id="applicationsArea" class="portal-box" hidden>
-          <p class="eyebrow">Volunteer applications</p>
-          <h2>People who would like to help</h2>
-          <p class="muted" style="margin-bottom:16px">Review applications here. Accepted applicants can then be invited to create a private volunteer account.</p>
-          <div id="applicationList" class="submission-list"></div>
+          <p class="eyebrow">Administrator · Applications</p>
+          <div class="admin-applications-heading"><div><h2 id="admin-applications">Volunteer applications</h2><p class="muted">Review each request, update its status, and contact applicants by email.</p></div><button id="refreshApplications" class="button button-outline button-small" type="button">↻ Refresh</button></div>
+          <div id="applicationStats" class="application-stats" aria-live="polite"></div>
+          <div class="application-toolbar"><label>Search applications<input id="applicationSearch" type="search" placeholder="Name, email or interest…"></label><label>Status<select id="applicationStatusFilter"><option value="all">All applications</option><option value="pending">Pending</option><option value="reviewed">Reviewed</option><option value="accepted">Accepted</option><option value="declined">Declined</option></select></label></div>
+          <div id="applicationList" class="submission-list" aria-live="polite"></div>
+          <p class="application-footnote">Applicant information is private. Use it only to review volunteer requests and communicate about Petal & Plate.</p>
         </div>
       </div>
     </section>
