@@ -36,7 +36,7 @@ function init(){
   $('recipeCategory').innerHTML=categoryOptions();
   $('categoryStrip').innerHTML='<button class="category-chip active" data-category="">All recipes</button>'+CATEGORIES.map(c=>'<button class="category-chip" data-category="'+esc(c)+'">'+esc(c)+'</button>').join('');
   document.addEventListener('change',handleChange);
-  renderAll();loadCloudRecipes();
+  renderAll();loadCloudRecipes();window.addEventListener('petal:published-recipe-added',loadPublishedRecipes);
   $('searchInput').addEventListener('input',renderRecipes);
   ['categoryFilter','difficultyFilter','timeFilter','sortFilter'].forEach(id=>$(id).addEventListener('change',renderRecipes));
   $('clearFilters').addEventListener('click',()=>{$('searchInput').value='';$('categoryFilter').value='';$('difficultyFilter').value='';$('timeFilter').value='';$('sortFilter').value='newest';document.querySelectorAll('.category-chip').forEach(x=>x.classList.toggle('active',!x.dataset.category));renderRecipes();});
