@@ -47,6 +47,13 @@ photoInput?.addEventListener("change", () => {
   photoPreview.hidden = false;
   setMessage("Photo ready to upload.", "success");
 });
+const adminVisibilityObserver = new MutationObserver(() => {
+  document.querySelectorAll("[data-home-admin-only]").forEach(el => {
+    el.hidden = !adminSession;
+    el.setAttribute("aria-hidden", String(!adminSession));
+  });
+});
+adminVisibilityObserver.observe(document.body, { childList: true, subtree: true });
 function setAdminState(isAdmin) {
   adminSession = isAdmin;
   document.querySelectorAll("[data-home-admin-only]").forEach(el => {
