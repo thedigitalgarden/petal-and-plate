@@ -114,12 +114,12 @@ async function loadPublishedRecipes(){
   // Prefer the published Supabase record so a recipe copied into both sources appears once.
   const mergedByTitle=new Map();
   for(const recipe of data.recipes){
-    const titleKey=String(recipe.title||'').normalize('NFKC').trim().toLowerCase().replace(/\\s+/g,' ');
+    const titleKey=String(recipe.title||'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
     if(!titleKey)continue;
     if(!mergedByTitle.has(titleKey))mergedByTitle.set(titleKey,recipe);
   }
   for(const recipe of additions){
-    const titleKey=String(recipe.title||'').normalize('NFKC').trim().toLowerCase().replace(/\\s+/g,' ');
+    const titleKey=String(recipe.title||'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
     if(titleKey)mergedByTitle.set(titleKey,recipe);
   }
   data.recipes=[...mergedByTitle.values()];
