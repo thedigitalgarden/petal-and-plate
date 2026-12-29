@@ -110,7 +110,19 @@ async function loadPublishedRecipes(){
   const rows=await response.json();
   if(!Array.isArray(rows))throw new Error('Recipe service returned an unexpected response.');
   const additions=rows.map(r=>({id:'published-'+r.id,title:r.title,category:r.category||'Other',cuisine:r.cuisine||'',difficulty:r.difficulty||'',prep:r.prep||0,cook:r.cook||0,servings:r.servings||null,tags:r.tags||[],description:r.description||'',ingredients:Array.isArray(r.ingredients)?r.ingredients:[],steps:Array.isArray(r.steps)?r.steps:[],creator:r.creator||'',platform:'Community contributor',source:r.source||'',notes:'',diet:'',allergens:'',created:r.published_at?new Date(r.published_at).getTime():Date.now(),updated:r.published_at?new Date(r.published_at).getTime():Date.now(),photo:r.photo_url||'',cooked:0,history:[]}));
-  data.recipes=[...data.recipes.filter(r=>!String(r.id).startsWith('published-')),...additions];
+  // Merge legacy spreadsheet recipes and Supabase publications by normalized title.
+  // Prefer the published Supabase record so a recipe copied into both sources appears once.
+  const mergedByTitle=new Map();
+  for(const recipe of data.recipes){
+    const titleKey=String(recipe.title||'').normalize('NFKC').trim().toLowerCase().replace(/\\s+/g,' ');
+    if(!titleKey)continue;
+    if(!mergedByTitle.has(titleKey))mergedByTitle.set(titleKey,recipe);
+  }
+  for(const recipe of additions){
+    const titleKey=String(recipe.title||'').normalize('NFKC').trim().toLowerCase().replace(/\\s+/g,' ');
+    if(titleKey)mergedByTitle.set(titleKey,recipe);
+  }
+  data.recipes=[...mergedByTitle.values()];
   renderAll();
   if(!additions.length&&!data.recipes.length)notify('No published recipes were returned. Please check the shared recipe spreadsheet.');
  }catch(error){
