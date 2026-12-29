@@ -26,7 +26,8 @@ function init(){
   setupApiBridge();setAdminUI();
   $('adminLoginButton').addEventListener('click',()=>{location.href='admin-login.html';});
   $('welcomeAdminLogin').addEventListener('click',()=>{location.href='admin-login.html';});
-  $('adminLogoutButton').addEventListener('click',()=>{adminToken='';sessionStorage.removeItem(TOKEN_KEY);setAdminUI();notify('You are logged out.');});
+  const adminLogoutButton=$('adminLogoutButton');
+  if(adminLogoutButton)adminLogoutButton.addEventListener('click',()=>{adminToken='';sessionStorage.removeItem(TOKEN_KEY);setAdminUI();notify('You are logged out.');});
   $('adminLoginForm').addEventListener('submit',loginAdmin);
   // Install click handling before rendering anything, so a render error cannot disable controls.
   document.addEventListener('click',handleClick,true);
