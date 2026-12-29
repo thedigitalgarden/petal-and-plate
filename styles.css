@@ -170,3 +170,29 @@ html.dark-mode body, body.dark-mode{background:var(--bg);color:var(--ink)}
 .home-recipe-form-grid .field-wrap select[multiple]{min-height:112px}
 .home-recipe-unit{font-size:9px;color:var(--muted);letter-spacing:0;text-transform:none}
 @media(max-width:600px){.home-recipe-section,.home-recipe-form-grid .home-recipe-wide{grid-column:1/-1}}
+
+
+/* Complete dark theme coverage */
+html.dark-mode,html.dark-mode body,body.dark-mode{background:#211f1b!important;color:#eee9df!important;color-scheme:dark}
+html.dark-mode body *,body.dark-mode *{border-color:var(--line)}
+html.dark-mode .site-header,html.dark-mode .search-panel,html.dark-mode .recipe-card,
+html.dark-mode .collection-card,html.dark-mode .empty-state,html.dark-mode .shopping-group,
+html.dark-mode .simple-list,html.dark-mode .journal-entry,html.dark-mode .summary-stat,
+html.dark-mode .planner-day,html.dark-mode .quick-add,html.dark-mode .dialog-card,
+html.dark-mode .admin-panel,html.dark-mode .admin-card,html.dark-mode .volunteer-form-card,
+html.dark-mode .recipe-accordion,html.dark-mode .recipe-detail-stats,
+body.dark-mode .site-header,body.dark-mode .search-panel,body.dark-mode .recipe-card,
+body.dark-mode .collection-card,body.dark-mode .empty-state,body.dark-mode .shopping-group,
+body.dark-mode .simple-list,body.dark-mode .journal-entry,body.dark-mode .summary-stat,
+body.dark-mode .planner-day,body.dark-mode .quick-add,body.dark-mode .dialog-card,
+body.dark-mode .admin-panel,body.dark-mode .admin-card,body.dark-mode .volunteer-form-card,
+body.dark-mode .recipe-accordion,body.dark-mode .recipe-detail-stats{background-color:var(--paper)!important;color:var(--ink)!important}
+html.dark-mode .site-footer,body.dark-mode .site-footer{background:#292620!important;color:var(--ink)!important}
+html.dark-mode input,html.dark-mode select,html.dark-mode textarea,
+body.dark-mode input,body.dark-mode select,body.dark-mode textarea{background-color:#302d27!important;color:var(--ink)!important;border-color:var(--line)!important;color-scheme:dark}
+html.dark-mode input::placeholder,html.dark-mode textarea::placeholder,
+body.dark-mode input::placeholder,body.dark-mode textarea::placeholder{color:var(--muted)!important}
+html.dark-mode .button-outline,body.dark-mode .button-outline{color:var(--ink)!important;border-color:var(--line)!important}
+html.dark-mode .icon-button,html.dark-mode .nav-link,html.dark-mode .wordmark,
+body.dark-mode .icon-button,body.dark-mode .nav-link,body.dark-mode .wordmark{color:var(--ink)}
+html.dark-mode .hero-image,body.dark-mode .hero-image{filter:brightness(.72)}
