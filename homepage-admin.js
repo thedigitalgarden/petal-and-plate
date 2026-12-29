@@ -15,6 +15,8 @@ const photoPreview = $("homeRecipePhotoPreview");
 const photoPreviewImage = $("homeRecipePhotoPreviewImage");
 let photoPreviewUrl = null;
 let adminSession = false;
+let editingRecipeId = null;
+let editingPhotoUrl = null;
 
 function setMessage(text, state = "error") {
   message.textContent = text;
@@ -67,18 +69,75 @@ async function verifyAdmin() {
   if (!allowed) await supabase.auth.signOut();
   return allowed;
 }
+function resetRecipeEditor() {
+  editingRecipeId = null;
+  editingPhotoUrl = null;
+  form.reset();
+  clearPhotoPreview();
+  form.querySelector("h2").textContent = "Add a recipe";
+  publishButton.textContent = editingRecipeId ? "Save changes" : "Publish recipe";
+  const intro = document.querySelector(".home-recipe-intro");
+  if (intro) intro.textContent = "Add a thoughtfully prepared recipe to the Petal & Plate collection. Your entry will be published to the public recipe library.";
+}
+function openRecipeEditor(row) {
+  resetRecipeEditor();
+  editingRecipeId = row.id;
+  editingPhotoUrl = row.photo_url || null;
+  form.querySelector("h2").textContent = "Edit recipe";
+  publishButton.textContent = "Save changes";
+  const intro = document.querySelector(".home-recipe-intro");
+  if (intro) intro.textContent = "Update this recipe in the public Petal & Plate collection.";
+  $("homeRecipeTitle").value = row.title || "";
+  $("homeRecipeCategory").value = row.category || "Other";
+  $("homeRecipeCuisine").value = row.cuisine || "";
+  $("homeRecipeDifficulty").value = row.difficulty || "";
+  $("homeRecipeDescription").value = row.description || "";
+  $("homeRecipePrep").value = row.prep ?? "";
+  $("homeRecipeCook").value = row.cook ?? "";
+  $("homeRecipeServings").value = row.servings ?? "";
+  const tags = new Set(row.tags || []);
+  Array.from($("homeRecipeTags").options).forEach(option => { option.selected = tags.has(option.value); });
+  $("homeRecipeIngredients").value = Array.isArray(row.ingredients) ? row.ingredients.join("\n") : "";
+  $("homeRecipeSteps").value = Array.isArray(row.steps) ? row.steps.join("\n") : "";
+  $("homeRecipeCreator").value = row.creator || "";
+  $("homeRecipeSource").value = row.source || "";
+  if (editingPhotoUrl) {
+    photoPreviewImage.src = editingPhotoUrl;
+    photoPreview.hidden = false;
+    photoPreview.querySelector("span").textContent = "Current display photo — choose a new file to replace it.";
+  }
+  message.textContent = "";
+  dialog.showModal();
+  $("homeRecipeTitle").focus();
+}
 document.querySelectorAll("[data-home-admin-add]").forEach(button => {
   button.addEventListener("click", async () => {
     if (!await verifyAdmin()) {
       location.href = "admin-login.html";
       return;
     }
+    resetRecipeEditor();
     message.textContent = "";
-    clearPhotoPreview();
-    form.reset();
     dialog.showModal();
     $("homeRecipeTitle").focus();
   });
+});
+document.addEventListener("click", async event => {
+  const button = event.target.closest("[data-home-edit-recipe]");
+  if (!button) return;
+  if (!await verifyAdmin()) {
+    location.href = "admin-login.html";
+    return;
+  }
+  const id = button.dataset.homeEditRecipe;
+  const { data, error } = await supabase.from("published_recipes")
+    .select("id,title,description,ingredients,steps,creator,source,category,cuisine,difficulty,prep,cook,servings,tags,photo_url")
+    .eq("id", id).single();
+  if (error || !data) {
+    setMessage(error?.message || "Could not load this recipe for editing.");
+    return;
+  }
+  openRecipeEditor(data);
 });
 document.querySelectorAll("[data-home-recipe-close]").forEach(button => {
   button.addEventListener("click", () => dialog.close());
@@ -92,7 +151,7 @@ form.addEventListener("submit", async event => {
   event.preventDefault();
   if (publishButton.disabled) return;
   publishButton.disabled = true;
-  publishButton.textContent = "Publishing…";
+  publishButton.textContent = editingRecipeId ? "Saving…" : "Publishing…";
   try {
     if (!await verifyAdmin()) throw new Error("Your administrator session has expired. Please sign in again.");
     const ingredients = $("homeRecipeIngredients").value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
@@ -112,7 +171,7 @@ form.addEventListener("submit", async event => {
       prep: $("homeRecipePrep").value === "" ? null : Number($("homeRecipePrep").value),
       cook: $("homeRecipeCook").value === "" ? null : Number($("homeRecipeCook").value),
       servings: $("homeRecipeServings").value === "" ? null : Number($("homeRecipeServings").value),
-      photo_url: null,
+      photo_url: editingPhotoUrl,
       tags: selectedTags
     };
     const selectedPhoto = photoInput?.files?.[0];
@@ -130,13 +189,23 @@ form.addEventListener("submit", async event => {
       const { data: publicPhoto } = supabase.storage.from("recipe-photos").getPublicUrl(photoPath);
       payload.photo_url = publicPhoto.publicUrl;
     }
-    const { error } = await supabase.from("published_recipes").insert(payload);
-    if (error) throw error;
-    setMessage("Recipe published successfully.", "success");
-    window.dispatchEvent(new CustomEvent("petal:published-recipe-added"));
-    form.reset();
-    clearPhotoPreview();
-    setTimeout(() => dialog.close(), 700);
+    if (editingRecipeId) {
+      const { data, error } = await supabase.from("published_recipes")
+        .update(payload).eq("id", editingRecipeId).select("id").single();
+      if (error) throw error;
+      if (!data) throw new Error("The recipe was not updated. Please check your administrator access.");
+      setMessage("Recipe updated successfully.", "success");
+      window.dispatchEvent(new CustomEvent("petal:published-recipe-updated"));
+    } else {
+      const { error } = await supabase.from("published_recipes").insert(payload);
+      if (error) throw error;
+      setMessage("Recipe published successfully.", "success");
+      window.dispatchEvent(new CustomEvent("petal:published-recipe-added"));
+    }
+    setTimeout(() => {
+      dialog.close();
+      resetRecipeEditor();
+    }, 700);
   } catch (error) {
     setMessage(error?.message || "Could not publish the recipe. Please try again.");
   } finally {
