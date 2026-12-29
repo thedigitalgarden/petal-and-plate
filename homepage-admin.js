@@ -6,6 +6,7 @@ const supabase = createClient(
   { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }
 );
 const SHEETS_SYNC_URL = "https://script.google.com/macros/s/AKfycbxPg-nmeu8MhqibYx4Mg9oG3k4Pv2sYSd9hUPN4bdeD-ofYp5gOFF-QwRUcYuoxAGAwvg/exec";
+const VOLUNTEER_SYNC_URL = "https://script.google.com/macros/s/AKfycbysDjb5DgxU3f6LBDRgWbj1gQdYldl-Mbqr4RZpxChqPCNmv7WBm8ar1eYLhTP2Q0Pj/exec";
 
 async function requestSpreadsheetSync() {
   const { data: { session } } = await supabase.auth.getSession();
@@ -14,6 +15,17 @@ async function requestSpreadsheetSync() {
   // Google Apps Script is a cross-origin form endpoint. no-cors lets the
   // browser send the simple POST without requiring Google to provide CORS headers.
   await fetch(SHEETS_SYNC_URL, {
+    method: "POST",
+    mode: "no-cors",
+    body
+  });
+}
+
+async function requestVolunteerSpreadsheetSync() {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session?.access_token) throw new Error("Administrator session is unavailable.");
+  const body = new URLSearchParams({ access_token: session.access_token });
+  await fetch(VOLUNTEER_SYNC_URL, {
     method: "POST",
     mode: "no-cors",
     body
@@ -224,12 +236,16 @@ form.addEventListener("submit", async event => {
       setMessage("Recipe published successfully.", "success");
       window.dispatchEvent(new CustomEvent("petal:published-recipe-added"));
     }
-    try {
-      await requestSpreadsheetSync();
-      setMessage("Recipe saved and spreadsheet sync requested.", "success");
-    } catch (syncError) {
-      console.error("Google Sheets sync request failed:", syncError);
-      setMessage("Recipe saved, but the spreadsheet sync request could not be sent. Check the Apps Script deployment.", "error");
+    const syncResults = await Promise.allSettled([
+      requestSpreadsheetSync(),
+      requestVolunteerSpreadsheetSync()
+    ]);
+    const failedSyncs = syncResults.filter(result => result.status === "rejected");
+    if (failedSyncs.length) {
+      console.error("Spreadsheet sync request(s) failed:", failedSyncs);
+      setMessage("Recipe saved, but one or more spreadsheet sync requests could not be sent. Check the Apps Script deployments.", "error");
+    } else {
+      setMessage("Recipe saved. Both spreadsheets have been sent sync requests.", "success");
     }
     setTimeout(() => {
       dialog.close();
