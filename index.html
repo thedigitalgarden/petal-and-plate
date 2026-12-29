@@ -233,15 +233,27 @@
     <div class="dialog-head"><div><p class="eyebrow">Administrator · Public collection</p><h2>Add a recipe</h2></div><button type="button" class="close-button" data-home-recipe-close aria-label="Close">×</button></div>
     <p class="muted home-recipe-intro">Add a thoughtfully prepared recipe to the Petal & Plate collection. Your entry will be published to the public recipe library.</p>
     <div class="home-recipe-form-grid">
-    <label class="field-wrap">Recipe title<input id="homeRecipeTitle" maxlength="160" required></label>
-    <label class="field-wrap">Category<select id="homeRecipeCategory"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Desserts</option><option>Snacks</option><option>Drinks</option><option>Baking</option><option>Appetizers</option><option>Sides</option><option>Sauces and Condiments</option><option>Other</option></select></label>
-    <label class="field-wrap">Short description<input id="homeRecipeDescription" maxlength="500"></label>
-    <label class="field-wrap">Cuisine<input id="homeRecipeCuisine" maxlength="80"></label>
-    <label class="field-wrap">Creator / credit<input id="homeRecipeCreator" maxlength="120"></label>
-    <label class="field-wrap">Original source URL<input id="homeRecipeSource" type="url" maxlength="1000" placeholder="https://…" required></label>
-    <label class="field-wrap">Photo URL (optional)<input id="homeRecipePhoto" type="url" maxlength="1000" placeholder="https://…"></label>
-    <label class="field-wrap">Ingredients (one per line)<textarea id="homeRecipeIngredients" rows="5" required></textarea></label>
-    <label class="field-wrap">Instructions (one step per line)<textarea id="homeRecipeSteps" rows="6" required></textarea></label>
+      <div class="home-recipe-section"><span>01</span><div><h3>The basics</h3><p>Give your recipe a name and a place in the collection.</p></div></div>
+      <label class="field-wrap">Recipe title *<input id="homeRecipeTitle" maxlength="160" required placeholder="e.g. Passion Fruit Cheesecake"></label>
+      <label class="field-wrap">Category<select id="homeRecipeCategory" required><option value="Breakfast">Breakfast</option><option value="Lunch">Lunch</option><option value="Dinner">Dinner</option><option value="Desserts">Desserts</option><option value="Snacks">Snacks</option><option value="Drinks">Drinks</option><option value="Baking">Baking</option><option value="Appetizers">Appetizers</option><option value="Sides">Sides</option><option value="Sauces and Condiments">Sauces and Condiments</option><option value="Other">Other</option></select></label>
+      <label class="field-wrap">Cuisine<select id="homeRecipeCuisine"><option value="">Choose cuisine (optional)</option><option>Caribbean</option><option>Saint Lucian</option><option>Jamaican</option><option>Trinidadian</option><option>Other Caribbean</option><option>American</option><option>British</option><option>French</option><option>Italian</option><option>Mexican</option><option>Asian</option><option>Mediterranean</option><option>Middle Eastern</option><option>African</option><option>Fusion</option><option>Other</option></select></label>
+      <label class="field-wrap">Difficulty<select id="homeRecipeDifficulty"><option value="">Choose difficulty</option><option>Easy</option><option>Moderate</option><option>Advanced</option></select></label>
+      <label class="field-wrap home-recipe-wide">Short description<textarea id="homeRecipeDescription" maxlength="500" rows="2" placeholder="A lovely little introduction to the dish…"></textarea></label>
+
+      <div class="home-recipe-section"><span>02</span><div><h3>Time & portions</h3><p>Help readers plan before they begin.</p></div></div>
+      <label class="field-wrap">Prep time <span class="home-recipe-unit">Minutes</span><input id="homeRecipePrep" type="number" min="0" max="1440" placeholder="e.g. 15"></label>
+      <label class="field-wrap">Cook time <span class="home-recipe-unit">Minutes</span><input id="homeRecipeCook" type="number" min="0" max="1440" placeholder="e.g. 30"></label>
+      <label class="field-wrap">Servings<input id="homeRecipeServings" type="number" min="1" max="100" placeholder="e.g. 4"></label>
+      <label class="field-wrap">Dietary tags<select id="homeRecipeTags" multiple size="4" aria-describedby="homeRecipeTagsHelp"><option value="Vegetarian">Vegetarian</option><option value="Vegan">Vegan</option><option value="Gluten-free">Gluten-free</option><option value="Dairy-free">Dairy-free</option><option value="Nut-free">Nut-free</option><option value="Pescatarian">Pescatarian</option><option value="High-protein">High-protein</option><option value="Kid-friendly">Kid-friendly</option></select><small id="homeRecipeTagsHelp">Select more than one with Ctrl (Windows/Chromebook) or Command (Mac).</small></label>
+
+      <div class="home-recipe-section"><span>03</span><div><h3>Ingredients & method</h3><p>Keep each ingredient and instruction on its own line.</p></div></div>
+      <label class="field-wrap home-recipe-wide">Ingredients *<textarea id="homeRecipeIngredients" rows="6" required placeholder="1 cup flour&#10;2 eggs&#10;A pinch of salt"></textarea><small>Include quantities and measurements where available.</small></label>
+      <label class="field-wrap home-recipe-wide">Instructions *<textarea id="homeRecipeSteps" rows="7" required placeholder="1. Prepare your ingredients…&#10;2. Combine and cook…"></textarea><small>Use a new line for each step, in the order readers should follow.</small></label>
+
+      <div class="home-recipe-section"><span>04</span><div><h3>Photo & credit</h3><p>Keep the original creator and source attached to the recipe.</p></div></div>
+      <label class="field-wrap">Creator / credit<input id="homeRecipeCreator" maxlength="120" placeholder="Name or @username"></label>
+      <label class="field-wrap">Original source URL *<input id="homeRecipeSource" type="url" maxlength="1000" placeholder="https://…" required></label>
+      <label class="field-wrap home-recipe-wide">Photo URL (optional)<input id="homeRecipePhoto" type="url" maxlength="1000" placeholder="https://…"><small>Only use a photo you created or have permission to publish.</small></label>
     </div>
     <p id="homeRecipeMessage" class="admin-auth-message home-recipe-message" role="status" aria-live="polite"></p>
     <div class="dialog-actions"><button type="button" class="button button-outline" data-home-recipe-close>Cancel</button><button id="homeRecipePublish" type="submit" class="button button-dark">Publish recipe</button></div>
