@@ -135,6 +135,7 @@ function openRecipeEditor(row) {
   $("homeRecipePrep").value = row.prep ?? "";
   $("homeRecipeCook").value = row.cook ?? "";
   $("homeRecipeServings").value = row.servings ?? "";
+  $("homeRecipeServingSize").value = row.serving_size || "";
   const tags = new Set(row.tags || []);
   Array.from($("homeRecipeTags").options).forEach(option => { option.selected = tags.has(option.value); });
   $("homeRecipeIngredients").value = Array.isArray(row.ingredients) ? row.ingredients.join("\n") : "";
@@ -171,7 +172,7 @@ document.addEventListener("click", async event => {
   }
   const id = button.dataset.homeEditRecipe;
   const { data, error } = await supabase.from("published_recipes")
-    .select("id,title,description,ingredients,steps,creator,source,category,cuisine,difficulty,prep,cook,servings,tags,photo_url")
+    .select("id,title,description,ingredients,steps,creator,source,category,cuisine,difficulty,prep,cook,servings,serving_size,tags,photo_url")
     .eq("id", id).single();
   if (error || !data) {
     setMessage(error?.message || "Could not load this recipe for editing.");
@@ -211,6 +212,7 @@ form.addEventListener("submit", async event => {
       prep: $("homeRecipePrep").value === "" ? null : Number($("homeRecipePrep").value),
       cook: $("homeRecipeCook").value === "" ? null : Number($("homeRecipeCook").value),
       servings: $("homeRecipeServings").value === "" ? null : Number($("homeRecipeServings").value),
+      serving_size: $("homeRecipeServingSize").value.trim() || null,
       photo_url: editingPhotoUrl,
       tags: selectedTags
     };
