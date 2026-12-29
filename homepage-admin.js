@@ -24,6 +24,7 @@ function setAdminState(isAdmin) {
   });
   const signIn = $("adminLoginButton");
   if (signIn) signIn.hidden = isAdmin;
+  document.querySelectorAll("[data-home-admin-signin]").forEach(el => { el.hidden = isAdmin; });
 }
 async function verifyAdmin() {
   const { data: { session }, error } = await supabase.auth.getSession();
@@ -92,5 +93,5 @@ form.addEventListener("submit", async event => {
     publishButton.textContent = "Publish recipe";
   }
 });
-supabase.auth.onAuthStateChange(() => { verifyAdmin().catch(() => setAdminState(false)); });
+supabase.auth.onAuthStateChange(() => { setTimeout(() => { verifyAdmin().catch(() => setAdminState(false)); }, 0); });
 verifyAdmin().catch(() => setAdminState(false));
