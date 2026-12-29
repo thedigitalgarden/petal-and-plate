@@ -58,7 +58,7 @@ async function refreshSession() {
     showMessage("This account does not have volunteer access yet. Volunteer workspaces are opened by invitation after an application is approved.", true);
     return;
   }
-  await Promise.all([loadVolunteerTasks(), loadSubmissions()]);
+  await Promise.all([loadVolunteerTasks(), loadSubmissions(), loadIngredientEntries()]);
 }
 
 async function ensureVolunteerProfile() {
@@ -185,6 +185,62 @@ async function loadSubmissions() {
     list.append(card);
   }
 }
+
+
+function parseSubstitutes(value){
+ return value.split(/\r?\n/).map(line=>line.trim()).filter(Boolean).map(line=>{const parts=line.split("|").map(x=>x.trim());return {name:parts[0]||"",ratio:parts[1]||"",notes:parts.slice(2).join(" | ")||""};}).filter(x=>x.name);
+}
+function formatSubstitutes(items){return (items||[]).map(x=>[x.name,x.ratio,x.notes].filter(Boolean).join(" | ")).join("\n");}
+async function loadIngredientEntries(){
+ const list=$("ingredientSubmissionList");list.replaceChildren(element("p","muted","Loading your ingredient research…"));
+ const {data,error}=await supabase.from("ingredient_entries").select("*").eq("volunteer_id",currentUser.id).order("created_at",{ascending:false});
+ if(error){list.replaceChildren(element("p","","Could not load ingredient research: "+error.message));return;}
+ list.replaceChildren();
+ if(!data?.length){list.append(element("p","muted","You have not submitted any ingredient research yet."));return;}
+ for(const item of data){
+  const card=element("article","submission-card"),head=element("div","submission-head");
+  head.append(element("h3","",item.ingredient_name),element("span","submission-status",item.status.replaceAll("_"," ")));card.append(head);
+  if(item.description)card.append(element("p","",item.description));
+  if(item.substitutes?.length){card.append(element("p","submission-meta","Alternatives: "+item.substitutes.map(s=>[s.name,s.ratio,s.notes].filter(Boolean).join(" — ")).join("; ")));}
+  if(item.admin_notes)card.append(element("p","admin-note","Review note: "+item.admin_notes));
+  card.append(element("p","submission-meta","Updated "+dateLabel(item.updated_at)));
+  if(["draft","pending","changes_requested"].includes(item.status)){
+   const edit=element("button","button button-outline button-small","Edit research");edit.type="button";edit.addEventListener("click",()=>openIngredientEdit(item));card.append(edit);
+  }
+  list.append(card);
+ }
+}
+function openIngredientEdit(item){
+ $("ingredientEntryId").value=item.id;$("ingredientName").value=item.ingredient_name||"";$("ingredientCategory").value=item.category||"";
+ $("ingredientDescription").value=item.description||"";$("ingredientFlavor").value=item.flavor_profile||"";$("ingredientTexture").value=item.texture||"";
+ $("ingredientUses").value=item.common_uses||"";$("ingredientSubstitutes").value=formatSubstitutes(item.substitutes);
+ $("ingredientDietary").value=item.dietary_notes||"";$("ingredientStorage").value=item.storage_notes||"";
+ $("ingredientSourceName").value=item.source_name||"";$("ingredientSourceUrl").value=item.source_url||"";
+ $("ingredientFormHeading").textContent="Update ingredient research";$("ingredientSubmit").textContent="Send updated research";
+ $("ingredientResearchForm").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("ingredientResearchForm").addEventListener("submit",async event=>{
+ event.preventDefault();if(!currentUser)return showMessage("Please sign in again.",true);
+ const intent=event.submitter?.value==="draft"?"draft":"pending";
+ const substitutes=parseSubstitutes($("ingredientSubstitutes").value);
+ if(!substitutes.length)return showMessage("Add at least one alternative or substitute.",true);
+ const sourceUrl=$("ingredientSourceUrl").value.trim();
+ if(!/^https?:\/\//i.test(sourceUrl))return showMessage("Please add a valid source link.",true);
+ const button=event.submitter||$("ingredientSubmit");setBusy(button,true,intent==="draft"?"Saving draft…":"Sending for review…");
+ const id=$("ingredientEntryId").value||null;
+ const payload={volunteer_id:currentUser.id,ingredient_name:$("ingredientName").value.trim(),category:$("ingredientCategory").value.trim()||null,
+ description:$("ingredientDescription").value.trim()||null,flavor_profile:$("ingredientFlavor").value.trim()||null,texture:$("ingredientTexture").value.trim()||null,
+ common_uses:$("ingredientUses").value.trim()||null,substitutes,dietary_notes:$("ingredientDietary").value.trim()||null,
+ storage_notes:$("ingredientStorage").value.trim()||null,source_name:$("ingredientSourceName").value.trim()||null,source_url:sourceUrl,
+ status:intent,updated_at:new Date().toISOString()};
+ const result=id?await supabase.from("ingredient_entries").update(payload).eq("id",id).select("id").maybeSingle():await supabase.from("ingredient_entries").insert(payload).select("id").single();
+ setBusy(button,false);
+ if(result.error){showMessage("Could not save ingredient research: "+result.error.message,true);return;}
+ if(id&&!result.data){showMessage("No changes were saved. Refresh and try again.",true);return;}
+ $("ingredientResearchForm").reset();$("ingredientEntryId").value="";$("ingredientFormHeading").textContent="Ingredient research";$("ingredientSubmit").textContent="Send for review";
+ showMessage(intent==="draft"?"Your ingredient research draft is saved privately.":"Your ingredient research has been sent for review.");
+ await loadIngredientEntries();
+});
 
 function openEdit(item) {
   $("submissionId").value = item.id;
