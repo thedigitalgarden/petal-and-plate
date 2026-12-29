@@ -101,7 +101,23 @@ function loadCloudRecipes(){
  script.onerror=()=>{clearTimeout(timer);delete window[callback];script.remove();console.warn('Legacy spreadsheet recipe feed could not load; trying published recipes.');loadPublishedRecipes();};
  script.src=API+'?callback='+callback+'&_='+Date.now();document.head.appendChild(script);
 }
-async function loadPublishedRecipes(){try{const mod=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');const client=mod.createClient('https://vullziifxwzesobbgxzj.supabase.co','sb_publishable_Zaw_XhuOqQ8LRCwH7b-E-w_e7yqn-IK');const {data:rows,error}=await client.from('published_recipes').select('id,title,description,ingredients,steps,creator,source,category,cuisine,difficulty,prep,cook,servings,tags,photo_url,published_at').order('published_at',{ascending:false});if(error)throw error;const additions=(rows||[]).map(r=>({id:'published-'+r.id,title:r.title,category:r.category||'Other',cuisine:r.cuisine||'',difficulty:r.difficulty||'',prep:r.prep||0,cook:r.cook||0,servings:r.servings||null,tags:r.tags||[],description:r.description||'',ingredients:r.ingredients||[],steps:r.steps||[],creator:r.creator||'',platform:'Community contributor',source:r.source||'',notes:'',diet:'',allergens:'',created:r.published_at?new Date(r.published_at).getTime():Date.now(),updated:r.published_at?new Date(r.published_at).getTime():Date.now(),photo:r.photo_url||'',cooked:0,history:[]}));data.recipes=[...data.recipes.filter(r=>!String(r.id).startsWith('published-')),...additions];renderAll();}catch(error){console.warn('Community recipes could not be loaded',error);}}
+async function loadPublishedRecipes(){
+ const key='sb_publishable_Zaw_XhuOqQ8LRCwH7b-E-w_e7yqn-IK';
+ const url='https://vullziifxwzesobbgxzj.supabase.co/rest/v1/published_recipes?select=id,title,description,ingredients,steps,creator,source,category,cuisine,difficulty,prep,cook,servings,tags,photo_url,published_at&order=published_at.desc';
+ try{
+  const response=await fetch(url,{method:'GET',headers:{apikey:key,Authorization:'Bearer '+key,Accept:'application/json'},cache:'no-store'});
+  if(!response.ok)throw new Error('Recipe service returned HTTP '+response.status);
+  const rows=await response.json();
+  if(!Array.isArray(rows))throw new Error('Recipe service returned an unexpected response.');
+  const additions=rows.map(r=>({id:'published-'+r.id,title:r.title,category:r.category||'Other',cuisine:r.cuisine||'',difficulty:r.difficulty||'',prep:r.prep||0,cook:r.cook||0,servings:r.servings||null,tags:r.tags||[],description:r.description||'',ingredients:Array.isArray(r.ingredients)?r.ingredients:[],steps:Array.isArray(r.steps)?r.steps:[],creator:r.creator||'',platform:'Community contributor',source:r.source||'',notes:'',diet:'',allergens:'',created:r.published_at?new Date(r.published_at).getTime():Date.now(),updated:r.published_at?new Date(r.published_at).getTime():Date.now(),photo:r.photo_url||'',cooked:0,history:[]}));
+  data.recipes=[...data.recipes.filter(r=>!String(r.id).startsWith('published-')),...additions];
+  renderAll();
+  if(!additions.length&&!data.recipes.length)notify('No published recipes were returned. Please check the shared recipe spreadsheet.');
+ }catch(error){
+  console.error('Community recipes could not be loaded:',error);
+  if(!data.recipes.length)notify('Recipes could not load. Please refresh in a moment.');
+ }
+}
 function setAdminUI(){
  const isAdmin=typeof adminToken==='string'&&adminToken.trim().length>0;
  document.querySelectorAll('[data-admin-only]').forEach(el=>{el.hidden=!isAdmin;el.setAttribute('aria-hidden',String(!isAdmin));});
