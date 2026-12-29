@@ -68,6 +68,7 @@ form.addEventListener("submit", async event => {
     const ingredients = $("homeRecipeIngredients").value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
     const steps = $("homeRecipeSteps").value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
     if (!ingredients.length || !steps.length) throw new Error("Add at least one ingredient and one instruction step.");
+    const selectedTags = Array.from($("homeRecipeTags").selectedOptions, option => option.value);
     const payload = {
       title: $("homeRecipeTitle").value.trim(),
       description: $("homeRecipeDescription").value.trim() || null,
@@ -76,9 +77,13 @@ form.addEventListener("submit", async event => {
       creator: $("homeRecipeCreator").value.trim() || null,
       source: $("homeRecipeSource").value.trim(),
       category: $("homeRecipeCategory").value,
-      cuisine: $("homeRecipeCuisine").value.trim() || null,
+      cuisine: $("homeRecipeCuisine").value || null,
+      difficulty: $("homeRecipeDifficulty").value || null,
+      prep: $("homeRecipePrep").value === "" ? null : Number($("homeRecipePrep").value),
+      cook: $("homeRecipeCook").value === "" ? null : Number($("homeRecipeCook").value),
+      servings: $("homeRecipeServings").value === "" ? null : Number($("homeRecipeServings").value),
       photo_url: $("homeRecipePhoto").value.trim() || null,
-      tags: []
+      tags: selectedTags
     };
     const { error } = await supabase.from("published_recipes").insert(payload);
     if (error) throw error;
