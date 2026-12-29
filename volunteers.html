@@ -173,7 +173,30 @@
             </div>
           </form>
         </div>
-        <div class="portal-box" id="recipe-review-queue">
+        <div class="portal-box" id="ingredient-research-workspace">
+<p class="eyebrow">Research contribution</p><h2 id="ingredientFormHeading">Ingredient research</h2>
+<p class="muted" style="margin-bottom:18px">Add practical ingredient information for the Petal & Plate Ingredient Guide. Save a draft or send your research for review.</p>
+<form id="ingredientResearchForm" class="portal-form">
+<input id="ingredientEntryId" type="hidden">
+<label>Ingredient name *<input id="ingredientName" maxlength="120" required placeholder="e.g. Cassava"></label>
+<label>Category<input id="ingredientCategory" maxlength="80" placeholder="e.g. Root vegetable, spice, fruit"></label>
+<label>Overview<textarea id="ingredientDescription" maxlength="1200" placeholder="What is it? What should a cook know?"></textarea></label>
+<div class="portal-grid">
+<label>Flavour profile<textarea id="ingredientFlavor" maxlength="600" placeholder="Taste, aroma and intensity"></textarea></label>
+<label>Texture<textarea id="ingredientTexture" maxlength="600" placeholder="Texture and how it changes when cooked"></textarea></label>
+</div>
+<label>Common uses<textarea id="ingredientUses" maxlength="1000" placeholder="Dishes, cooking methods and useful tips"></textarea></label>
+<label>Alternatives and substitutes *<textarea id="ingredientSubstitutes" maxlength="3000" required placeholder="One per line: Alternative | amount or ratio | notes&#10;e.g. Sweet potato | 1:1 by weight | Softer texture and slightly sweeter"></textarea><span class="submission-meta">Include the amount or ratio where you can, and explain differences in taste or texture.</span></label>
+<div class="portal-grid">
+<label>Dietary notes<textarea id="ingredientDietary" maxlength="800" placeholder="Relevant dietary considerations; avoid medical claims"></textarea></label>
+<label>Storage notes<textarea id="ingredientStorage" maxlength="800" placeholder="Storage and freshness guidance"></textarea></label>
+</div>
+<label>Source / publication<input id="ingredientSourceName" maxlength="160" placeholder="Author, organisation or publication"></label>
+<label>Source link *<input id="ingredientSourceUrl" type="url" maxlength="1000" required placeholder="https://…"></label>
+<div class="task-actions"><button id="ingredientDraft" class="button button-outline" type="submit" value="draft">Save draft</button><button id="ingredientSubmit" class="button button-dark" type="submit" value="pending">Send for review</button></div>
+</form></div>
+<div class="portal-box"><p class="eyebrow">Your ingredient research</p><h2>My submissions</h2><div id="ingredientSubmissionList" class="submission-list"></div></div>
+<div class="portal-box" id="recipe-review-queue">
           <p class="eyebrow">Your activity</p>
           <h2>Recipe submissions</h2>
           <div id="submissionList" class="submission-list"></div>
