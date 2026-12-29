@@ -244,6 +244,7 @@
       <label class="field-wrap">Prep time <span class="home-recipe-unit">Minutes</span><input id="homeRecipePrep" type="number" min="0" max="1440" placeholder="e.g. 15"></label>
       <label class="field-wrap">Cook time <span class="home-recipe-unit">Minutes</span><input id="homeRecipeCook" type="number" min="0" max="1440" placeholder="e.g. 30"></label>
       <label class="field-wrap">Servings<input id="homeRecipeServings" type="number" min="1" max="100" placeholder="e.g. 4"></label>
+      <label class="field-wrap">Serving size<input id="homeRecipeServingSize" maxlength="80" placeholder="e.g. 1 slice, 250 ml, 2 pieces"><small>Describe the amount in one serving.</small></label>
       <label class="field-wrap">Dietary tags<select id="homeRecipeTags" multiple size="4" aria-describedby="homeRecipeTagsHelp"><option value="Vegetarian">Vegetarian</option><option value="Vegan">Vegan</option><option value="Gluten-free">Gluten-free</option><option value="Dairy-free">Dairy-free</option><option value="Nut-free">Nut-free</option><option value="Pescatarian">Pescatarian</option><option value="High-protein">High-protein</option><option value="Kid-friendly">Kid-friendly</option></select><small id="homeRecipeTagsHelp">Select more than one with Ctrl (Windows/Chromebook) or Command (Mac).</small></label>
 
       <div class="home-recipe-section"><span>03</span><div><h3>Ingredients & method</h3><p>Keep each ingredient and instruction on its own line.</p></div></div>
@@ -313,7 +314,7 @@
     })();
   </script>
   <script type="module" src="member-account.js"></script>
-  <script type="module" src="homepage-admin.js?v=4"></script>
+  <script type="module" src="homepage-admin.js?v=5"></script>
   <script type="module" src="volunteer-signup.js"></script>
 </body>
 </html>
