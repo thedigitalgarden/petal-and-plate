@@ -22,7 +22,7 @@ $("adminLogout").addEventListener("click",async()=>{
  await supabase.auth.signOut();
  location.replace("admin-login.html?loggedout=1");
 });
-document.querySelectorAll("[data-admin-tab]").forEach(btn=>btn.addEventListener("click",()=>{const tab=btn.dataset.adminTab;$("adminSupportTickets").hidden=tab!=="support";$("adminApplications").hidden=tab!=="applications";$("adminSubmissions").hidden=tab!=="submissions";$("adminRecipes").hidden=tab!=="recipes";document.querySelectorAll("[data-admin-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));if(tab==="support")loadSupportTickets();if(tab==="applications")loadApplications();if(tab==="submissions")loadSubmissions();if(tab==="recipes")loadPublishedRecipes();}));
+document.querySelectorAll("[data-admin-tab]").forEach(btn=>btn.addEventListener("click",()=>{const tab=btn.dataset.adminTab;$("adminSupportTickets").hidden=tab!=="support";$("adminApplications").hidden=tab!=="applications";$("adminSubmissions").hidden=tab!=="submissions";$("adminIngredients").hidden=tab!=="ingredients";$("adminRecipes").hidden=tab!=="recipes";document.querySelectorAll("[data-admin-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));if(tab==="support")loadSupportTickets();if(tab==="applications")loadApplications();if(tab==="submissions")loadSubmissions();if(tab==="ingredients")loadIngredientEntries();if(tab==="recipes")loadPublishedRecipes();}));
 
 $("adminAddRecipe").addEventListener("click",()=>{document.querySelector('[data-admin-tab="recipes"]')?.click();$("publishedRecipeForm").scrollIntoView({behavior:"smooth",block:"start"});$("publishedTitle").focus({preventScroll:true});});
 document.querySelectorAll("[data-copy-target]").forEach(button=>button.addEventListener("click",async()=>{const field=$(button.dataset.copyTarget);if(!field)return;if(!field.value){message("There is nothing to copy yet.",true);return;}try{await navigator.clipboard.writeText(field.value);message((button.dataset.copyTarget==="publishedIngredients"?"Ingredients":"Instructions")+" copied.");}catch(error){field.focus();field.select();message("Text selected. Press Ctrl+C to copy it.");}}));
@@ -89,6 +89,40 @@ async function loadSubmissions(){
   card.append(actions);list.append(card);
  }
 }
+
+
+async function loadIngredientEntries(){
+ const list=$("ingredientAdminList");list.replaceChildren(node("p","muted","Loading ingredient research…"));
+ const {data,error}=await supabase.from("ingredient_entries").select("*").order("created_at",{ascending:false});
+ if(error){list.replaceChildren(node("p","","Could not load ingredient research: "+error.message));return;}
+ list.replaceChildren();
+ if(!data?.length){list.append(node("p","muted","No ingredient research has been submitted yet."));return;}
+ for(const x of data){
+  const card=node("article","admin-card"),head=node("div","admin-card-head");
+  head.append(node("h3","",x.ingredient_name),node("span","admin-status",x.status.replaceAll("_"," ")));card.append(head);
+  card.append(node("p","admin-note",(x.category||"Ingredient")+" · "+new Date(x.created_at).toLocaleString()));
+  for(const [label,value] of [["Overview",x.description],["Flavour",x.flavor_profile],["Texture",x.texture],["Common uses",x.common_uses],["Dietary notes",x.dietary_notes],["Storage",x.storage_notes]])if(value)card.append(node("p","",label+": "+value));
+  if(Array.isArray(x.substitutes)&&x.substitutes.length){card.append(node("p","","Alternatives:"));for(const sub of x.substitutes)card.append(node("p","", "• "+[sub.name,sub.ratio,sub.notes].filter(Boolean).join(" — ")));}
+  if(x.source_name||x.source_url)card.append(node("p","admin-note","Source: "+[x.source_name,x.source_url].filter(Boolean).join(" · ")));
+  if(x.admin_notes)card.append(node("p","admin-note","Review note: "+x.admin_notes));
+  const actions=node("div","admin-actions");
+  for(const [label,status] of [["Approve","approved"],["Request changes","changes_requested"],["Reject","rejected"]]){
+   const b=node("button","button button-outline button-small",label);b.type="button";
+   b.addEventListener("click",async()=>{const note=window.prompt("Optional note for the contributor:",x.admin_notes||"");if(note===null)return;const patch={status,admin_notes:note.trim()||null,updated_at:new Date().toISOString(),published_at:status==="approved"?(x.published_at||new Date().toISOString()):null};const {error:updateError}=await supabase.from("ingredient_entries").update(patch).eq("id",x.id);if(updateError){message("Could not update ingredient entry: "+updateError.message,true);return;}message("Ingredient entry marked "+status.replaceAll("_"," ")+".");await loadIngredientEntries();});
+   actions.append(b);
+  }
+  card.append(actions);list.append(card);
+ }
+}
+$("ingredientInviteForm").addEventListener("submit",async e=>{
+ e.preventDefault();const button=$("ingredientInviteButton");busy(button,true,"Sending invitation…");
+ const email=$("ingredientInviteEmail").value.trim(),displayName=$("ingredientInviteName").value.trim();
+ const {data,error}=await supabase.functions.invoke("volunteer-invite",{body:{email,displayName}});
+ busy(button,false);
+ if(error||data?.error){message("Could not send invitation: "+(data?.error||error?.message||"Please try again."),true);return;}
+ $("ingredientInviteForm").reset();message("Invitation sent to "+email+". They can set their own password from the email."); 
+});
+$("refreshIngredientEntries").addEventListener("click",loadIngredientEntries);
 
 function splitLines(value){return value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);}
 function clearPublishedForm(){editingPublishedId=null;$("publishedRecipeForm").reset();$("publishedSave").textContent="Publish recipe";$("publishedCancel").hidden=true;}
