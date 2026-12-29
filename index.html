@@ -262,10 +262,11 @@
       </div>
     </div>
   </dialog>
-<dialog id="homepageAdminRecipeDialog" class="dialog">
-  <form id="homepageAdminRecipeForm" class="dialog-card">
+<dialog id="homepageAdminRecipeDialog" class="dialog home-recipe-dialog">
+  <form id="homepageAdminRecipeForm" class="dialog-card home-recipe-card">
     <div class="dialog-head"><div><p class="eyebrow">Administrator · Public collection</p><h2>Add a recipe</h2></div><button type="button" class="close-button" data-home-recipe-close aria-label="Close">×</button></div>
-    <p class="muted">This recipe will be added to the public collection after you publish it.</p>
+    <p class="muted home-recipe-intro">Add a thoughtfully prepared recipe to the Petal & Plate collection. Your entry will be published to the public recipe library.</p>
+    <div class="home-recipe-form-grid">
     <label class="field-wrap">Recipe title<input id="homeRecipeTitle" maxlength="160" required></label>
     <label class="field-wrap">Category<select id="homeRecipeCategory"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Desserts</option><option>Snacks</option><option>Drinks</option><option>Baking</option><option>Appetizers</option><option>Sides</option><option>Sauces and Condiments</option><option>Other</option></select></label>
     <label class="field-wrap">Short description<input id="homeRecipeDescription" maxlength="500"></label>
@@ -275,7 +276,8 @@
     <label class="field-wrap">Photo URL (optional)<input id="homeRecipePhoto" type="url" maxlength="1000" placeholder="https://…"></label>
     <label class="field-wrap">Ingredients (one per line)<textarea id="homeRecipeIngredients" rows="5" required></textarea></label>
     <label class="field-wrap">Instructions (one step per line)<textarea id="homeRecipeSteps" rows="6" required></textarea></label>
-    <p id="homeRecipeMessage" class="admin-auth-message" role="status" aria-live="polite"></p>
+    </div>
+    <p id="homeRecipeMessage" class="admin-auth-message home-recipe-message" role="status" aria-live="polite"></p>
     <div class="dialog-actions"><button type="button" class="button button-outline" data-home-recipe-close>Cancel</button><button id="homeRecipePublish" type="submit" class="button button-dark">Publish recipe</button></div>
   </form>
 </dialog>
