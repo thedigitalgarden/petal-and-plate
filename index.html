@@ -135,40 +135,6 @@
       </div>
     </section>
 
-    <section class="view" id="view-admin" aria-labelledby="admin-hub-title">
-      <div class="admin-page">
-        <section id="adminLogin" class="admin-panel admin-login"><p class="eyebrow">Private · Administrator access</p><h1 id="admin-hub-title">Dashboard</h1><p class="muted">Sign in with your authorised Petal & Plate administrator account to review applications and volunteer recipe submissions.</p><form id="hubLoginForm"><label>Email address<input id="adminEmail" type="email" autocomplete="username" required></label><label>Password<input id="hubAdminPassword" type="password" autocomplete="current-password" required></label><button id="hubLoginButton" class="button button-dark" type="submit">Sign in securely</button></form><button id="adminReset" class="text-button" type="button">Forgot password?</button><p id="adminLoginMessage" role="status"></p></section>
-        <section id="adminDashboard" hidden>
-          <div class="admin-top"><div><p class="eyebrow">Petal & Plate · Private workspace</p><h1>Dashboard</h1><p class="muted">Signed in as <span id="adminSignedInAs"></span></p></div><button id="adminLogout" class="button button-outline">Sign out</button></div>
-          <p id="adminMessage" role="status" hidden></p>
-          <div class="admin-tabs"><button class="button button-outline" data-admin-tab="support" aria-pressed="true">Support tickets</button><button class="button button-outline" data-admin-tab="applications" aria-pressed="false">Volunteer applications</button><button class="button button-outline" data-admin-tab="submissions" aria-pressed="false">Recipe submissions</button><button class="button button-outline" data-admin-tab="tasks" aria-pressed="false">Volunteer tasks</button><button class="button button-outline" data-admin-tab="community" aria-pressed="false">Community &amp; newsletter</button></div>
-          <section id="adminApplications" class="admin-panel" hidden><div class="admin-top"><div><p class="eyebrow">Inbox</p><h2>Volunteer applications</h2><p class="muted">Review requests, update their status and reply by email.</p></div><button id="refreshApplications" class="button button-outline button-small">Refresh</button></div>
-          <div id="applicationStats" class="admin-stats"></div><div class="admin-controls"><label>Search<input id="applicationSearch" type="search" placeholder="Name, email or interests"></label><label>Filter by status<select id="applicationStatusFilter"><option value="all">All applications</option><option value="pending">Pending</option><option value="reviewed">Reviewed</option><option value="accepted">Accepted</option><option value="declined">Declined</option></select></label></div><div id="applicationList"></div></section>
-          <section id="adminSubmissions" class="admin-panel" hidden><div class="admin-top"><div><p class="eyebrow">Volunteer contributions</p><h2>Recipe submissions</h2><p class="muted">Review recipe suggestions before anything is added to the public collection.</p></div><button id="refreshSubmissions" class="button button-outline button-small">Refresh</button></div><div id="submissionList"></div></section>
-          <section id="adminTasks" class="admin-panel" hidden>
-            <div class="admin-top"><div><p class="eyebrow">Community coordination</p><h2>Volunteer task board</h2><p class="muted">Create manageable tasks volunteers can claim and complete.</p></div><button id="refreshTasks" class="button button-outline button-small">Refresh</button></div>
-            <form id="adminTaskForm" class="admin-controls" style="grid-template-columns:1fr 1fr">
-              <label>Task title<input id="adminTaskTitle" maxlength="120" required placeholder="e.g. Research five Caribbean recipe creators"></label>
-              <label>Category<select id="adminTaskCategory"><option>Recipe research</option><option>Creator credits</option><option>Collection curation</option><option>Writing and proofreading</option><option>Community</option><option>Website support</option><option>General</option></select></label>
-              <label style="grid-column:1/-1">Description<textarea id="adminTaskDescription" maxlength="1000" rows="3" style="padding:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit" placeholder="Explain the task and what a completed result should include."></textarea></label>
-              <label>Optional due date<input id="adminTaskDue" type="date"></label>
-              <div style="display:flex;align-items:end"><button class="button button-dark" type="submit">Create task</button></div>
-            </form>
-            <div id="adminTaskList"></div>
-          </section>
-          <section id="adminSupportTickets" class="admin-panel"><div class="admin-top"><div><p class="eyebrow">Private inbox</p><h2>Support tickets</h2><p class="muted">Read requests, reply directly to the sender by email, and track each ticket.</p></div><button id="refreshSupportTickets" class="button button-outline button-small">Refresh tickets</button></div><div id="supportTicketList"></div></section>
-          <section id="adminCommunity" class="admin-panel" hidden>
-            <div class="admin-top"><div><p class="eyebrow">Community operations</p><h2>Community &amp; newsletter</h2><p class="muted">Manage volunteer invitations and newsletter subscriptions here.</p></div><button id="refreshCommunity" class="button button-outline button-small">Refresh</button></div>
-            <div class="admin-card"><h3>Invite an approved volunteer</h3><p class="admin-note">This sends an account invitation. The recipient sets their own password through the secure invitation email.</p><form id="volunteerInviteForm" class="admin-controls" style="grid-template-columns:1fr 1fr"><label>Volunteer email<input id="inviteVolunteerEmail" type="email" maxlength="254" required></label><label>Display name<input id="inviteVolunteerName" maxlength="80" placeholder="Optional"></label><div><button class="button button-dark" type="submit">Send invitation</button></div></form></div>
-            
-            <div class="admin-card"><div class="admin-top"><div><h3>Newsletter subscribers</h3><p class="admin-note">Only people who opted in are listed. Keep addresses private.</p></div><button id="exportNewsletter" class="button button-outline button-small" type="button">Export CSV</button></div><div id="newsletterAdminList"></div></div>
-          </section>
-        </section>
-      </div>
-    </section>
-  </main>
-
-
     <section class="volunteer-signup" id="volunteer-signup" aria-labelledby="volunteer-signup-title">
       <div class="volunteer-signup-inner">
         <div class="volunteer-signup-intro">
