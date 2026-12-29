@@ -121,7 +121,7 @@ async function loadPublishedRecipes(){
 function setAdminUI(){
  const isAdmin=typeof adminToken==='string'&&adminToken.trim().length>0;
  document.querySelectorAll('[data-admin-only]').forEach(el=>{el.hidden=!isAdmin;el.setAttribute('aria-hidden',String(!isAdmin));});
- $('adminLoginButton').hidden=isAdmin;$('adminLogoutButton').hidden=!isAdmin;
+ $('adminLoginButton').hidden=isAdmin;const adminLogoutButton=$('adminLogoutButton');if(adminLogoutButton)adminLogoutButton.hidden=!isAdmin;
  const addButton=$('headerAddRecipeButton');if(addButton){addButton.hidden=!isAdmin;addButton.disabled=!isAdmin;}
  document.body.classList.toggle('admin-mode',isAdmin);
 }
