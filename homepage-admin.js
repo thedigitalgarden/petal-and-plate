@@ -21,10 +21,16 @@ async function requestSpreadsheetSync() {
   });
 }
 
-async function requestVolunteerSpreadsheetSync() {
+async function requestVolunteerSpreadsheetSync(recipe) {
   const { data: { session } } = await supabase.auth.getSession();
   if (!session?.access_token) throw new Error("Administrator session is unavailable.");
-  const body = new URLSearchParams({ access_token: session.access_token });
+  if (!recipe?.title) throw new Error("The new recipe title is missing.");
+  const body = new URLSearchParams({
+    access_token: session.access_token,
+    recipe_id: recipe.id || "",
+    title: recipe.title,
+    published_at: recipe.published_at || new Date().toISOString()
+  });
   await fetch(VOLUNTEER_SYNC_URL, {
     method: "POST",
     mode: "no-cors",
@@ -223,6 +229,7 @@ form.addEventListener("submit", async event => {
       const { data: publicPhoto } = supabase.storage.from("recipe-photos").getPublicUrl(photoPath);
       payload.photo_url = publicPhoto.publicUrl;
     }
+    let newlyPublishedRecipe = null;
     if (editingRecipeId) {
       const { data, error } = await supabase.from("published_recipes")
         .update(payload).eq("id", editingRecipeId).select("id").single();
@@ -231,15 +238,18 @@ form.addEventListener("submit", async event => {
       setMessage("Recipe updated successfully.", "success");
       window.dispatchEvent(new CustomEvent("petal:published-recipe-updated"));
     } else {
-      const { error } = await supabase.from("published_recipes").insert(payload);
+      const { data, error } = await supabase.from("published_recipes")
+        .insert(payload).select("id,title,published_at").single();
       if (error) throw error;
+      newlyPublishedRecipe = data;
       setMessage("Recipe published successfully.", "success");
       window.dispatchEvent(new CustomEvent("petal:published-recipe-added"));
     }
-    const syncResults = await Promise.allSettled([
-      requestSpreadsheetSync(),
-      requestVolunteerSpreadsheetSync()
-    ]);
+    const syncTasks = [requestSpreadsheetSync()];
+    if (newlyPublishedRecipe) {
+      syncTasks.push(requestVolunteerSpreadsheetSync(newlyPublishedRecipe));
+    }
+    const syncResults = await Promise.allSettled(syncTasks);
     const failedSyncs = syncResults.filter(result => result.status === "rejected");
     if (failedSyncs.length) {
       console.error("Spreadsheet sync request(s) failed:", failedSyncs);
