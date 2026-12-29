@@ -17,7 +17,7 @@ async function routeExistingSession(){
   if(!session)return;
   const {data,error:permissionError}=await client.rpc("is_admin");
   if(permissionError)throw permissionError;
-  if(data===true)location.replace("admin.html");
+  if(data===true)location.replace("index.html");
   else await client.auth.signOut();
  }catch(error){say("Could not verify your sign-in: "+(error?.message||"Please refresh and try again."));}
 }
@@ -36,7 +36,7 @@ form.addEventListener("submit",async event=>{
   if(isAdmin!==true){await client.auth.signOut();throw new Error("This account is not authorised for administrator access.");}
   $("adminPassword").value="";
   say("Access confirmed. Opening your dashboard…","success");
-  location.assign("admin.html");
+  location.assign("index.html");
  }catch(error){
   say(error?.message||"Sign-in failed. Please try again.");
   setBusy(false);
