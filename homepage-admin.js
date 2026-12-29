@@ -10,12 +10,41 @@ const dialog = $("homepageAdminRecipeDialog");
 const form = $("homepageAdminRecipeForm");
 const message = $("homeRecipeMessage");
 const publishButton = $("homeRecipePublish");
+const photoInput = $("homeRecipePhotoFile");
+const photoPreview = $("homeRecipePhotoPreview");
+const photoPreviewImage = $("homeRecipePhotoPreviewImage");
+let photoPreviewUrl = null;
 let adminSession = false;
 
 function setMessage(text, state = "error") {
   message.textContent = text;
   message.dataset.state = state;
 }
+function clearPhotoPreview() {
+  if (photoPreviewUrl) URL.revokeObjectURL(photoPreviewUrl);
+  photoPreviewUrl = null;
+  if (photoPreviewImage) photoPreviewImage.removeAttribute("src");
+  if (photoPreview) photoPreview.hidden = true;
+}
+photoInput?.addEventListener("change", () => {
+  clearPhotoPreview();
+  const file = photoInput.files?.[0];
+  if (!file) return;
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    photoInput.value = "";
+    setMessage("Choose a JPG, PNG or WebP image.", "error");
+    return;
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    photoInput.value = "";
+    setMessage("That image is over 5 MB. Please choose a smaller photo.", "error");
+    return;
+  }
+  photoPreviewUrl = URL.createObjectURL(file);
+  photoPreviewImage.src = photoPreviewUrl;
+  photoPreview.hidden = false;
+  setMessage("Photo ready to upload.", "success");
+});
 function setAdminState(isAdmin) {
   adminSession = isAdmin;
   document.querySelectorAll("[data-home-admin-only]").forEach(el => {
@@ -45,6 +74,7 @@ document.querySelectorAll("[data-home-admin-add]").forEach(button => {
       return;
     }
     message.textContent = "";
+    clearPhotoPreview();
     form.reset();
     dialog.showModal();
     $("homeRecipeTitle").focus();
@@ -82,14 +112,30 @@ form.addEventListener("submit", async event => {
       prep: $("homeRecipePrep").value === "" ? null : Number($("homeRecipePrep").value),
       cook: $("homeRecipeCook").value === "" ? null : Number($("homeRecipeCook").value),
       servings: $("homeRecipeServings").value === "" ? null : Number($("homeRecipeServings").value),
-      photo_url: $("homeRecipePhoto").value.trim() || null,
+      photo_url: null,
       tags: selectedTags
     };
+    const selectedPhoto = photoInput?.files?.[0];
+    if (selectedPhoto) {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session?.user?.id) throw new Error("Your administrator session has expired. Please sign in again.");
+      const extension = selectedPhoto.type === "image/png" ? "png" : selectedPhoto.type === "image/webp" ? "webp" : "jpg";
+      const photoPath = session.user.id + "/" + crypto.randomUUID() + "." + extension;
+      const { error: uploadError } = await supabase.storage.from("recipe-photos").upload(photoPath, selectedPhoto, {
+        contentType: selectedPhoto.type,
+        cacheControl: "31536000",
+        upsert: false
+      });
+      if (uploadError) throw new Error("Photo upload failed: " + uploadError.message);
+      const { data: publicPhoto } = supabase.storage.from("recipe-photos").getPublicUrl(photoPath);
+      payload.photo_url = publicPhoto.publicUrl;
+    }
     const { error } = await supabase.from("published_recipes").insert(payload);
     if (error) throw error;
     setMessage("Recipe published successfully.", "success");
     window.dispatchEvent(new CustomEvent("petal:published-recipe-added"));
     form.reset();
+    clearPhotoPreview();
     setTimeout(() => dialog.close(), 700);
   } catch (error) {
     setMessage(error?.message || "Could not publish the recipe. Please try again.");
