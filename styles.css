@@ -108,3 +108,23 @@ body.admin-mode #headerAddRecipeButton{display:inline-flex!important;align-items
   .volunteer-panel{margin:14px 0}
   .volunteer-actions{justify-content:flex-start}
 }
+
+/* Elegant homepage recipe editor */
+.home-recipe-dialog{width:min(820px,calc(100% - 28px));max-height:min(92vh,900px)}
+.home-recipe-card{padding:clamp(22px,4vw,42px);background:var(--paper);border:1px solid var(--line);box-shadow:0 28px 90px #1d19131f}
+.home-recipe-card .dialog-head{align-items:center;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:17px}
+.home-recipe-card .dialog-head h2{font-size:clamp(30px,4vw,40px);letter-spacing:-.8px}
+.home-recipe-intro{max-width:620px;margin:0 0 24px;font-size:13px}
+.home-recipe-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.home-recipe-form-grid .field-wrap{gap:9px;font-size:9px;letter-spacing:1.1px;text-transform:uppercase;color:var(--sage)}
+.home-recipe-form-grid .field-wrap input,.home-recipe-form-grid .field-wrap select,.home-recipe-form-grid .field-wrap textarea{border:1px solid var(--line);border-radius:2px;background:color-mix(in srgb,var(--paper) 94%,var(--bg));padding:14px 15px;font-family:var(--sans);font-size:12px;line-height:1.6;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.home-recipe-form-grid .field-wrap textarea{resize:vertical;min-height:126px}
+.home-recipe-form-grid .field-wrap input:focus,.home-recipe-form-grid .field-wrap select:focus,.home-recipe-form-grid .field-wrap textarea:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 3px var(--rose-pale)}
+.home-recipe-form-grid .field-wrap:nth-of-type(1),.home-recipe-form-grid .field-wrap:nth-of-type(3),.home-recipe-form-grid .field-wrap:nth-of-type(5),.home-recipe-form-grid .field-wrap:nth-of-type(7),.home-recipe-form-grid .field-wrap:nth-of-type(8){grid-column:1/-1}
+.home-recipe-message{margin-top:16px;padding:0;font-size:12px;line-height:1.6}
+.home-recipe-message[data-state=success]{color:#55704d}
+.home-recipe-message[data-state=error]:not(:empty){color:#9a4c49}
+.home-recipe-card .dialog-actions{border-top:1px solid var(--line);padding-top:20px;margin-top:10px}
+.home-recipe-card .dialog-actions .button{min-width:135px}
+.home-admin-greeting{font:italic 13px var(--serif);color:var(--rose);white-space:nowrap}
+@media(max-width:600px){.home-recipe-form-grid{grid-template-columns:1fr;gap:14px}.home-recipe-form-grid .field-wrap{grid-column:1/-1}.home-recipe-card{padding:22px 18px}.home-recipe-card .dialog-actions{flex-direction:column-reverse}.home-recipe-card .dialog-actions .button{width:100%}.home-admin-greeting{white-space:normal;font-size:11px}}
