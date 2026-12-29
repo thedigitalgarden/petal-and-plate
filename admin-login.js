@@ -35,7 +35,7 @@ form.addEventListener("submit",async event=>{
   if(permissionError)throw permissionError;
   if(isAdmin!==true){await client.auth.signOut();throw new Error("This account is not authorised for administrator access.");}
   $("adminPassword").value="";
-  say("Access confirmed. Opening your dashboard…","success");
+  say("Access confirmed. Taking you to the homepage…","success");
   location.assign("index.html");
  }catch(error){
   say(error?.message||"Sign-in failed. Please try again.");
