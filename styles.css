@@ -196,3 +196,11 @@ html.dark-mode .button-outline,body.dark-mode .button-outline{color:var(--ink)!i
 html.dark-mode .icon-button,html.dark-mode .nav-link,html.dark-mode .wordmark,
 body.dark-mode .icon-button,body.dark-mode .nav-link,body.dark-mode .wordmark{color:var(--ink)}
 html.dark-mode .hero-image,body.dark-mode .hero-image{filter:brightness(.72)}
+
+
+/* Recipe photo upload and live preview */
+.home-recipe-form-grid input[type="file"]{width:100%;padding:13px;border:1px dashed var(--line);background:color-mix(in srgb,var(--paper) 92%,var(--bg));color:var(--ink);font:12px var(--sans);text-transform:none;letter-spacing:0;cursor:pointer}
+.home-recipe-photo-preview{display:grid;grid-template-columns:minmax(0,220px) 1fr;align-items:center;gap:16px;padding:13px;border:1px solid var(--line);background:var(--bg);color:var(--muted);font-size:11px;line-height:1.5}
+.home-recipe-photo-preview[hidden]{display:none}
+.home-recipe-photo-preview img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px}
+@media(max-width:600px){.home-recipe-photo-preview{grid-template-columns:1fr}.home-recipe-photo-preview img{max-width:100%;max-height:220px}}
