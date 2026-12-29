@@ -128,3 +128,29 @@ body.admin-mode #headerAddRecipeButton{display:inline-flex!important;align-items
 .home-recipe-card .dialog-actions .button{min-width:135px}
 .home-admin-greeting{font:italic 13px var(--serif);color:var(--rose);white-space:nowrap}
 @media(max-width:600px){.home-recipe-form-grid{grid-template-columns:1fr;gap:14px}.home-recipe-form-grid .field-wrap{grid-column:1/-1}.home-recipe-card{padding:22px 18px}.home-recipe-card .dialog-actions{flex-direction:column-reverse}.home-recipe-card .dialog-actions .button{width:100%}.home-admin-greeting{white-space:normal;font-size:11px}}
+
+
+/* Dark theme refinements: keep every surface readable and consistently themed. */
+html.dark-mode, body.dark-mode{color-scheme:dark;background:#211f1b;color:#eee9df}
+html.dark-mode body, body.dark-mode{background:var(--bg);color:var(--ink)}
+.dark-mode .site-header,.dark-mode .main-nav,.dark-mode .search-panel,.dark-mode .recipe-card,
+.dark-mode .collection-card,.dark-mode .empty-state,.dark-mode .shopping-group,.dark-mode .simple-list,
+.dark-mode .journal-entry,.dark-mode .summary-stat,.dark-mode .planner-day,.dark-mode .dialog-card,
+.dark-mode .admin-panel,.dark-mode .admin-card,.dark-mode .volunteer-form-card{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.dark-mode .site-footer{background:#292620;color:var(--ink)}
+.dark-mode .volunteer-signup{background:linear-gradient(135deg,#302d27 0%,#292720 48%,#342b2a 100%);border-color:var(--line)}
+.dark-mode .volunteer-signup-intro h2,.dark-mode .volunteer-form-heading h3{color:var(--ink)}
+.dark-mode .volunteer-lede,.dark-mode .volunteer-points span,.dark-mode .volunteer-signup-note,
+.dark-mode .volunteer-signup-note strong,.dark-mode .volunteer-form-heading .eyebrow,
+.dark-mode .volunteer-application-form .field-wrap{color:var(--muted)}
+.dark-mode .volunteer-signup-note{background:#35312b;border-left-color:var(--sage)}
+.dark-mode .volunteer-time{background:#3a362f;color:var(--muted)}
+.dark-mode .volunteer-form-heading{border-color:var(--line)}
+.dark-mode input,.dark-mode select,.dark-mode textarea{color:var(--ink);border-color:var(--line);color-scheme:dark}
+.dark-mode input::placeholder,.dark-mode textarea::placeholder{color:var(--muted)}
+.dark-mode .filter-row select,.dark-mode .quick-add select{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.dark-mode .icon-button{color:var(--ink)}
+.dark-mode .button-dark{background:#e9dfd1;color:#292720}
+.dark-mode .button-outline{background:transparent;color:var(--ink);border-color:var(--line)}
+.dark-mode .category-chip.active,.dark-mode .category-chip:hover{background:var(--rose-pale);border-color:var(--rose-pale);color:var(--rose)}
+.dark-mode .admin-stat{background:var(--bg);border-color:var(--line)}
