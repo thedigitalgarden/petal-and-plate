@@ -6,6 +6,10 @@
   <meta name="theme-color" content="#f7f4ed">
   <meta name="description" content="Petal & Plate — a considered collection of good things. Your personal recipe garden.">
   <title>Petal & Plate — A considered collection of good things</title>
+  <meta name="description" content="Discover and share thoughtful recipes on Petal & Plate. Explore dishes, ingredients and inspiration from recipe creators.">
+  <meta property="og:site_name" content="Petal & Plate">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://thedigitalgarden.github.io/petal-and-plate/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -72,7 +76,7 @@
         <div class="filter-row">
           <select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option></select>
           <select id="difficultyFilter" aria-label="Filter by difficulty"><option value="">Any difficulty</option><option>Easy</option><option>Moderate</option><option>Advanced</option></select>
-          <select id="timeFilter" aria-label="Filter by total time"><option value="">Any duration</option><option value="15">Under 15 min</option><option value="30">Under 30 min</option><option value="60">Under 60 min</option></select>
+          <select id="timeFilter" aria-label="Filter by total time"><option value="">Any duration</option><option value="15">Under 15 min</option><option value="30">Under 30 min</option><option value="60">Under 60 min</option></select><select id="cuisineFilter" aria-label="Filter by cuisine"><option value="">All cuisines</option></select><select id="dietFilter" aria-label="Filter by dietary preference"><option value="">Any dietary preference</option><option>Vegetarian</option><option>Vegan</option><option>Gluten-free</option><option>Dairy-free</option></select>
           <select id="sortFilter" aria-label="Sort recipes"><option value="newest">Recently added</option><option value="updated">Recently updated</option><option value="az">Alphabetical</option><option value="rating">Highest rated</option><option value="cooked">Most cooked</option></select>
           <button class="text-button clear-filters" id="clearFilters">Clear filters</button>
         </div>
@@ -100,19 +104,19 @@
 
     <section class="view" id="view-shopping" aria-labelledby="shopping-title">
       <div class="section-heading"><div><p class="eyebrow">A thoughtful little list</p><h2 id="shopping-title">Shopping list</h2><p class="muted">Everything you need, gathered in one place.</p></div><div class="inline-actions"><button class="button button-outline" data-action="print-shopping">Print list</button><button class="button button-outline" data-action="clear-completed">Clear checked</button></div></div>
-      <form class="quick-add" id="shoppingForm"><input id="shoppingName" placeholder="Add an item…" required aria-label="Shopping item"><select id="shoppingCategory" aria-label="Shopping category"><option>Produce</option><option>Dairy</option><option>Meat & Seafood</option><option>Bakery</option><option>Pantry</option><option>Frozen</option><option>Spices</option><option>Household</option><option>Other</option></select><input id="shoppingQty" placeholder="Qty (optional)" aria-label="Quantity"><button class="button button-dark">Add item ＋</button></form>
+      <p class="muted section-intro">Gather ingredients and everyday essentials in one place. Add items below or send ingredients directly from a recipe.</p><form class="quick-add" id="shoppingForm"><input id="shoppingName" placeholder="Add an item…" required aria-label="Shopping item"><select id="shoppingCategory" aria-label="Shopping category"><option>Produce</option><option>Dairy</option><option>Meat & Seafood</option><option>Bakery</option><option>Pantry</option><option>Frozen</option><option>Spices</option><option>Household</option><option>Other</option></select><input id="shoppingQty" placeholder="Qty (optional)" aria-label="Quantity"><button class="button button-dark">Add item ＋</button></form>
       <div id="shoppingList" class="shopping-groups"></div>
     </section>
 
     <section class="view" id="view-pantry" aria-labelledby="pantry-title">
       <div class="section-heading"><div><p class="eyebrow">Know what is in your kitchen</p><h2 id="pantry-title">The pantry</h2><p class="muted">Keep track of what you have, what is running low, and what to use soon.</p></div></div>
       <form class="quick-add pantry-form" id="pantryForm"><input id="pantryName" placeholder="Ingredient name…" required aria-label="Ingredient name"><input id="pantryQty" placeholder="Quantity" aria-label="Quantity"><input id="pantryExpiry" type="date" aria-label="Best before date"><button class="button button-dark">Add to pantry ＋</button></form>
-      <div id="pantryAlerts" class="notice-list"></div><div id="pantryList" class="simple-list"></div>
+      <p class="muted section-intro">Keep track of ingredients you already have, note quantities and best-before dates, and make it easier to plan what to cook next.</p><label class="search-field pantry-search"><span aria-hidden="true">⌕</span><input id="pantrySearch" type="search" placeholder="Find an ingredient in your pantry…" aria-label="Search pantry"></label><div id="pantryAlerts" class="notice-list"></div><div id="pantryList" class="simple-list"></div>
     </section>
 
     <section class="view" id="view-journal" aria-labelledby="journal-title">
       <div class="section-heading"><div><p class="eyebrow">Notes from your kitchen</p><h2 id="journal-title">Cooking journal</h2><p class="muted">Remember the little changes that made a recipe yours.</p></div><button class="button button-dark" data-action="new-entry">＋ Add an entry</button></div>
-      <div id="journalSummary" class="journal-summary"></div><div id="journalList" class="journal-list"></div>
+      <p class="muted section-intro">Keep little notes about what you cooked, the adjustments you made, what worked beautifully and what you would try next time.</p><div id="journalSummary" class="journal-summary"></div><div id="journalList" class="journal-list"></div>
     </section>
 
 
