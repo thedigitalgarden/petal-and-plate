@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#fffaf5"/><stop offset="1" stop-color="#f8e8e3"/></linearGradient><linearGradient id="rose" x2="0" y2="1"><stop stop-color="#e8a5a0"/><stop offset="1" stop-color="#bd7775"/></linearGradient></defs>
+<rect width="1080" height="1080" fill="url(#bg)"/><rect x="34" y="34" width="1012" height="1012" rx="24" fill="none" stroke="#bd7775" stroke-width="4"/><rect x="51" y="51" width="978" height="978" rx="18" fill="none" stroke="#e5aaa4" stroke-width="2"/>
+<g fill="#e9aaa5" opacity=".85"><circle cx="125" cy="160" r="35"/><circle cx="190" cy="118" r="27"/><circle cx="950" cy="155" r="34"/><circle cx="888" cy="118" r="26"/><circle cx="540" cy="945" r="42"/></g>
+<g fill="#d8b9a7"><path d="M78 240Q180 110 290 135Q175 160 78 240M1000 240Q900 110 790 135Q905 160 1000 240M330 980Q430 850 540 900Q650 850 750 980Q620 920 540 965Q460 920 330 980"/></g>
+<g fill="#bd7775"><path d="M540 150c-40-60-112-14-72 38-50 10-44 80 4 88h136c48-8 54-78 4-88 40-52-32-98-72-38z" opacity=".85"/><path d="M280 370h520M245 720h590" stroke="#bd7775" stroke-width="3" fill="none"/></g>
+<g fill="#9b6665" font-family="Georgia,serif" text-anchor="middle"><text x="540" y="330" font-size="43" letter-spacing="10">FEATURED ON</text><text x="540" y="485" font-size="100" letter-spacing="2">PETAL &amp;</text><text x="540" y="600" font-size="100" letter-spacing="3">PLATE</text><text x="540" y="795" font-size="35" letter-spacing="7">RECIPE CONTRIBUTOR</text><text x="540" y="875" font-size="26">thedigitalgarden.github.io/petal-and-plate/</text></g>
+<rect x="235" y="745" width="610" height="75" rx="36" fill="#f3d6d0" stroke="#bd7775" stroke-width="2"/><text x="540" y="793" fill="#9b6665" font-family="Georgia,serif" font-size="32" text-anchor="middle" letter-spacing="5">RECIPE CONTRIBUTOR</text>
+<g fill="#e8a5a0"><path d="M540 910c-28-55-76-12-42 24-48 4-31 62 11 56 7 44 62 44 69 0 42 6 59-52 11-56 34-36-14-79-42-24z"/></g>
+</svg>
