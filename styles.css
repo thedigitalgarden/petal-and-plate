@@ -211,3 +211,6 @@ html.dark-mode .hero-image,body.dark-mode .hero-image{filter:brightness(.72)}
 #detailDialog .detail-close{position:sticky;float:right;top:8px;right:0;z-index:20;display:grid;place-items:center;width:40px;height:40px;margin:-12px -12px 0 12px;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ink);font:500 26px/1 var(--sans);box-shadow:0 3px 14px #00000018;cursor:pointer}
 #detailDialog .detail-close:hover{background:var(--rose-pale);color:var(--rose)}
 #detailDialog .detail-close:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+
+/* Recipe sharing and clearer first-use guidance */
+.recipe-share{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}.recipe-share>span{width:100%;font-size:9px;letter-spacing:1.6px;color:var(--muted);font-weight:600}.recipe-share button{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 13px;border-radius:2px;font:inherit;font-size:11px;cursor:pointer}.recipe-share button:hover{border-color:var(--rose);color:var(--rose)}.section-intro{max-width:680px;margin:0 0 16px;line-height:1.7}.pantry-search{max-width:520px;margin:14px 0}@media(max-width:620px){.recipe-share button{flex:1}.filter-row{grid-template-columns:1fr 1fr}}
