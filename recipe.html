@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ed">
+  <meta name="description" content="Petal & Plate — a considered collection of good things. Your personal recipe garden.">
+  <title>Recipe | Petal & Plate</title>
+  <meta name="description" content="Explore this recipe on Petal & Plate.">
+  <meta property="og:site_name" content="Petal & Plate">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://thedigitalgarden.github.io/petal-and-plate/recipe.html">
+  <meta name="description" content="Discover and share thoughtful recipes on Petal & Plate. Explore dishes, ingredients and inspiration from recipe creators.">
+  <meta property="og:site_name" content="Petal & Plate">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://thedigitalgarden.github.io/petal-and-plate/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=6">
+  <script src="app.js?v=19" defer></script>
+  <style>
+  .admin-page{max-width:1100px;margin:0 auto;padding:42px 22px 70px}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.admin-top h1{font:400 clamp(32px,5vw,52px) var(--serif);margin:5px 0}.admin-panel{background:var(--surface,var(--paper));border:1px solid var(--line);padding:24px;margin:20px 0}.admin-login{max-width:480px;margin:30px auto}.admin-login form,.admin-controls{display:grid;gap:12px}.admin-login label,.admin-controls label{display:grid;gap:7px;font-size:12px}.admin-login input,.admin-controls input,.admin-controls select{padding:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit}.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.admin-stat{border:1px solid var(--line);padding:15px;background:var(--bg)}.admin-stat strong{font:400 30px var(--serif);display:block}.admin-stat span{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}.admin-controls{grid-template-columns:1fr 200px;margin:18px 0}.admin-card{border:1px solid var(--line);padding:18px;margin:12px 0}.admin-card h3{font:400 21px var(--serif);margin:0 0 8px}.admin-card p{font-size:13px;line-height:1.6;overflow-wrap:anywhere}.admin-card-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.admin-status{font-size:10px;text-transform:uppercase;letter-spacing:1px;background:var(--rose-pale);padding:6px 9px;color:var(--rose)}.admin-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.admin-mail{color:var(--rose);overflow-wrap:anywhere}.admin-note{color:var(--muted);font-size:11px}.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.admin-tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper)}#adminMessage{padding:12px;margin:12px 0}#adminMessage[data-state=error]{background:#fbe8e6;color:#8a2822}#adminMessage[data-state=success]{background:#e9f2e7;color:#315b32}@media(max-width:650px){.admin-stats{grid-template-columns:repeat(2,1fr)}.admin-controls{grid-template-columns:1fr}.admin-panel{padding:17px}.admin-top{align-items:flex-start;flex-direction:column}}
+  </style>
+
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="#discover" aria-label="Petal and Plate home">Petal <span>&</span> Plate<small>A CONSIDERED COLLECTION</small></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button data-view="discover" class="nav-link active">Discover</button>
+      <button data-view="saved" class="nav-link">Saved</button>
+      <button data-view="collections" class="nav-link">Collections</button>
+      <button data-view="planner" class="nav-link">Meal planner</button>
+      <button data-view="shopping" class="nav-link">Shopping list</button>
+      <button data-view="pantry" class="nav-link">Pantry</button>
+      <button data-view="journal" class="nav-link">Journal</button>
+      <button data-view="profile" class="nav-link">My Profile</button>
+      <a class="nav-link" href="about.html">Our story</a><a class="nav-link" href="community.html">Community</a><a class="nav-link" href="support.html">Help &amp; Support</a><a class="nav-link" href="ingredient-guide.html">Ingredient Guide</a><a class="nav-link" href="volunteers.html">Volunteer portal</a><a class="nav-link" href="submit-recipe.html">Suggest a recipe</a><a class="nav-link" href="#volunteer-signup">Apply to help</a><a class="nav-link" href="admin-login.html" data-home-admin-signin>Admin sign in</a><a class="nav-link" href="admin.html" data-home-admin-only hidden>Dashboard</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+      <button class="button button-outline button-small" id="myProfileButton" type="button" data-view="profile">My Profile</button>
+      <span id="homeAdminGreeting" class="home-admin-greeting" data-home-admin-only hidden>Hi, Admin! You're signed in.</span>
+      <a class="button button-outline button-small" id="adminLoginButton" href="admin-login.html">Admin sign in</a>
+      <button id="headerAddRecipeButton" class="button button-dark button-small" data-home-admin-only data-home-admin-add hidden aria-label="Add a shared recipe">＋ Add recipe</button>
+      <button class="button button-outline button-small" id="homeAdminLogoutButton" type="button" data-home-admin-only hidden>Log out</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A considered collection of good things</p>
+        <h1>Make room for<br><em>something lovely.</em></h1>
+        <p class="hero-intro">A personal collection of recipes worth keeping. Discover something delicious, save your favourites, and bring inspiration from your favourite creators into one beautiful place.</p>
+        <div class="hero-actions">
+          <button class="button button-dark" data-home-admin-only data-home-admin-add hidden>Add a recipe <span>↗</span></button>
+          <a class="button button-outline" href="submit-recipe.html">Suggest a recipe ↗</a>
+          <button class="text-button" data-view="discover">Explore your collection <span>→</span></button>
+        </div>
+        <p class="hero-note"><span class="tiny-flower">✳</span> YOUR KITCHEN, YOUR LITTLE CORNER OF THE WORLD.</p>
+      </div>
+      <div class="hero-image" role="img" aria-label="A softly lit table with fresh ingredients and a simple meal">
+        <div class="image-caption"><span>THE ART OF EVERYDAY COOKING</span><span>№ 01 — YOUR RECIPE JOURNAL</span></div>
+      </div>
+      <div class="hero-side-note">GOOD FOOD<br>IS A KIND OF<br>LOVE LETTER.</div>
+    </section>
+
+    <section class="view active" id="view-discover" aria-labelledby="discover-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">The recipe garden</p><h2 id="discover-title">Your collection</h2><p class="muted">A place for the dishes you love, and the ones you cannot wait to try.</p></div>
+        <div class="heading-tools"><button class="button button-outline" data-action="surprise">Surprise me ↗</button></div>
+      </div>
+      <div class="search-panel">
+        <div class="search-field"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search recipes, ingredients, creators or tags…" aria-label="Search your recipes"><kbd>/</kbd></div>
+        <div class="filter-row">
+          <select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option></select>
+          <select id="difficultyFilter" aria-label="Filter by difficulty"><option value="">Any difficulty</option><option>Easy</option><option>Moderate</option><option>Advanced</option></select>
+          <select id="timeFilter" aria-label="Filter by total time"><option value="">Any duration</option><option value="15">Under 15 min</option><option value="30">Under 30 min</option><option value="60">Under 60 min</option></select><select id="cuisineFilter" aria-label="Filter by cuisine"><option value="">All cuisines</option></select><select id="dietFilter" aria-label="Filter by dietary preference"><option value="">Any dietary preference</option><option>Vegetarian</option><option>Vegan</option><option>Gluten-free</option><option>Dairy-free</option></select>
+          <select id="sortFilter" aria-label="Sort recipes"><option value="newest">Recently added</option><option value="updated">Recently updated</option><option value="az">Alphabetical</option><option value="rating">Highest rated</option><option value="cooked">Most cooked</option></select>
+          <button class="text-button clear-filters" id="clearFilters">Clear filters</button>
+        </div>
+      </div>
+      <div class="category-strip" id="categoryStrip" aria-label="Browse by category"></div>
+      <div class="collection-toolbar"><div><span class="eyebrow">A growing collection</span><h3 id="resultHeading">Recipes <span id="recipeCount" class="count">0</span></h3></div><button class="text-button" data-action="export">Download a backup ↓</button></div>
+      <div class="recipe-grid" id="recipeGrid"></div>
+    </section>
+
+    <section class="view" id="view-saved" aria-labelledby="saved-title">
+      <div class="section-heading"><div><p class="eyebrow">Kept close</p><h2 id="saved-title">Saved recipes</h2><p class="muted">The ones you want to come back to.</p></div></div>
+      <div class="recipe-grid" id="savedGrid"></div>
+    </section>
+
+    <section class="view" id="view-collections" aria-labelledby="collections-title">
+      <div class="section-heading"><div><p class="eyebrow">Gathered with intention</p><h2 id="collections-title">Collections</h2><p class="muted">Create little chapters for the recipes you collect.</p></div><button class="button button-dark" data-action="new-collection">＋ New collection</button></div>
+      <div class="collection-grid" id="collectionGrid"></div>
+    </section>
+
+    <section class="view" id="view-planner" aria-labelledby="planner-title">
+      <div class="section-heading"><div><p class="eyebrow">A little plan goes a long way</p><h2 id="planner-title">Meal planner</h2><p class="muted">Make space for the meals you are looking forward to.</p></div><div class="inline-actions"><button class="button button-outline" id="prevWeek">←</button><span id="weekLabel" class="date-label"></span><button class="button button-outline" id="nextWeek">→</button></div></div>
+      <div class="planner-grid" id="plannerGrid"></div>
+      <div class="planner-footer"><p class="muted">Planned meals can be turned into a shopping list in one step.</p><button class="button button-dark" data-action="plan-to-shopping">Create shopping list from this week</button></div>
+    </section>
+
+    <section class="view" id="view-shopping" aria-labelledby="shopping-title">
+      <div class="section-heading"><div><p class="eyebrow">A thoughtful little list</p><h2 id="shopping-title">Shopping list</h2><p class="muted">Everything you need, gathered in one place.</p></div><div class="inline-actions"><button class="button button-outline" data-action="print-shopping">Print list</button><button class="button button-outline" data-action="clear-completed">Clear checked</button></div></div>
+      <p class="muted section-intro">Gather ingredients and everyday essentials in one place. Add items below or send ingredients directly from a recipe.</p><form class="quick-add" id="shoppingForm"><input id="shoppingName" placeholder="Add an item…" required aria-label="Shopping item"><select id="shoppingCategory" aria-label="Shopping category"><option>Produce</option><option>Dairy</option><option>Meat & Seafood</option><option>Bakery</option><option>Pantry</option><option>Frozen</option><option>Spices</option><option>Household</option><option>Other</option></select><input id="shoppingQty" placeholder="Qty (optional)" aria-label="Quantity"><button class="button button-dark">Add item ＋</button></form>
+      <div id="shoppingList" class="shopping-groups"></div>
+    </section>
+
+    <section class="view" id="view-pantry" aria-labelledby="pantry-title">
+      <div class="section-heading"><div><p class="eyebrow">Know what is in your kitchen</p><h2 id="pantry-title">The pantry</h2><p class="muted">Keep track of what you have, what is running low, and what to use soon.</p></div></div>
+      <form class="quick-add pantry-form" id="pantryForm"><input id="pantryName" placeholder="Ingredient name…" required aria-label="Ingredient name"><input id="pantryQty" placeholder="Quantity" aria-label="Quantity"><input id="pantryExpiry" type="date" aria-label="Best before date"><button class="button button-dark">Add to pantry ＋</button></form>
+      <p class="muted section-intro">Keep track of ingredients you already have, note quantities and best-before dates, and make it easier to plan what to cook next.</p><label class="search-field pantry-search"><span aria-hidden="true">⌕</span><input id="pantrySearch" type="search" placeholder="Find an ingredient in your pantry…" aria-label="Search pantry"></label><div id="pantryAlerts" class="notice-list"></div><div id="pantryList" class="simple-list"></div>
+    </section>
+
+    <section class="view" id="view-journal" aria-labelledby="journal-title">
+      <div class="section-heading"><div><p class="eyebrow">Notes from your kitchen</p><h2 id="journal-title">Cooking journal</h2><p class="muted">Remember the little changes that made a recipe yours.</p></div><button class="button button-dark" data-action="new-entry">＋ Add an entry</button></div>
+      <p class="muted section-intro">Keep little notes about what you cooked, the adjustments you made, what worked beautifully and what you would try next time.</p><div id="journalSummary" class="journal-summary"></div><div id="journalList" class="journal-list"></div>
+    </section>
+
+
+    <section class="view" id="view-profile" aria-labelledby="profile-title">
+      <div class="profile-page">
+        <div class="section-heading"><div><p class="eyebrow">Your own little kitchen</p><h2 id="profile-title">My Profile</h2><p class="muted">Your recipes, plans and pantry — kept together in your own private space.</p></div></div>
+        <section id="profileSignedOut" class="profile-card">
+          <p class="eyebrow">A space of your own</p><h3>Make yourself at home.</h3>
+          <p class="muted">Create a free account to keep your saved recipes, collections, meal plan, shopping list, pantry and cooking journal connected to you — even when you change devices.</p>
+          <button class="button button-dark" type="button" id="openAccountDialog">Create account or sign in ↗</button>
+          <p class="profile-footnote">You can still browse the public recipe collection without an account.</p>
+        </section>
+        <section id="profileSignedIn" class="profile-card" hidden>
+          <div class="profile-account-head"><div><p class="eyebrow">Your member space</p><h3>Welcome back.</h3><p class="muted" id="profileEmail"></p><span id="profileRoleBadge" class="member-role-badge" hidden>✳ Approved Volunteer</span></div><span class="profile-flower">✳</span></div>
+          <div class="profile-stats" id="profileStats"></div>
+          <p class="profile-sync-note" id="profileSyncStatus">Your personal kitchen is synced to your account.</p>
+          <div class="profile-actions"><button class="button button-outline" id="profileSyncNow" type="button">Save my latest changes</button><button class="button button-outline" id="profileSignOut" type="button">Sign out</button></div>
+        </section>
+        <p class="profile-privacy">Your personal kitchen data is private to your account. Public recipes remain part of the shared Petal & Plate collection.</p>
+      </div>
+    </section>
+
+    <section class="volunteer-signup" id="volunteer-signup" aria-labelledby="volunteer-signup-title">
+      <div class="volunteer-signup-inner">
+        <div class="volunteer-signup-intro">
+          <p class="eyebrow">A little help goes a long way</p>
+          <p class="volunteer-kicker">PETAL &amp; PLATE · COMMUNITY</p>
+          <h2 id="volunteer-signup-title">Good recipes grow <em>when we share.</em></h2>
+          <p class="volunteer-lede">Help us bring thoughtful food inspiration together, make it easier to discover wonderful recipes, and make sure the people who created them get the credit.</p>
+          <div class="volunteer-points" aria-label="Ways to contribute">
+            <span><i>01</i> Find and research recipes</span>
+            <span><i>02</i> Check sources and credits</span>
+            <span><i>03</i> Shape collections and social ideas</span>
+          </div>
+          <p class="volunteer-signup-note"><strong>What happens next?</strong> We’ll review your application and contact you by email if there’s a suitable way to get involved. This form is an application, not an automatic account registration.</p>
+        </div>
+        <div class="volunteer-form-card">
+          <div class="volunteer-form-heading">
+            <div><p class="eyebrow">GET INVOLVED</p><h3>Apply to volunteer</h3></div>
+            <span class="volunteer-time"><span aria-hidden="true">✳</span> About 2 minutes</span>
+          </div>
+          <form id="volunteerApplicationForm" class="volunteer-application-form">
+            <div class="volunteer-fields">
+              <label class="field-wrap">Your name
+                <input id="volunteerApplicantName" name="fullName" maxlength="80" autocomplete="name" placeholder="How should we address you?" required>
+              </label>
+              <label class="field-wrap">Email address
+                <input id="volunteerApplicantEmail" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required>
+              </label>
+              <label class="field-wrap volunteer-field-wide">How would you like to help?
+                <select id="volunteerApplicantInterests" name="interests" required>
+                  <option value="">Choose an area you’re interested in</option>
+                  <option>Research recipes and original sources</option>
+                  <option>Check creator names and recipe credits</option>
+                  <option>Organise recipes into collections</option>
+                  <option>Help with social media ideas</option>
+                  <option>A little bit of everything</option>
+                </select>
+              </label>
+              <label class="field-wrap volunteer-field-wide">A short message <span class="volunteer-optional">(optional)</span>
+                <textarea id="volunteerApplicantMessage" name="message" maxlength="1000" rows="4" placeholder="Tell us what interests you or what you’d enjoy contributing…"></textarea>
+              </label>
+            </div>
+            <label class="volunteer-honeypot" aria-hidden="true">Leave this field empty
+              <input id="volunteerWebsite" name="website" tabindex="-1" autocomplete="off">
+            </label>
+            <p class="volunteer-privacy-note"><span aria-hidden="true">⌑</span> Your details are only used to review your application and contact you about volunteering. Please leave out private details such as your home address or passwords.</p>
+            <button id="volunteerApplicationSubmit" class="button button-dark volunteer-submit" type="submit"><span>Send my application</span><span aria-hidden="true">↗</span></button>
+            <p id="volunteerApplicationMessage" class="volunteer-application-message" role="status" aria-live="polite" hidden></p>
+          </form>
+          <p class="volunteer-form-footnote">Discover · Credit · Share</p>
+        </div>
+      </div>
+    </section>
+
+  <footer class="site-footer"><div class="footer-brand">Petal <span>&</span> Plate</div><p>A considered collection of good things.</p><div class="footer-bottom"><span>MADE FOR YOUR KITCHEN, WITH CARE.</span><div><button class="text-button" data-action="export">Export data</button><button class="text-button" data-action="import">Restore backup</button><button class="text-button" data-action="about-storage">About your data</button><a class="text-button" href="#volunteer-signup">Apply to volunteer</a><a class="text-button" href="volunteers.html">Volunteer portal</a><a class="text-button" href="support.html">Help &amp; Support</a><a class="text-button" href="about.html">Our story</a></div></div></footer>
+
+  <dialog id="recipeDialog" class="dialog"><form id="recipeForm" method="dialog" class="dialog-card"><div class="dialog-head"><div><p class="eyebrow">A new page in your collection</p><h2 id="recipeDialogTitle">Add a recipe</h2></div><button type="button" class="close-button" data-close aria-label="Close">×</button></div>
+    <input type="hidden" id="recipeId">
+    <div class="form-grid">
+      <label class="field-wrap span-2">Recipe title *<input id="recipeTitle" required maxlength="120" placeholder="A name worth remembering"></label>
+      <label class="field-wrap">Category<select id="recipeCategory" required></select></label>
+      <label class="field-wrap">Cuisine<input id="recipeCuisine" placeholder="e.g. Caribbean, Italian"></label>
+      <label class="field-wrap">Difficulty<select id="recipeDifficulty"><option value="">Not specified</option><option>Easy</option><option>Moderate</option><option>Advanced</option></select></label>
+      <label class="field-wrap">Personal rating<select id="recipeRating"><option value="">Not rated</option><option value="1">1 — Not for me</option><option value="2">2 — Needs work</option><option value="3">3 — Good</option><option value="4">4 — Lovely</option><option value="5">5 — A favourite</option></select></label>
+      <label class="field-wrap">Prep time (minutes)<input id="recipePrep" type="number" min="0" max="1440"></label>
+      <label class="field-wrap">Cook time (minutes)<input id="recipeCook" type="number" min="0" max="1440"></label>
+      <label class="field-wrap">Servings<input id="recipeServings" type="number" min="1" max="100" placeholder="e.g. 4"></label>
+      <label class="field-wrap">Tags<input id="recipeTags" placeholder="weeknight, family (comma separated)"></label>
+      <label class="field-wrap span-2">Short description<textarea id="recipeDescription" rows="2" placeholder="A few words about this recipe…"></textarea></label>
+      <label class="field-wrap span-2">Recipe photo<input id="recipePhoto" type="file" accept="image/*"><small>Stored in this browser with your recipe. Smaller images work best.</small></label>
+      <label class="field-wrap span-2">Ingredients *<textarea id="recipeIngredients" rows="5" required placeholder="1 cup flour&#10;2 eggs&#10;A pinch of salt"></textarea><small>One ingredient per line. Include quantities in the wording for now.</small></label>
+      <label class="field-wrap span-2">Instructions *<textarea id="recipeSteps" rows="6" required placeholder="1. Prepare your ingredients…&#10;2. Combine and cook…"></textarea><small>One step per line. Use a new line for each step.</small></label>
+      <label class="field-wrap">Original creator<input id="recipeCreator" placeholder="Name or @username"></label>
+      <label class="field-wrap">Source platform<select id="recipePlatform"><option value="">Not specified</option><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Blog / Website</option><option>Cookbook</option><option>Family / Friend</option><option>Other</option></select></label>
+      <label class="field-wrap span-2">Original source URL<input id="recipeSource" type="url" placeholder="https://…"></label>
+      <label class="field-wrap span-2">Personal notes<textarea id="recipeNotes" rows="3" placeholder="Your tweaks, reminders, or ideas…"></textarea></label>
+      <label class="field-wrap span-2">Dietary labels<input id="recipeDiet" placeholder="vegetarian, dairy-free (if known)"></label>
+      <label class="field-wrap span-2">Allergen information<input id="recipeAllergens" placeholder="Enter known allergens; do not guess"></label>
+    </div>
+    <div class="dialog-actions"><button type="button" class="button button-outline" data-close>Cancel</button><button type="submit" class="button button-dark">Save recipe</button></div>
+  </form></dialog>
+
+  <dialog id="welcomeDialog" class="dialog welcome-dialog">
+    <div class="dialog-card welcome-card">
+      <p class="eyebrow">Welcome to Petal & Plate</p>
+      <h2>Come on in.</h2>
+      <p class="muted">Explore the recipe garden, create your own member space, or sign in as an administrator.</p>
+      <div class="welcome-actions">
+        <button type="button" class="button button-dark" id="browseAsVisitor">Continue as a visitor</button>
+        <button type="button" class="button button-outline" id="welcomeAccount">Create account / sign in</button>
+        <button type="button" class="button button-outline" id="welcomeAdminLogin">Administrator login</button>
+      </div>
+    </div>
+  </dialog>
+<dialog id="homepageAdminRecipeDialog" class="dialog home-recipe-dialog">
+  <form id="homepageAdminRecipeForm" class="dialog-card home-recipe-card">
+    <div class="dialog-head"><div><p class="eyebrow">Administrator · Public collection</p><h2>Add a recipe</h2></div><button type="button" class="close-button" data-home-recipe-close aria-label="Close">×</button></div>
+    <p class="muted home-recipe-intro">Add a thoughtfully prepared recipe to the Petal & Plate collection. Your entry will be published to the public recipe library.</p>
+    <div class="home-recipe-form-grid">
+      <div class="home-recipe-section"><span>01</span><div><h3>The basics</h3><p>Give your recipe a name and a place in the collection.</p></div></div>
+      <label class="field-wrap">Recipe title *<input id="homeRecipeTitle" maxlength="160" required placeholder="e.g. Passion Fruit Cheesecake"></label>
+      <label class="field-wrap">Category<select id="homeRecipeCategory" required><option value="Breakfast">Breakfast</option><option value="Lunch">Lunch</option><option value="Dinner">Dinner</option><option value="Desserts">Desserts</option><option value="Snacks">Snacks</option><option value="Drinks">Drinks</option><option value="Baking">Baking</option><option value="Appetizers">Appetizers</option><option value="Sides">Sides</option><option value="Sauces and Condiments">Sauces and Condiments</option><option value="Other">Other</option></select></label>
+      <label class="field-wrap">Cuisine<select id="homeRecipeCuisine"><option value="">Choose cuisine (optional)</option><option>Caribbean</option><option>Saint Lucian</option><option>Jamaican</option><option>Trinidadian</option><option>Other Caribbean</option><option>American</option><option>British</option><option>French</option><option>Italian</option><option>Mexican</option><option>Asian</option><option>Mediterranean</option><option>Middle Eastern</option><option>African</option><option>Fusion</option><option>Other</option></select></label>
+      <label class="field-wrap">Difficulty<select id="homeRecipeDifficulty"><option value="">Choose difficulty</option><option>Easy</option><option>Moderate</option><option>Advanced</option></select></label>
+      <label class="field-wrap home-recipe-wide">Short description<textarea id="homeRecipeDescription" maxlength="500" rows="2" placeholder="A lovely little introduction to the dish…"></textarea></label>
+
+      <div class="home-recipe-section"><span>02</span><div><h3>Time & portions</h3><p>Help readers plan before they begin.</p></div></div>
+      <label class="field-wrap">Prep time <span class="home-recipe-unit">Minutes</span><input id="homeRecipePrep" type="number" min="0" max="1440" placeholder="e.g. 15"></label>
+      <label class="field-wrap">Cook time <span class="home-recipe-unit">Minutes</span><input id="homeRecipeCook" type="number" min="0" max="1440" placeholder="e.g. 30"></label>
+      <label class="field-wrap">Servings<input id="homeRecipeServings" type="number" min="1" max="100" placeholder="e.g. 4"></label>
+      <label class="field-wrap">Serving size<input id="homeRecipeServingSize" maxlength="80" placeholder="e.g. 1 slice, 250 ml, 2 pieces"><small>Describe the amount in one serving.</small></label>
+      <label class="field-wrap">Dietary tags<select id="homeRecipeTags" multiple size="4" aria-describedby="homeRecipeTagsHelp"><option value="Vegetarian">Vegetarian</option><option value="Vegan">Vegan</option><option value="Gluten-free">Gluten-free</option><option value="Dairy-free">Dairy-free</option><option value="Nut-free">Nut-free</option><option value="Pescatarian">Pescatarian</option><option value="High-protein">High-protein</option><option value="Kid-friendly">Kid-friendly</option></select><small id="homeRecipeTagsHelp">Select more than one with Ctrl (Windows/Chromebook) or Command (Mac).</small></label>
+
+      <div class="home-recipe-section"><span>03</span><div><h3>Ingredients & method</h3><p>Keep each ingredient and instruction on its own line.</p></div></div>
+      <label class="field-wrap home-recipe-wide">Ingredients *<textarea id="homeRecipeIngredients" rows="6" required placeholder="1 cup flour&#10;2 eggs&#10;A pinch of salt"></textarea><small>Include quantities and measurements where available.</small></label>
+      <label class="field-wrap home-recipe-wide">Instructions *<textarea id="homeRecipeSteps" rows="7" required placeholder="1. Prepare your ingredients…&#10;2. Combine and cook…"></textarea><small>Use a new line for each step, in the order readers should follow.</small></label>
+
+      <div class="home-recipe-section"><span>04</span><div><h3>Photo & credit</h3><p>Keep the original creator and source attached to the recipe.</p></div></div>
+      <label class="field-wrap">Creator / credit<input id="homeRecipeCreator" maxlength="120" placeholder="Name or @username"></label>
+      <label class="field-wrap">Original source URL *<input id="homeRecipeSource" type="url" maxlength="1000" placeholder="https://…" required></label>
+      <label class="field-wrap home-recipe-wide">Recipe display photo (optional)<input id="homeRecipePhotoFile" type="file" accept="image/jpeg,image/png,image/webp"><small>Choose a JPG, PNG or WebP photo from your device (up to 5 MB). Use an image you created or have permission to publish.</small></label>
+      <div id="homeRecipePhotoPreview" class="home-recipe-photo-preview home-recipe-wide" hidden><img id="homeRecipePhotoPreviewImage" alt="Preview of the selected recipe photo"><span>Preview — this is how your recipe image will look.</span></div>
+    </div>
+    <p id="homeRecipeMessage" class="admin-auth-message home-recipe-message" role="status" aria-live="polite"></p>
+    <div class="dialog-actions"><button type="button" class="button button-outline" data-home-recipe-close>Cancel</button><button id="homeRecipePublish" type="submit" class="button button-dark">Publish recipe</button></div>
+  </form>
+</dialog>
+  <dialog id="adminDialog" class="dialog"><form id="adminLoginForm" class="dialog-card"><div class="dialog-head"><div><p class="eyebrow">Petal & Plate</p><h2>Administrator login</h2></div><button type="button" class="close-button" data-close aria-label="Close">×</button></div><p class="muted" style="margin-bottom:16px">Sign in to manage the shared recipe collection.</p><label class="field-wrap">Admin password<input id="adminPassword" type="password" autocomplete="current-password" required></label><p id="adminLoginError" class="muted" role="status"></p><div class="dialog-actions"><button type="button" class="button button-outline" data-close>Cancel</button><button type="submit" class="button button-dark">Log in</button></div></form></dialog>
+
+  <dialog id="accountDialog" class="dialog account-dialog">
+    <div class="dialog-card">
+      <div class="dialog-head"><div><p class="eyebrow">Your Petal & Plate space</p><h2 id="accountDialogTitle">Create your account</h2></div><button type="button" class="close-button" data-close aria-label="Close">×</button></div>
+      <div class="account-mode-switch"><button type="button" id="accountModeSignup" class="button button-dark" aria-pressed="true">Create account</button><button type="button" id="accountModeSignin" class="button button-outline" aria-pressed="false">Sign in</button></div>
+      <form id="accountSignupForm" class="generic-form">
+        <label class="field-wrap">Email address<input id="accountSignupEmail" type="email" autocomplete="email" maxlength="254" required></label>
+        <label class="field-wrap">Password<input id="accountSignupPassword" type="password" autocomplete="new-password" minlength="8" required><small>Use at least 8 characters. Keep your password private.</small></label>
+        <label class="field-wrap">Confirm password<input id="accountSignupConfirm" type="password" autocomplete="new-password" minlength="8" required></label>
+        <button class="button button-dark" type="submit">Create my account</button>
+      </form>
+      <form id="accountRecoveryForm" class="generic-form" hidden>
+        <p class="muted">Choose a new password for your account.</p>
+        <label class="field-wrap">New password<input id="accountRecoveryPassword" type="password" autocomplete="new-password" minlength="8" required></label>
+        <label class="field-wrap">Confirm new password<input id="accountRecoveryConfirm" type="password" autocomplete="new-password" minlength="8" required></label>
+        <button class="button button-dark" type="submit">Save new password</button>
+      </form>
+      <form id="accountSigninForm" class="generic-form" hidden>
+        <label class="field-wrap">Email address<input id="accountSigninEmail" type="email" autocomplete="email" maxlength="254" required></label>
+        <label class="field-wrap">Password<input id="accountSigninPassword" type="password" autocomplete="current-password" required></label>
+        <button class="button button-dark" type="submit">Sign in to my space</button>
+        <button class="text-button" id="accountForgotPassword" type="button">Forgot password?</button>
+      </form>
+      <p id="accountMessage" class="account-message" role="status" aria-live="polite"></p>
+      <p class="profile-footnote">By creating an account, you agree to use Petal & Plate respectfully. Never share your password with anyone.</p>
+    </div>
+  </dialog>
+
+  <iframe id="apiFrame" name="apiFrame" title="Database connection" hidden></iframe>
+  <dialog id="detailDialog" class="dialog"><div class="dialog-card detail-card"><button type="button" class="close-button detail-close" data-close aria-label="Close">×</button><div id="detailContent"></div></div></dialog>
+  <dialog id="genericDialog" class="dialog"><div class="dialog-card"><div class="dialog-head"><div><p class="eyebrow" id="genericEyebrow">A little something</p><h2 id="genericTitle"></h2></div><button type="button" class="close-button" data-close aria-label="Close">×</button></div><div id="genericContent"></div></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <input id="backupFile" type="file" accept="application/json,.json" hidden>
+  <input id="collectionCoverFile" type="file" accept="image/*" hidden>
+  <script>
+    (() => {
+      const welcome = document.getElementById('welcomeDialog');
+      const browse = document.getElementById('browseAsVisitor');
+      const login = document.getElementById('welcomeAdminLogin');
+      if (!welcome || !browse || !login) return;
+      browse.addEventListener('click', () => {
+        sessionStorage.setItem('petalPlate.welcomeDismissed', 'yes');
+        welcome.close();
+      });
+      login.addEventListener('click', () => {
+        sessionStorage.setItem('petalPlate.welcomeDismissed', 'yes');
+        location.href = 'admin-login.html';
+      });
+      if (!sessionStorage.getItem('petalPlate.welcomeDismissed') && !new URLSearchParams(location.search).has('slug')) welcome.showModal();
+    })();
+  </script>
+  <script type="module" src="member-account.js"></script>
+  <script type="module" src="homepage-admin.js?v=5"></script>
+  <script type="module" src="volunteer-signup.js"></script>
+</body>
+</html>
